@@ -1,0 +1,4 @@
+<nav class="tc-tabs mb-4" aria-label="Payment and loan tools">
+  <a href="{{ url_for('payment.index') }}" class="{{ 'active' if active == 'payment' }}" {% if active == 'payment' %}aria-current="page"{% endif %}><i class="bi bi-credit-card-2-front me-1" aria-hidden="true"></i>Payment Check</a>
+  <a href="{{ url_for('loan.index') }}" class="{{ 'active' if active == 'loan' }}" {% if active == 'loan' %}aria-current="page"{% endif %}><i class="bi bi-calculator me-1" aria-hidden="true"></i>Loan Check</a>
+</nav>

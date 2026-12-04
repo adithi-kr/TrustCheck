@@ -1,0 +1,476 @@
+[
+  {
+    "type": "checklist",
+    "slug": "clicked-suspicious-link",
+    "title": "I clicked a suspicious link",
+    "category": "Emergency",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "intro": "Opening a link is not always harmful by itself. Act calmly and follow these steps in order – the sooner, the better.",
+      "urgent": null,
+      "steps": [
+        {
+          "title": "Stop and disconnect",
+          "detail": "Close the page immediately. If a file started downloading or the page asked for permissions, switch off mobile data and Wi-Fi."
+        },
+        {
+          "title": "Do not enter any details",
+          "detail": "Never type passwords, OTPs, card numbers, UPI PIN or Aadhaar details on the page, even if it looks like your bank."
+        },
+        {
+          "title": "Clear browser data",
+          "detail": "Clear the browser's history, cookies and site data for the period you were on the page."
+        },
+        {
+          "title": "Remove unknown apps and files",
+          "detail": "Delete any downloaded file. Uninstall any app you installed from the link, especially .apk files or remote-access apps like AnyDesk or TeamViewer."
+        },
+        {
+          "title": "Scan your device",
+          "detail": "Run your phone's built-in security scan (for example Google Play Protect) or a reputable antivirus app."
+        },
+        {
+          "title": "Change passwords",
+          "detail": "From a safe device, change passwords for email, banking and any account you entered details into. Start with your email."
+        },
+        {
+          "title": "Turn on two-factor authentication",
+          "detail": "Enable 2FA on email, banking and social media so a stolen password alone is not enough."
+        },
+        {
+          "title": "Monitor your accounts",
+          "detail": "Watch bank and UPI transactions for the next few weeks. If anything unusual appears, call your bank using the number on your card and call 1930."
+        }
+      ]
+    }
+  },
+  {
+    "type": "checklist",
+    "slug": "shared-otp-or-pin",
+    "title": "I shared my OTP or PIN",
+    "category": "Emergency",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "intro": "An OTP or PIN lets someone complete transactions as you. Every minute counts – do the first three steps right now.",
+      "urgent": "If money has already been debited, call 1930 now – quick reporting improves the chance of stopping the transfer.",
+      "steps": [
+        {
+          "title": "Call your bank immediately",
+          "detail": "Use only the official number printed on the back of your card or on the bank's official website. Never use a number from a message, a caller, or a search ad."
+        },
+        {
+          "title": "Block your card / UPI",
+          "detail": "Ask the bank to block your debit/credit card and UPI. Most official banking apps also have a 'block card' option."
+        },
+        {
+          "title": "Change your PIN and passwords",
+          "detail": "Change your UPI PIN, ATM PIN and net-banking password once the bank confirms it is safe."
+        },
+        {
+          "title": "Check recent transactions",
+          "detail": "Review your statement and UPI history. Note down any transaction you did not make, with date, time, amount and transaction ID."
+        },
+        {
+          "title": "Report the fraud",
+          "detail": "Call the cybercrime helpline 1930 and file a complaint at cybercrime.gov.in, especially if money was taken."
+        },
+        {
+          "title": "Keep evidence",
+          "detail": "Save screenshots of messages, call logs, numbers and links. Do not delete the conversation."
+        },
+        {
+          "title": "Warn family and friends",
+          "detail": "Scammers often reuse the same script. Let people around you know."
+        }
+      ]
+    }
+  },
+  {
+    "type": "checklist",
+    "slug": "made-fraudulent-payment",
+    "title": "I made a fraudulent payment",
+    "category": "Emergency",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "intro": "If you paid a scammer, report it as fast as possible. Quick action can help freeze the money before it is moved.",
+      "urgent": "Call 1930 now. Then report at cybercrime.gov.in.",
+      "steps": [
+        {
+          "title": "Call 1930 quickly",
+          "detail": "Call the national cybercrime helpline 1930 and share the transaction details. Reporting quickly gives the best chance of the money being held."
+        },
+        {
+          "title": "Report online",
+          "detail": "File a complaint at the National Cyber Crime Reporting Portal: cybercrime.gov.in. Note your acknowledgement number."
+        },
+        {
+          "title": "Inform your bank",
+          "detail": "Call your bank on the official number from your card or the bank's website. Ask them to raise a dispute and block further debits if needed."
+        },
+        {
+          "title": "Keep all evidence",
+          "detail": "Save transaction IDs (UTR/reference numbers), screenshots of chats, UPI IDs, phone numbers, links and the amount and time of each payment."
+        },
+        {
+          "title": "File an FIR if advised",
+          "detail": "The cybercrime cell or your bank may advise filing an FIR at your local police station. Carry printed evidence."
+        },
+        {
+          "title": "Don't pay 'recovery' agents",
+          "detail": "Scammers often contact victims again offering to recover money for a fee. Ignore them – genuine authorities do not charge to investigate."
+        }
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "upi-collect-request-scam",
+    "title": "UPI collect-request scam",
+    "category": "UPI scam",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Scammers send a 'collect request' and convince you it will put money into your account. Approving it actually sends money out.",
+      "paragraphs": [
+        "A UPI collect request is a request for you to PAY someone. When you approve it and enter your UPI PIN, money leaves your account. Scammers rely on people not knowing this.",
+        "A typical story: someone 'buying' your item online, or claiming to have sent money by mistake, sends a request labelled 'refund' or 'receive payment' and asks you to approve it quickly. Some send screenshots of fake credit messages to pressure you.",
+        "The single rule that protects you: you never need to enter your UPI PIN to receive money. Money comes in without any action from you.",
+        "Example: a seller lists an old phone online. A 'buyer' agrees immediately, then sends a request for ₹8,000 labelled 'payment for phone'. The seller approves it, enters the PIN, and loses ₹8,000 instead of receiving it."
+      ],
+      "warning_signs": [
+        "You are asked to approve a request or enter your PIN to 'receive' money",
+        "The request is labelled 'refund', 'cashback' or 'prize'",
+        "The sender claims they paid you 'by mistake' and asks for it back via a request",
+        "You are rushed or kept on the phone while approving"
+      ],
+      "what_to_do": [
+        "Decline any collect request you did not start",
+        "Check your bank app to see if money really arrived",
+        "Never enter your UPI PIN to receive money",
+        "If you approved by mistake, call 1930 and your bank immediately"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "fake-kyc-messages",
+    "title": "Fake KYC update messages",
+    "category": "Phishing",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Messages claiming your KYC has expired and your account will be blocked are among the most common banking scams in India.",
+      "paragraphs": [
+        "These messages create panic: your account, SIM or wallet will be blocked within hours unless you 'update KYC' through a link or by calling a number. The link opens a page that looks like your bank's and collects your login, card details and OTP.",
+        "Some versions ask you to install an app to complete KYC – often a remote-access app or a malicious .apk that reads your SMS and OTPs.",
+        "Banks do ask customers to update KYC periodically, but they tell you to do it through the official app, website or branch. They never ask for your OTP, PIN or password.",
+        "Example: 'Dear customer, your account KYC is pending and will be suspended today. Update here: bank-kyc-update[.]example'. The link looks official at a glance but the website name is not the bank's."
+      ],
+      "warning_signs": [
+        "A deadline such as 'within 24 hours' or 'today'",
+        "A link that is not the bank's official website, often with words like kyc-update",
+        "Requests for OTP, PIN, CVV or full card number",
+        "Instructions to install an app or call a personal mobile number"
+      ],
+      "what_to_do": [
+        "Do not click the link or call the number",
+        "Open your bank's official app or visit the branch to check your KYC status",
+        "If you entered details, follow the 'I shared my OTP or PIN' checklist",
+        "Report the message at cybercrime.gov.in"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "fake-customer-support",
+    "title": "Fake customer support numbers",
+    "category": "Fake customer support",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Scammers publish fake helpline numbers online and wait for people searching for help with refunds, failed payments or deliveries.",
+      "paragraphs": [
+        "When a payment fails or an order goes wrong, many people search online for a helpline. Fraudsters post fake numbers on search ads, social media, review sites and map listings.",
+        "The 'executive' sounds professional and offers a quick refund. They then ask you to install a screen-sharing app, fill a form with card details, or approve a payment request 'to verify your account'.",
+        "Genuine companies show support options inside their official app or website. They do not need remote access to your phone to process a refund.",
+        "Example: a person whose UPI payment failed searches for 'payment app customer care', calls the first number, installs a screen-sharing app as instructed, and watches money being transferred out while the 'agent' talks."
+      ],
+      "warning_signs": [
+        "The number came from a search result, ad or social media comment",
+        "You are asked to install AnyDesk, TeamViewer, QuickSupport or similar",
+        "You are asked to pay a small amount 'to verify' or 'to receive the refund'",
+        "The agent asks for OTP, UPI PIN or card details"
+      ],
+      "what_to_do": [
+        "Use only the help section inside the official app or website",
+        "Never install remote-access apps at someone's request",
+        "Hang up if asked for PIN, OTP or payment to get a refund",
+        "If you paid, call 1930 and your bank immediately"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "task-and-job-scams",
+    "title": "Task and part-time job scams",
+    "category": "Fake job",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Offers to earn money by liking videos or rating hotels start with small payouts and end with large 'deposits' that are never returned.",
+      "paragraphs": [
+        "It often begins with a WhatsApp or Telegram message offering part-time work from home: like YouTube videos, follow pages or rate hotels and earn ₹1,000–₹5,000 a day. To build trust, they pay small amounts for the first few tasks.",
+        "Then come 'prepaid' or 'merchant' tasks: you must deposit money to unlock bigger earnings. Your 'balance' grows on a fake dashboard, but each withdrawal needs another fee or deposit, until you stop paying.",
+        "Genuine employers do not charge you to work and do not pay for simple likes or ratings.",
+        "Example: after earning ₹150 for liking three videos, a student is added to a Telegram group and asked to deposit ₹2,000 for a 'merchant task' with 30% commission. The dashboard shows ₹2,600, but withdrawing requires another ₹5,000 'upgrade'. Within a week the losses are much larger than the first payout, and the group admin stops replying."
+      ],
+      "warning_signs": [
+        "Unsolicited job offers with high pay for simple tasks",
+        "Communication moves to Telegram groups",
+        "Registration fees, security deposits or 'prepaid tasks'",
+        "Withdrawals blocked until you pay more"
+      ],
+      "what_to_do": [
+        "Do not pay any fee or deposit for a job",
+        "Verify the company on its official careers page",
+        "Leave the group and block the contact",
+        "If you paid, report at cybercrime.gov.in and call 1930"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "instant-loan-app-harassment",
+    "title": "Instant loan app harassment",
+    "category": "Loan scam",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Some unregistered loan apps give small loans with huge hidden costs and then harass borrowers and their contacts.",
+      "paragraphs": [
+        "These apps promise instant loans with no documents. After installation they request access to contacts, photos and SMS. A large fee is deducted, so you receive much less than the loan amount, and repayment is due in just a few days.",
+        "If you are late – or sometimes even before the due date – recovery agents call, message your contacts, and may threaten to share morphed photos. The effective annual cost can run into thousands of percent.",
+        "Before borrowing, check that the lender is an RBI-regulated bank or NBFC, or a lending app that partners with one, using official RBI sources.",
+        "Example: an app approves ₹5,000, deducts ₹1,000 as fees, and demands ₹6,500 within seven days. That is ₹2,500 extra on ₹4,000 actually received – an annualised cost of thousands of percent."
+      ],
+      "warning_signs": [
+        "Loans with 'no documents, no CIBIL check'",
+        "Requests for contacts, gallery, SMS or call-log access",
+        "Large upfront deductions and repayment within 7–15 days",
+        "Threats to contact family, friends or employers"
+      ],
+      "what_to_do": [
+        "Use TrustCheck's Loan Checker to see the true cost",
+        "Revoke unnecessary permissions in phone settings",
+        "Keep screenshots of threats and report at cybercrime.gov.in",
+        "Do not borrow from another app to repay – it deepens the trap"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "lottery-prize-scams",
+    "title": "Lottery and prize scams",
+    "category": "Lottery/prize",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "You receive a message saying you have won a lottery, a car or a lucky draw – but you must first pay a fee.",
+      "paragraphs": [
+        "Popular versions use famous names such as TV quiz shows, shopping sites or mobile companies. The message congratulates you and asks you to contact a 'manager' on WhatsApp.",
+        "To release the prize you must pay a processing fee, tax, GST or insurance. After one payment, another fee appears. The prize never arrives.",
+        "You cannot win a lottery or contest you never entered, and real prizes never require you to pay first.",
+        "Example: 'Congratulations! Your number has won ₹25 lakh in the lucky draw. Contact our manager on WhatsApp to claim.' The 'manager' asks for ₹12,500 as processing fee, then ₹40,000 as income tax, then GST. Each payment is followed by a new excuse, and the prize never exists. Some scammers even send fake cheques or certificates with official-looking logos to make the story believable."
+      ],
+      "warning_signs": [
+        "You 'won' something you never entered",
+        "A fee, tax or charge must be paid to claim",
+        "Contact through WhatsApp or a personal number",
+        "Pressure to claim quickly before it 'expires'"
+      ],
+      "what_to_do": [
+        "Ignore and delete the message",
+        "Do not share bank or ID details",
+        "Block the sender",
+        "Report the number or link at cybercrime.gov.in"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "qr-code-scams",
+    "title": "QR code scams",
+    "category": "UPI scam",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Scanning a QR code is a way to PAY. Scammers send QR codes claiming you will receive money when you scan them.",
+      "paragraphs": [
+        "This scam is common on online marketplaces. A 'buyer' agrees to your price and sends a QR code, saying you need to scan it to receive payment. Scanning and entering your PIN sends money to them instead.",
+        "Fraudsters also paste their own QR stickers over genuine ones at shops or parking counters, so payments go to the wrong account.",
+        "Before paying any QR code, check the name displayed in your UPI app. To receive money, you only share your own UPI ID or QR – you never scan theirs.",
+        "Example: someone selling a sofa receives a QR from a 'buyer' who says 'just scan and enter your PIN to receive ₹6,000'. Doing so pays ₹6,000 to the buyer, who then disappears."
+      ],
+      "warning_signs": [
+        "Someone asks you to scan a QR code to receive money",
+        "The QR came over WhatsApp or email from a stranger",
+        "The payee name shown in your app doesn't match the shop or person",
+        "A sticker looks pasted over another QR code"
+      ],
+      "what_to_do": [
+        "Never scan a QR code to receive money",
+        "Check the payee name before entering your PIN",
+        "Use TrustCheck's Payment Check if unsure",
+        "If you paid, call 1930 and your bank immediately"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "remote-access-app-scams",
+    "title": "Remote-access app scams",
+    "category": "Fake customer support",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Apps like AnyDesk, TeamViewer and QuickSupport let someone see and control your phone. Scammers use them to empty bank accounts.",
+      "paragraphs": [
+        "Remote-access apps have genuine uses for IT support, but fraudsters posing as bank, telecom or delivery support ask you to install them to 'fix a problem' or 'process a refund'.",
+        "Once connected, they can see your screen – including OTPs and banking apps – and sometimes control your phone directly. Some scams use custom .apk files sent over WhatsApp that silently forward your SMS.",
+        "No bank, wallet or delivery company needs remote access to your phone.",
+        "Example: a caller posing as a bank refund team asks a customer to install a support app 'to process the reversal'. Once the app is running, the caller sees the OTP for a new transaction appear on screen and uses it."
+      ],
+      "warning_signs": [
+        "A caller asks you to install an app or share your screen",
+        "An app is sent as an .apk file instead of the Play Store",
+        "You are asked to read out codes shown on your screen",
+        "The caller stays on the line while you open your banking app"
+      ],
+      "what_to_do": [
+        "Refuse and hang up",
+        "Uninstall any remote-access app or .apk you installed at someone's request",
+        "Switch on airplane mode and call your bank from the number on your card",
+        "Change banking passwords and report at cybercrime.gov.in"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "investment-trading-scams",
+    "title": "Investment and trading scams",
+    "category": "Investment scam",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Fake trading groups promise guaranteed or very high returns and show fake profits on fake apps.",
+      "paragraphs": [
+        "Scammers create WhatsApp or Telegram groups with 'experts' sharing stock or crypto tips. Other members – often fake accounts – post screenshots of big profits.",
+        "You are guided to a trading app or website that is not a real broker. Your balance appears to grow quickly, but withdrawing requires 'taxes' or 'fees', and eventually the app disappears.",
+        "No genuine investment guarantees returns. Check that any broker or adviser is registered with SEBI through official sources.",
+        "Example: a WhatsApp group called 'Smart Wealth Club' shares daily tips and screenshots of profits. A new member invests ₹20,000 through the group's app, sees it grow to ₹60,000, and is then told to pay a 20% 'tax' before withdrawal. After paying, the app stops working and the group is deleted. These schemes often use names and photos of well-known market experts without permission."
+      ],
+      "warning_signs": [
+        "Guaranteed, fixed or very high returns",
+        "Pressure to invest more to 'unlock' profits or withdrawals",
+        "Apps not from official app stores or unknown brokers",
+        "Payments to personal or unrelated bank accounts"
+      ],
+      "what_to_do": [
+        "Do not invest through links or groups from strangers",
+        "Verify registration of brokers and advisers through official sources",
+        "Stop paying 'withdrawal fees'",
+        "Report at cybercrime.gov.in and call 1930 if money was lost"
+      ]
+    }
+  },
+  {
+    "type": "article",
+    "slug": "sim-swap-and-fake-courier",
+    "title": "SIM-swap and fake courier scams",
+    "category": "Impersonation",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Callers pretend to be from your telecom company, a courier or the police to steal your number or frighten you into paying.",
+      "paragraphs": [
+        "SIM-swap: a caller claims your SIM will be blocked or offers a free 4G/5G upgrade, and asks for a code sent by SMS. With it, they get a new SIM for your number and receive your bank OTPs.",
+        "Fake courier / 'digital arrest': a caller says a parcel in your name contains illegal items. You are transferred to fake police or agency officers on video call who say you are under 'digital arrest' and must transfer money to clear your name.",
+        "'Digital arrest' does not exist in law. Real agencies do not demand money or keep you on a video call.",
+        "Example: a retired teacher is told on a video call by a man in police uniform that their Aadhaar was used for money laundering. They are asked to transfer savings to a 'safe RBI account' for verification."
+      ],
+      "warning_signs": [
+        "Your mobile network suddenly stops working without reason",
+        "Requests to share an SMS code to 'upgrade' your SIM",
+        "Claims of seized parcels, drugs or money laundering",
+        "Instructions not to disconnect or tell anyone"
+      ],
+      "what_to_do": [
+        "Hang up and talk to someone you trust",
+        "If your SIM stops working unexpectedly, contact your telecom provider through an official store or app",
+        "Never transfer money to 'verify' or 'clear' your name",
+        "Call 1930 and report at cybercrime.gov.in"
+      ]
+    }
+  },
+  {
+    "type": "official_link",
+    "slug": "cybercrime-portal",
+    "title": "National Cyber Crime Reporting Portal",
+    "category": "Official",
+    "url": "https://cybercrime.gov.in",
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Report online financial fraud and cybercrime. Note your acknowledgement number after filing."
+    }
+  },
+  {
+    "type": "official_link",
+    "slug": "helpline-1930",
+    "title": "Cybercrime helpline 1930",
+    "category": "Official",
+    "url": null,
+    "last_verified": "2026-11-23",
+    "body": {
+      "summary": "Call 1930 as soon as possible after a financial fraud to report it and request that the money be held.",
+      "phone": "1930"
+    }
+  },
+  {
+    "type": "official_link",
+    "slug": "bank-support-guidance",
+    "title": "Contacting your bank safely",
+    "category": "Official",
+    "url": null,
+    "last_verified": null,
+    "body": {
+      "summary": "Use only the customer-care number printed on the back of your card or on your bank's official website/app. Never use numbers from messages, callers, social media or search ads."
+    }
+  },
+  {
+    "type": "official_link",
+    "slug": "rbi-consumer-awareness",
+    "title": "RBI consumer-awareness resources",
+    "category": "Official",
+    "url": null,
+    "last_verified": null,
+    "body": {
+      "summary": "The Reserve Bank of India publishes consumer-awareness material on safe digital banking and on checking registered lenders.",
+      "todo": "TODO: verify and add the official RBI consumer-awareness URL before publishing."
+    }
+  },
+  {
+    "type": "official_link",
+    "slug": "rbi-registered-lenders",
+    "title": "Check if a lender is RBI-regulated",
+    "category": "Official",
+    "url": null,
+    "last_verified": null,
+    "body": {
+      "summary": "Before borrowing, confirm the lender is a bank or RBI-registered NBFC (or partners with one) using official RBI sources.",
+      "todo": "TODO: verify and add the official RBI lender-verification URL before publishing."
+    }
+  }
+]

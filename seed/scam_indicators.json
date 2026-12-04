@@ -1,0 +1,1190 @@
+[
+  {
+    "pattern": "urgent",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Uses urgency to rush you into acting before you can think or verify.",
+    "risk_weight": 10,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "immediately",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Demands immediate action, a common pressure tactic.",
+    "risk_weight": 8,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(in|within)\\s*\\d{1,2}\\s*(hours|hrs|hr|h|minutes|mins)\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Sets a short deadline (e.g. 'within 24 hours') to create panic.",
+    "risk_weight": 15,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(account|a/c|card|sim|number|connection|wallet|upi|service|services|kyc)\\s+(will|shall|would)\\s+(be\\s+)?(blocked|suspended|deactivated|closed|frozen|disconnected|terminated|blocked\\s+today)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Threatens that your account or service will be blocked, a pressure tactic used in phishing.",
+    "risk_weight": 20,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "last chance",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Claims this is your 'last chance', which pushes you to act without checking.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "act now",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Pushes you to 'act now' instead of taking time to verify.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(update|verify|act|respond|pay|click|call|confirm)\\s+(now|immediately|today|urgently|asap)\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Asks you to do something 'now', a typical pressure phrase.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(expires?|expiring|valid)\\s+(today|tonight|in\\s+\\d+\\s*(hours|hrs|mins))",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Says an offer or account expires today, creating false time pressure.",
+    "risk_weight": 10,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\bfinal\\s+(notice|warning|reminder)\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Calls itself a 'final notice', a scare tactic to make you act quickly.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "immediate action required",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Claims immediate action is required, a classic phishing line.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "failing which",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Threatens consequences 'failing which', a pressure tactic.",
+    "risk_weight": 10,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\bto\\s+avoid\\s+(suspension|blocking|penalty|disconnection|deactivation|legal\\s+action|arrest)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Threatens a penalty or suspension to scare you into complying.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(electricity|power|light|bijli)\\s+(connection\\s+|supply\\s+)?(will\\s+be\\s+)?(disconnected|cut|kaat\\s+di\\s+jayegi|kat\\s+jayegi)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Threatens to cut your electricity tonight – a widespread fake power-bill scam.",
+    "risk_weight": 22,
+    "recommended_action": "Check your bill only on your electricity provider's official website or app.",
+    "active": true
+  },
+  {
+    "pattern": "turant",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Uses the Hindi word 'turant' (immediately) to rush you.",
+    "risk_weight": 8,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\bjaldi\\s+(karein|karo|kare|kijiye)\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Asks you to hurry ('jaldi karein'), a pressure tactic.",
+    "risk_weight": 8,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(block|band|bandh|suspend)\\s+(ho\\s+jayega|ho\\s+jaega|ho\\s+jayegi|kar\\s+diya\\s+jayega|kar\\s+di\\s+jayegi)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Threatens (in Hindi) that your account or service will be blocked.",
+    "risk_weight": 20,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "aakhri mauka",
+    "pattern_type": "keyword",
+    "category": "Urgency",
+    "explanation": "Claims this is your 'aakhri mauka' (last chance) to pressure you.",
+    "risk_weight": 12,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(legal\\s+action|arrest\\s+warrant|fir\\s+(will\\s+be|has\\s+been)\\s+(filed|registered))",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Threatens legal action or arrest to frighten you into paying.",
+    "risk_weight": 18,
+    "recommended_action": "Pause and verify independently. Genuine organisations give you time and official channels.",
+    "active": true
+  },
+  {
+    "pattern": "dear customer",
+    "pattern_type": "keyword",
+    "category": "Impersonation",
+    "explanation": "Generic greeting. Many genuine alerts use it, but scam messages copy it to look official.",
+    "risk_weight": 5,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(sbi|hdfc|icici|axis\\s+bank|kotak|pnb|bank\\s+of\\s+baroda|canara|paytm|phonepe|gpay|google\\s+pay|amazon|flipkart|jio|airtel|bsnl|vodafone|netflix)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Mentions a well-known bank or payment brand; scammers often impersonate these names.",
+    "risk_weight": 5,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "customer care",
+    "pattern_type": "keyword",
+    "category": "Impersonation",
+    "explanation": "Refers to a 'customer care' contact. Fake helpline numbers are a common scam route.",
+    "risk_weight": 8,
+    "recommended_action": "Use only the helpline printed on your card or on the official website, never one from a message or search ad.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(customer\\s+support|support\\s+team|help\\s*desk|helpline)\\s+(number|no\\.?|executive)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Gives a 'support' contact, which may be a fake helpline.",
+    "risk_weight": 8,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(bank|sbi|hdfc|icici|axis|kotak|pnb|rbi|paytm)\\s+(manager|officer|executive|official|employee|staff)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be a bank officer or manager; real staff never ask for secrets by message or call.",
+    "risk_weight": 15,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(rbi|reserve\\s+bank)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Invokes the RBI. The RBI does not contact individuals about their accounts or prizes.",
+    "risk_weight": 10,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(income\\s+tax|it\\s+department|tax\\s+department)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be from the tax department; official tax notices come through the official portal.",
+    "risk_weight": 10,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(customs|customs\\s+department|custom\\s+duty)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Mentions customs duty; fake customs officials demand money to 'release' parcels.",
+    "risk_weight": 12,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(courier|fedex|dhl|blue\\s*dart|delhivery|india\\s+post)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Mentions a courier service; fake courier messages are used to steal money or details.",
+    "risk_weight": 6,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\bparcel\\s+(has\\s+been\\s+|is\\s+)?(seized|held|stuck|returned|on\\s+hold|blocked|contains\\s+drugs)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims a parcel in your name is held or seized – a known fake courier / 'digital arrest' setup.",
+    "risk_weight": 22,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(cyber\\s+cell|cyber\\s+crime\\s+(department|police|branch)|crime\\s+branch)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be cyber police. Real police do not demand money or video calls to 'clear your name'.",
+    "risk_weight": 15,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "digital arrest",
+    "pattern_type": "keyword",
+    "category": "Impersonation",
+    "explanation": "'Digital arrest' is not a real legal process; it is a known extortion scam.",
+    "risk_weight": 30,
+    "recommended_action": "Disconnect immediately. No agency arrests people over video call. Call 1930 and report.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(cbi|narcotics|ncb|enforcement\\s+directorate|ed\\s+officer)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be a central agency officer – used in intimidation scams.",
+    "risk_weight": 15,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(trai|department\\s+of\\s+telecom|telecom\\s+department|dot\\s+department)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be the telecom regulator; TRAI does not disconnect numbers via calls or messages.",
+    "risk_weight": 12,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\bpress\\s+[0-9]\\s+(to|for)\\s+(speak|talk|connect|know)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "An automated call asking you to 'press a number' is a common impersonation trick.",
+    "risk_weight": 12,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(sim\\s+card|mobile\\s+number|your\\s+number)\\s+(will\\s+be\\s+|is\\s+)?(deactivated|blocked|suspended|disconnected)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Threatens your SIM/number will be deactivated – often a SIM-swap setup.",
+    "risk_weight": 18,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(rbi|bank)\\s+ka\\s+(officer|adhikari|manager)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims (in Hindi) to be a bank/RBI officer.",
+    "risk_weight": 15,
+    "recommended_action": "Contact the organisation yourself using the number on your card or its official website, not details in the message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(share|send|tell|give|provide|forward|enter|confirm|reply\\s+with|submit|read\\s+out|type)\\s+(me\\s+|us\\s+)?(the\\s+|your\\s+|this\\s+|that\\s+)?(\\d{1,2}[-\\s]?digit\\s+)?(otp|one\\s*time\\s*password|pin|upi\\s+pin|mpin|atm\\s+pin|cvv|password|card\\s+number|card\\s+details|debit\\s+card\\s+details|net\\s*banking\\s+(password|details)|login\\s+details)\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Asks for an OTP, PIN, CVV, password or card details. No genuine bank or company ever asks for these.",
+    "risk_weight": 40,
+    "recommended_action": "Do not share it. Call your bank immediately on the number printed on your card if you already did.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(otp|pin|cvv|password)\\s+(bhejo|batao|bhej\\s+do|bata\\s+do|share\\s+karo|share\\s+karein|share\\s+kare|dijiye|de\\s+do|bataiye)\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Asks (in Hindi) for your OTP/PIN/CVV. Nobody genuine will ever ask for these.",
+    "risk_weight": 40,
+    "recommended_action": "Do not share it. Your bank will never ask for your OTP or PIN.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(otp|code)\\s+(you\\s+)?(received|sent|got)\\s+(on|to)\\s+your\\s+(phone|mobile|number)\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Refers to 'the OTP you received' – scammers need it to complete a transaction on your account.",
+    "risk_weight": 25,
+    "recommended_action": "Never share OTP, PIN, CVV or passwords with anyone. Your bank will never ask for them.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(expiry\\s+date|expiry)\\s+(and|&)\\s+cvv\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Asks for your card expiry and CVV, which lets someone use your card.",
+    "risk_weight": 35,
+    "recommended_action": "Never share OTP, PIN, CVV or passwords with anyone. Your bank will never ask for them.",
+    "active": true
+  },
+  {
+    "pattern": "cvv",
+    "pattern_type": "keyword",
+    "category": "Credential request",
+    "explanation": "Mentions your card CVV; this number must never be shared.",
+    "risk_weight": 20,
+    "recommended_action": "Never share OTP, PIN, CVV or passwords with anyone. Your bank will never ask for them.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(net\\s*banking|internet\\s+banking)\\s+(password|user\\s*id|login)\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Asks about your internet banking login details.",
+    "risk_weight": 25,
+    "recommended_action": "Never share OTP, PIN, CVV or passwords with anyone. Your bank will never ask for them.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(otp|code)\\s+(to|for)\\s+(cancel|unblock|reactivate|activate|stop|reverse|refund)\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Claims an OTP is needed to cancel, unblock or refund something – a trick to take over your account.",
+    "risk_weight": 30,
+    "recommended_action": "Never share OTP, PIN, CVV or passwords with anyone. Your bank will never ask for them.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(you\\s+have|you've|u\\s+have|you\\s+are)\\s+(won|been\\s+selected|selected)\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Says you have 'won' or been 'selected' – you cannot win a contest you never entered.",
+    "risk_weight": 20,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "lottery",
+    "pattern_type": "keyword",
+    "category": "Reward bait",
+    "explanation": "Mentions a lottery. Unsolicited lottery wins are almost always scams.",
+    "risk_weight": 20,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "lucky draw",
+    "pattern_type": "keyword",
+    "category": "Reward bait",
+    "explanation": "Mentions a lucky draw you did not enter.",
+    "risk_weight": 18,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "jackpot",
+    "pattern_type": "keyword",
+    "category": "Reward bait",
+    "explanation": "Promises a jackpot, a classic bait.",
+    "risk_weight": 15,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(prize|prize\\s+money|inaam)\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Promises a prize to lure you in.",
+    "risk_weight": 12,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\bclaim\\s+(now|your|the|it|today)\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Urges you to 'claim' a reward, a bait used to collect details or fees.",
+    "risk_weight": 15,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "free gift",
+    "pattern_type": "keyword",
+    "category": "Reward bait",
+    "explanation": "Offers a free gift, a common lure.",
+    "risk_weight": 12,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\breward\\s+points?\\s+(will\\s+)?(expire|expiring|expires|worth)",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Claims your reward points are expiring – a common bank-impersonation phishing lure.",
+    "risk_weight": 15,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "congratulations",
+    "pattern_type": "keyword",
+    "category": "Reward bait",
+    "explanation": "Opens with 'congratulations', often used before fake prize offers.",
+    "risk_weight": 8,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\bkbc\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Mentions KBC; fake 'KBC lottery' messages are a well-known scam.",
+    "risk_weight": 25,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(tax|it|gst)\\s+refund\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Offers a tax refund via message; refunds go automatically to your bank account.",
+    "risk_weight": 15,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\bcashback\\s+(of|worth)\\s+(rs\\.?|inr|₹)",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Promises cashback; fake cashback offers can hide collect requests.",
+    "risk_weight": 8,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(scratch\\s+card|spin\\s+(the\\s+)?wheel)\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Uses a scratch card or spin-the-wheel lure.",
+    "risk_weight": 12,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\blottery\\s+(jeeti|lagi|laga)|\\binaam\\s+(jeeta|mila)",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Says (in Hindi) you have won a lottery/prize.",
+    "risk_weight": 20,
+    "recommended_action": "Ignore it. You cannot win a contest you never entered, and genuine prizes never need a fee.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(e-?kyc|kyc)\\s+(has\\s+|is\\s+|will\\s+be\\s+)?(expired|expiring|expire|pending|suspended|incomplete|not\\s+updated|not\\s+complete|blocked|due)\\b",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Claims your KYC has expired or is pending – the most common bank phishing message.",
+    "risk_weight": 22,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(update|complete|verify|re-?verify|submit)\\s+(your\\s+)?(e-?kyc|kyc)\\b",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Asks you to update KYC; genuine banks ask you to do this in the app or branch, not via a link.",
+    "risk_weight": 16,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(e-?kyc|kyc)\\s+(update\\s+)?(karein|karo|kare|karwa|karwaye|karwa\\s+lein)\\b",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Asks (in Hindi) you to update KYC via the message.",
+    "risk_weight": 16,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "\\bpan\\s*(card)?\\s+(is\\s+|has\\s+been\\s+|will\\s+be\\s+)?(not\\s+linked|blocked|suspended|expired|deactivated|update|updation)",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Claims a problem with your PAN – used to steal PAN and banking details.",
+    "risk_weight": 20,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "\\baadh?aa?r\\s+(card\\s+)?(link|update|verify|verification|suspended|blocked|misused)",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Raises an Aadhaar problem to push you to share details or click a link.",
+    "risk_weight": 15,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "re-kyc",
+    "pattern_type": "keyword",
+    "category": "KYC threat",
+    "explanation": "Mentions re-KYC; banks never complete it through links in SMS/WhatsApp.",
+    "risk_weight": 12,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(link|update)\\s+(your\\s+)?pan\\b",
+    "pattern_type": "regex",
+    "category": "KYC threat",
+    "explanation": "Asks you to link/update PAN through a message.",
+    "risk_weight": 14,
+    "recommended_action": "Do not click. Update KYC only through your bank's official app, website or branch.",
+    "active": true
+  },
+  {
+    "pattern": "anydesk",
+    "pattern_type": "keyword",
+    "category": "Remote access",
+    "explanation": "Asks you to use AnyDesk, a remote-access app that lets a stranger control your phone.",
+    "risk_weight": 30,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "teamviewer",
+    "pattern_type": "keyword",
+    "category": "Remote access",
+    "explanation": "Asks you to use TeamViewer, which gives remote control of your device.",
+    "risk_weight": 30,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "\\bquick\\s*support\\b",
+    "pattern_type": "regex",
+    "category": "Remote access",
+    "explanation": "Mentions QuickSupport, a remote-control app abused in refund scams.",
+    "risk_weight": 30,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(rustdesk|airdroid|alpemix|ammyy)\\b",
+    "pattern_type": "regex",
+    "category": "Remote access",
+    "explanation": "Mentions a remote-access app that lets someone control your device.",
+    "risk_weight": 28,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "\\bscreen\\s*(share|sharing)\\b",
+    "pattern_type": "regex",
+    "category": "Remote access",
+    "explanation": "Asks you to share your screen, which exposes OTPs and banking apps.",
+    "risk_weight": 25,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "\\.apk\\b|\\bapk\\s+(file|download|link|install)",
+    "pattern_type": "regex",
+    "category": "Remote access",
+    "explanation": "Mentions an .apk file. Apps from outside the Play Store can steal SMS/OTPs and control your phone.",
+    "risk_weight": 30,
+    "recommended_action": "Do not install it. If installed, uninstall, switch the phone to airplane mode and contact your bank.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(download|install)\\s+(this|the|our|below|given|attached)\\s+(app|application)\\b",
+    "pattern_type": "regex",
+    "category": "Remote access",
+    "explanation": "Asks you to install an app from a message link.",
+    "risk_weight": 12,
+    "recommended_action": "Do not install the app. Uninstall it if installed and contact your bank from its official number.",
+    "active": true
+  },
+  {
+    "pattern": "work from home",
+    "pattern_type": "keyword",
+    "category": "Fake job",
+    "explanation": "Offers 'work from home' income, a common fake-job opening line.",
+    "risk_weight": 10,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\bpart[\\s-]*time\\s+(job|work|income|opportunity)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Unsolicited part-time job offers are a frequent task-scam opener.",
+    "risk_weight": 12,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\bearn\\s+(up\\s*to\\s+|upto\\s+|daily\\s+|rs\\.?\\s*|inr\\s*|₹\\s*)\\s*(rs\\.?|inr|₹)?\\s*\\d",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Promises easy earnings of a fixed amount, typical of task/job scams.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(daily\\s+(income|payout|payment|earning)|earn\\s+daily|per\\s+day\\s+income)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Promises daily income for little work.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "registration fee",
+    "pattern_type": "keyword",
+    "category": "Fake job",
+    "explanation": "Asks for a registration fee; genuine employers never charge you to hire you.",
+    "risk_weight": 20,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(like|liking|rate|rating|review|reviewing)\\s+(youtube\\s+|google\\s+)?(videos|hotels|products|restaurants|movies|posts)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Pays you to like videos or rate products – the classic 'task scam'.",
+    "risk_weight": 18,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(prepaid|paid|merchant)\\s+task",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Mentions 'prepaid tasks' where you must deposit money – a task scam.",
+    "risk_weight": 22,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "ghar baithe",
+    "pattern_type": "keyword",
+    "category": "Fake job",
+    "explanation": "Offers (in Hindi) money for working from home ('ghar baithe').",
+    "risk_weight": 12,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(paise|paisa|rupaye|rs)\\s+kama(o|ye|yein|ein|iye)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Promises (in Hindi) easy money.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "telegram",
+    "pattern_type": "keyword",
+    "category": "Fake job",
+    "explanation": "Moves the conversation to Telegram, often used by task and investment scams.",
+    "risk_weight": 8,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\bno\\s+(experience|qualification)\\s+(required|needed)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "'No experience required' with high pay is a common fake-job lure.",
+    "risk_weight": 8,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "\\bsecurity\\s+deposit\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Asks for a security deposit, often never returned.",
+    "risk_weight": 12,
+    "recommended_action": "Do not pay any fee. Verify the company and job on its official careers page.",
+    "active": true
+  },
+  {
+    "pattern": "instant loan",
+    "pattern_type": "keyword",
+    "category": "Loan scam",
+    "explanation": "Offers an 'instant loan', often from unregistered lending apps.",
+    "risk_weight": 12,
+    "recommended_action": "Never pay before disbursal. Check the lender is an RBI-registered bank/NBFC or works with one.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(no|without)\\s+(documents|documentation|paperwork|cibil|credit\\s+check)\\b",
+    "pattern_type": "regex",
+    "category": "Loan scam",
+    "explanation": "Offers a loan with no documents or credit check – a red flag for illegal lending apps.",
+    "risk_weight": 15,
+    "recommended_action": "Never pay before disbursal. Check the lender is an RBI-registered bank/NBFC or works with one.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(instant\\s+approval|pre-?approved\\s+loan|loan\\s+approved)\\b",
+    "pattern_type": "regex",
+    "category": "Loan scam",
+    "explanation": "Claims instant/pre-approved loan approval to hook you.",
+    "risk_weight": 10,
+    "recommended_action": "Never pay before disbursal. Check the lender is an RBI-registered bank/NBFC or works with one.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(pay|deposit|send|transfer)\\s+(the\\s+|a\\s+|rs\\.?\\s*[\\d,]+\\s+)?(processing|file|insurance|gst|registration|verification|security|advance|redelivery|release|clearance|activation)\\s+(fee|charge|charges|deposit|amount)\\b",
+    "pattern_type": "regex",
+    "category": "Advance fee",
+    "explanation": "Asks you to pay a fee before you receive a loan, prize, parcel or job – the classic advance-fee trick.",
+    "risk_weight": 25,
+    "recommended_action": "Do not pay. Genuine lenders, employers and prize schemes never ask for money upfront.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(turant|instant)\\s+loan|\\bloan\\s+turant\\b",
+    "pattern_type": "regex",
+    "category": "Loan scam",
+    "explanation": "Offers an instant loan (Hinglish).",
+    "risk_weight": 12,
+    "recommended_action": "Never pay before disbursal. Check the lender is an RBI-registered bank/NBFC or works with one.",
+    "active": true
+  },
+  {
+    "pattern": "\\bloan\\s+app\\b",
+    "pattern_type": "regex",
+    "category": "Loan scam",
+    "explanation": "Mentions a loan app; unregistered loan apps may misuse your contacts and photos.",
+    "risk_weight": 8,
+    "recommended_action": "Never pay before disbursal. Check the lender is an RBI-registered bank/NBFC or works with one.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(enter|type|put|daalo|dalo|dalein|daaliye)\\s+(your\\s+)?(upi\\s+)?(pin|mpin)\\s+(to\\s+)?(receive|get|claim|accept|credit)",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Asks you to enter your UPI PIN to 'receive' money. A PIN is only ever needed to SEND money.",
+    "risk_weight": 40,
+    "recommended_action": "Do not enter your PIN. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "\\bapprove\\s+(the\\s+)?(payment\\s+|collect\\s+)?request\\s+(to\\s+)?(receive|get|claim|for\\s+(the\\s+)?refund)",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Asks you to approve a request to 'receive' money – approving a collect request SENDS money.",
+    "risk_weight": 35,
+    "recommended_action": "You never need your UPI PIN or a QR scan to receive money. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "\\bscan\\s+(the\\s+|this\\s+)?qr(\\s+code)?\\s+(to\\s+)?(receive|get|claim|accept)",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Asks you to scan a QR code to receive money; scanning QR codes is for paying, not receiving.",
+    "risk_weight": 35,
+    "recommended_action": "You never need your UPI PIN or a QR scan to receive money. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "collect request",
+    "pattern_type": "keyword",
+    "category": "UPI trick",
+    "explanation": "Mentions a UPI collect request; approving one sends money from your account.",
+    "risk_weight": 12,
+    "recommended_action": "You never need your UPI PIN or a QR scan to receive money. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "\\bpin\\s+(daalo|dalo|dalein|daaliye|daal\\s+do)\\b",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Asks (in Hindi) you to enter your PIN.",
+    "risk_weight": 30,
+    "recommended_action": "You never need your UPI PIN or a QR scan to receive money. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(send|pay|transfer)\\s+(rs\\.?|re\\.?|inr|₹)\\s*[12]\\s+(to\\s+)?(verify|confirm|activate|receive|check)",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Asks you to send ₹1/₹2 to 'verify' – used to trick you into approving larger payments.",
+    "risk_weight": 25,
+    "recommended_action": "You never need your UPI PIN or a QR scan to receive money. Decline the request.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(fine|penalty|challan|fee|tax|bill|charges|duty|dues)\\b.{0,90}\\b(upi\\s*id|[\\w.\\-]{2,}@(ok\\w+|ybl|ibl|axl|paytm|upi|apl)|\\d{10})\\b",
+    "pattern_type": "regex",
+    "category": "Personal payment",
+    "explanation": "Asks you to pay an 'official' fine or fee to a personal UPI ID or phone number.",
+    "risk_weight": 18,
+    "recommended_action": "Do not pay. Official dues are paid only through official websites or apps, never to personal IDs.",
+    "active": true
+  },
+  {
+    "pattern": "\\b[\\w.\\-]{2,}@(ok[a-z]+|ybl|ibl|axl|paytm|upi|apl|ptyes|ptaxis|pthdfc|ptsbi)\\b",
+    "pattern_type": "regex",
+    "category": "Personal payment",
+    "explanation": "Contains a UPI ID. Make sure it really belongs to the person or business you intend to pay.",
+    "risk_weight": 6,
+    "recommended_action": "Verify the recipient before paying; check the name shown in your UPI app.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(pay|send|transfer)\\s+.{0,45}\\bto\\s+avoid\\b",
+    "pattern_type": "regex",
+    "category": "Personal payment",
+    "explanation": "Asks you to pay to avoid a penalty or problem.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay. Official dues are paid only through official websites or apps, never to personal IDs.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(pay|send|transfer|deposit)\\s+(the\\s+)?(amount|money|payment)\\s+(on|to)\\s+(this|my|the\\s+below|below|following)\\s+(number|upi|account|paytm|gpay|phonepe)",
+    "pattern_type": "regex",
+    "category": "Personal payment",
+    "explanation": "Asks you to send money to a specific personal number/ID.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay. Official dues are paid only through official websites or apps, never to personal IDs.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(guaranteed|assured|fixed)\\s+(returns?|profit|income)\\b",
+    "pattern_type": "regex",
+    "category": "Investment bait",
+    "explanation": "Promises guaranteed returns – no genuine investment can guarantee profit.",
+    "risk_weight": 20,
+    "recommended_action": "Do not invest. No genuine investment guarantees returns; check SEBI registration.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(double\\s+your\\s+money|paisa\\s+double|\\d{2,3}\\s*%\\s+(returns?|profit)\\s+(daily|weekly|monthly|in))",
+    "pattern_type": "regex",
+    "category": "Investment bait",
+    "explanation": "Promises to multiply your money quickly – a hallmark of investment fraud.",
+    "risk_weight": 22,
+    "recommended_action": "Do not invest. No genuine investment guarantees returns; check SEBI registration.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(stock|trading|crypto|ipo)\\s+(tips|group|signals)\\b",
+    "pattern_type": "regex",
+    "category": "Investment bait",
+    "explanation": "Promotes stock/crypto 'tips' groups, often used in investment scams.",
+    "risk_weight": 12,
+    "recommended_action": "Do not invest. No genuine investment guarantees returns; check SEBI registration.",
+    "active": true
+  },
+  {
+    "pattern": "\\bclick\\s+(here|the\\s+link|on\\s+the\\s+link|below|this\\s+link|link\\s+below|the\\s+below\\s+link)\\b",
+    "pattern_type": "regex",
+    "category": "Link prompt",
+    "explanation": "Asks you to click a link in an unexpected message.",
+    "risk_weight": 10,
+    "recommended_action": "Do not click links in unexpected messages. Type the official address yourself.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(not\\s+you|not\\s+done\\s+by\\s+you)\\??\\s*(click|visit|open)\\b",
+    "pattern_type": "regex",
+    "category": "Link prompt",
+    "explanation": "Uses a fake 'not you? click here' alert to get you to open a link.",
+    "risk_weight": 15,
+    "recommended_action": "Do not click links in unexpected messages. Type the official address yourself.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(processing|registration|file|release|clearance)\\s+(fee|charge)s?\\s+(bhejo|bhejiye|bhej\\s+do|jama\\s+karein|jama\\s+karo|pay\\s+karein|pay\\s+karo)\\b",
+    "pattern_type": "regex",
+    "category": "Advance fee",
+    "explanation": "Asks (in Hindi) for a fee before you get money or a prize.",
+    "risk_weight": 25,
+    "recommended_action": "Do not pay. Nobody genuine asks for a fee to release a prize or loan.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(previous|last)\\s+month('?s)?\\s+bill\\s+(was\\s+|is\\s+|has\\s+)?(not\\s+)?(been\\s+)?(updated|paid|pending)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Uses the well-known fake electricity-bill script ('previous month bill was not updated').",
+    "risk_weight": 20,
+    "recommended_action": "Check your bill only on the official electricity provider website or app.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(electricity|bijli|power)\\s+(officer|department|board|office)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims to be an electricity official. Utilities do not ask you to call a personal mobile number.",
+    "risk_weight": 12,
+    "recommended_action": "Call the helpline printed on your official electricity bill.",
+    "active": true
+  },
+  {
+    "pattern": "\\bcall\\s+(our\\s+|this\\s+|the\\s+)?(\\w+\\s+){0,2}(officer|executive|manager|agent)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Asks you to call an 'officer' or 'executive' at a number given in the message.",
+    "risk_weight": 10,
+    "recommended_action": "Call only numbers from the official website or printed on your card or bill.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(illegal\\s+(activity|activities|items|goods|parcel)|suspicious\\s+(activity|activities|transactions?)|money\\s+laundering)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Accuses you of illegal or suspicious activity to frighten you – common in fake police / bank calls.",
+    "risk_weight": 12,
+    "recommended_action": "Hang up and contact the bank or police station yourself through official numbers.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(fraudulent|unauthori[sz]ed)\\s+(transaction|payment|debit)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Raises a fake fraud alert so you panic and share details to 'cancel' it.",
+    "risk_weight": 10,
+    "recommended_action": "Check transactions only in your official banking app; never share OTPs to cancel anything.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(case|fir|complaint)\\s+(has\\s+been\\s+|is\\s+)?(registered|filed|lodged)\\s+against\\s+(you|your)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Claims a case is registered against you – an intimidation tactic in 'digital arrest' scams.",
+    "risk_weight": 20,
+    "recommended_action": "Disconnect. Verify with your local police station in person or via official numbers.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(do\\s+not|don'?t)\\s+(disconnect|hang\\s+up|cut)\\s+(the\\s+)?(video\\s+)?call\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Tells you not to disconnect the call, isolating you so you cannot check with anyone.",
+    "risk_weight": 18,
+    "recommended_action": "Disconnect immediately and talk to someone you trust. Call 1930 if money was demanded.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(frozen|freezed|blocked|suspended|seized)\\s+your\\s+(account|a/c|card|bank\\s+account)",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Claims your account has been frozen or blocked, a scare tactic.",
+    "risk_weight": 20,
+    "recommended_action": "Check your account status yourself in the official banking app.",
+    "active": true
+  },
+  {
+    "pattern": "\\bsent\\s+(you\\s+)?(rs\\.?|₹|inr)?\\s*[\\d,]+\\s+(to\\s+you\\s+)?(by\\s+)?mistake|\\b(by\\s+)?mistake\\s+(se\\s+)?(sent|transferred|bhej)",
+    "pattern_type": "regex",
+    "category": "UPI trick",
+    "explanation": "Claims money was sent to you 'by mistake' – a setup for fake refund and collect-request scams.",
+    "risk_weight": 25,
+    "recommended_action": "Check your balance in your bank app. Do not approve any request or send money back to a number given in a message.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(get|receive|process|claim)\\s+(your\\s+|the\\s+)?refund\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Offers to help you 'get a refund', a hook used in fake customer-support scams.",
+    "risk_weight": 12,
+    "recommended_action": "Request refunds only through the official app or website of the company.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(update|confirm|verify|enter|share)\\s+(your\\s+)?(account|bank|card|personal|kyc|login)\\s+details\\b",
+    "pattern_type": "regex",
+    "category": "Credential request",
+    "explanation": "Asks you to enter or update account/card details through a message.",
+    "risk_weight": 20,
+    "recommended_action": "Never enter bank or card details from a message link. Use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(rs\\.?|₹|inr)\\s*[\\d,]+\\s*(-|to|se)?\\s*([\\d,]+\\s+)?(per\\s+day|daily|a\\s+day|roz|rozana)\\b",
+    "pattern_type": "regex",
+    "category": "Fake job",
+    "explanation": "Promises a fixed daily earning, typical of task and fake-job scams.",
+    "risk_weight": 15,
+    "recommended_action": "Do not pay any fee or deposit to start 'earning'.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(parcel|package|shipment|courier|order)\\s+(is\\s+|has\\s+been\\s+)?(on\\s+hold|held|undelivered|could\\s+not\\s+be\\s+delivered|pending\\s+delivery)",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Says your parcel is on hold – fake courier messages use this to collect small 'fees' and card details.",
+    "risk_weight": 18,
+    "recommended_action": "Track parcels only on the courier's official website using your tracking number.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(incomplete|incorrect|wrong|invalid)\\s+(address|delivery\\s+address)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims your delivery address is incomplete – a fake-courier hook.",
+    "risk_weight": 10,
+    "recommended_action": "Update addresses only inside the official shopping or courier app.",
+    "active": true
+  },
+  {
+    "pattern": "\\bmubarak\\s+ho\\b|\\bbadhai\\s+ho\\b",
+    "pattern_type": "regex",
+    "category": "Reward bait",
+    "explanation": "Opens (in Hindi) with congratulations, often before fake prize offers.",
+    "risk_weight": 8,
+    "recommended_action": "Ignore unexpected prize messages.",
+    "active": true
+  },
+  {
+    "pattern": "shortener",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Uses a link shortener, which hides the real destination.",
+    "risk_weight": 12,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "ip_host",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Uses a raw IP address instead of a website name.",
+    "risk_weight": 25,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "many_subdomains",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Has an unusually long chain of sub-domains to look official.",
+    "risk_weight": 10,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "long_url",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "The link is very long, which can hide the real website name.",
+    "risk_weight": 6,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "at_symbol",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Contains an '@' sign, a classic trick to disguise the real destination.",
+    "risk_weight": 20,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "punycode",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Uses look-alike international characters that can imitate a real brand.",
+    "risk_weight": 25,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "suspicious_tld",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Uses a low-cost domain ending often seen in scam campaigns.",
+    "risk_weight": 12,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "brand_in_domain",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Contains a brand name but is not that brand's official website.",
+    "risk_weight": 22,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "typosquat",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "The website name is a near-copy (lookalike) of a known brand.",
+    "risk_weight": 25,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "no_https",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Does not use a secure https connection.",
+    "risk_weight": 8,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "path_keywords",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Contains words like 'login', 'verify', 'kyc' or 'claim' used by phishing pages.",
+    "risk_weight": 8,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "apk_download",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Points to an Android app file (.apk) outside the Play Store.",
+    "risk_weight": 30,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  },
+  {
+    "pattern": "reported",
+    "pattern_type": "url_rule",
+    "category": "Suspicious link",
+    "explanation": "Matches links reported by the community and reviewed by moderators.",
+    "risk_weight": 35,
+    "recommended_action": "Do not open the link. Type the official website address yourself or use the official app.",
+    "active": true
+  }
+]

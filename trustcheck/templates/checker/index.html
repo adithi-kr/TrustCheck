@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, submit_button %}
+{% block title %}Scam Checker{% endblock %}
+{% block content %}
+{{ page_header('Scam Checker', 'Paste a message you received and/or a link. We check it against known scam patterns and explain every warning sign we find.', 'Module 01') }}
+<div class="row g-4">
+  <div class="col-lg-8">
+    <form class="tc-card" method="post" action="{{ url_for('checker.analyse') }}" data-loading novalidate>
+      {{ form.csrf_token }}
+      <div class="mb-3">
+        <label class="form-label" for="message">Message <span class="fw-normal tc-muted">(SMS, WhatsApp, email…)</span></label>
+        <textarea id="message" name="message" rows="7" maxlength="5000" data-maxlength="5000"
+          class="form-control {{ 'is-invalid' if form.message.errors }}" aria-describedby="message-count message-help{{ ' message-err' if form.message.errors }}"
+          placeholder="e.g. Dear customer, your KYC has expired. Update now or your account will be blocked…">{{ form.message.data or '' }}</textarea>
+        <div class="d-flex justify-content-between"><span id="message-help" class="form-text">Remove real OTPs, PINs or passwords before pasting.</span><span id="message-count" class="char-count"></span></div>
+        {% if form.message.errors %}<div id="message-err" class="invalid-feedback d-block" role="alert">{{ form.message.errors|join(' ') }}</div>{% endif %}
+      </div>
+      <div class="mb-3">
+        <label class="form-label" for="url">Link <span class="fw-normal tc-muted">(optional)</span></label>
+        <input id="url" name="url" type="text" inputmode="url" maxlength="2048" class="form-control {{ 'is-invalid' if form.url.errors }}"
+          value="{{ form.url.data or '' }}" placeholder="e.g. http://example-kyc-update.xyz/login" aria-describedby="url-help">
+        <div id="url-help" class="form-text">We only read the link as text. We never open or visit it.</div>
+        {% if form.url.errors %}<div class="invalid-feedback d-block" role="alert">{{ form.url.errors|join(' ') }}</div>{% endif %}
+      </div>
+      {{ submit_button('Analyse Now') }}
+    </form>
+  </div>
+  <aside class="col-lg-4">
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-lightbulb" aria-hidden="true"></i>What we look for</h2>
+      <ul class="small mb-0 ps-3 d-grid gap-1">
+        <li>Requests for OTP, PIN, CVV or passwords</li>
+        <li>Urgency and threats ("account will be blocked")</li>
+        <li>Fake bank, RBI, police, courier or telecom messages</li>
+        <li>KYC / PAN / Aadhaar update threats</li>
+        <li>Prizes, lotteries, cashback bait</li>
+        <li>Remote-access apps and .apk files</li>
+        <li>Task/job, loan and investment offers that need a fee</li>
+        <li>UPI "enter PIN to receive" and collect-request tricks</li>
+        <li>Lookalike, shortened or suspicious links</li>
+      </ul>
+    </div>
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-translate" aria-hidden="true"></i>Hinglish supported</h2>
+      <p class="small mb-0">Common Hindi-in-English phrases like <em>"aapka account block ho jayega"</em> or <em>"OTP batao"</em> are recognised.</p>
+    </div>
+  </aside>
+</div>
+{% endblock %}

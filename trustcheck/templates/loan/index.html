@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, field, checkbox, submit_button, sev_label %}
+{% block title %}Loan Checker{% endblock %}
+{% block content %}
+{{ page_header('Loan Checker', 'See what a loan really costs once fees are deducted, and spot terms that are worth questioning before you accept.', 'Module 02') }}
+{% with active='loan' %}{% include "partials/money_tabs.html" %}{% endwith %}
+
+{% if error %}<div class="alert alert-warning" role="alert"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ error }}</div>{% endif %}
+
+{% if result %}
+<section class="mb-4" aria-labelledby="loan-result">
+  <div class="tc-result-hero level-{{ 'high' if result.summary_level == 'Several concerning terms' else ('medium' if 'concern' in result.summary_level or 'check' in result.summary_level else 'low') }}">
+    <div class="row g-4">
+      <div class="col-lg-5">
+        <h2 id="loan-result" class="h4">{{ result.summary_level }}</h2>
+        <p class="tc-muted small">Based only on the figures you entered. This is not a judgement about the lender.</p>
+        <div class="tc-kv"><span class="k">Loan amount offered</span><span class="v">{{ result.amount|inr }}</span></div>
+        <div class="tc-kv"><span class="k">You actually receive</span><span class="v">{{ result.net_received|inr }}</span></div>
+        <div class="tc-kv"><span class="k">You must repay</span><span class="v">{{ result.total_repayment|inr }}</span></div>
+        <div class="tc-kv"><span class="k">Total cost of borrowing</span><span class="v text-danger-emphasis">{{ result.total_cost|inr }}</span></div>
+        <div class="tc-kv"><span class="k">Cost as % of amount received</span><span class="v">{{ '%.1f'|format(result.cost_pct) }}%</span></div>
+        <div class="tc-kv"><span class="k">Fees deducted upfront</span><span class="v">{{ '%.1f'|format(result.fees_pct) }}% of loan</span></div>
+        <div class="tc-kv"><span class="k">Duration</span><span class="v">{{ result.duration_days ~ ' days' if result.duration_days else '—' }}</span></div>
+        <div class="tc-kv"><span class="k">Cost per day</span><span class="v">{{ result.daily_cost|inr if result.daily_cost is not none else '—' }}</span></div>
+        <div class="mt-3 p-3 rounded-3 bg-light border">
+          <div class="small tc-muted">Approximate annualised cost (APR-style)</div>
+          <div class="tc-big">{{ '{:,.0f}'.format(result.annualised_pct) ~ '%' if result.annualised_pct is not none else '—' }}</div>
+          <div class="small tc-muted">Approximate: cost ÷ amount received × 365 ÷ days. Simple (not compounded) estimate for comparison only.</div>
+        </div>
+        {% if saved %}<p class="small mt-2 mb-0"><i class="bi bi-check2" aria-hidden="true"></i> Anonymous summary saved. Thank you.</p>{% endif %}
+      </div>
+      <div class="col-lg-7">
+        <h3 class="h6" id="chart-loan-title">Amount received vs total repayment</h3>
+        <div class="chart-box"><canvas id="chart-loan" role="img" aria-labelledby="chart-loan-title" aria-describedby="loan-table"></canvas></div>
+        <table id="loan-table" class="table table-sm small mt-2">
+          <caption class="visually-hidden">Loan amounts (data table for the chart)</caption>
+          <thead><tr><th scope="col">Item</th><th scope="col" class="text-end">Amount</th></tr></thead>
+          <tbody>
+            <tr><td>Amount offered</td><td class="text-end">{{ result.amount|inr }}</td></tr>
+            <tr><td>You actually receive</td><td class="text-end">{{ result.net_received|inr }}</td></tr>
+            <tr><td>You must repay</td><td class="text-end">{{ result.total_repayment|inr }}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-7">
+      <div class="tc-card h-100">
+        <h3 class="tc-card-title"><i class="bi bi-flag" aria-hidden="true"></i>Concerning terms ({{ result.concerns|length }})</h3>
+        {% if result.concerns %}
+        <ul class="list-unstyled d-grid gap-3 mb-0">
+          {% for c in result.concerns %}
+          <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(c.severity) }}</span><div><strong>{{ c.title }}</strong><div class="small">{{ c.detail }}</div></div></li>
+          {% endfor %}
+        </ul>
+        {% else %}<div class="tc-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>No concerning terms found in what you entered.</div>{% endif %}
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="tc-card h-100">
+        <div class="d-flex justify-content-between"><h3 class="tc-card-title"><i class="bi bi-list-check" aria-hidden="true"></i>Before you accept</h3>
+          <button type="button" class="btn btn-sm btn-outline-navy align-self-start" data-copy-target="#loan-reminders"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button></div>
+        <ol id="loan-reminders" class="tc-actions">{% for r in result.reminders %}<li>{{ r }}</li>{% endfor %}</ol>
+      </div>
+    </div>
+  </div>
+  <div class="tc-disclaimer mt-3" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+    <div>TrustCheck highlights <strong>concerning terms</strong> only. It does not and cannot say whether a lender is legitimate or fraudulent. Verify the lender through official RBI sources.</div></div>
+  <script type="application/json" id="loan-data">{{ {'amount': result.amount, 'net_received': result.net_received, 'total_repayment': result.total_repayment}|tojson }}</script>
+</section>
+{% endif %}
+
+<form class="tc-card" method="post" data-loading novalidate aria-labelledby="loan-form-title">
+  <h2 id="loan-form-title" class="tc-card-title"><i class="bi bi-pencil-square" aria-hidden="true"></i>{{ 'Change the figures' if result else 'Enter the loan details' }}</h2>
+  {{ form.csrf_token }}
+  <div class="row">
+    <div class="col-md-6 col-lg-4">{{ field(form.amount, attrs={'inputmode': 'decimal', 'placeholder': '5000'}) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.processing_fee, attrs={'inputmode': 'decimal'}) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.other_charges, attrs={'inputmode': 'decimal'}) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.total_repayment, 'Everything you must pay back in total.', attrs={'inputmode': 'decimal', 'placeholder': '6500'}) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.interest_rate, 'Leave empty if not told.', attrs={'inputmode': 'decimal'}) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.frequency) }}</div>
+    <div class="col-6 col-lg-2">{{ field(form.duration_value, attrs={'inputmode': 'numeric', 'placeholder': '7'}) }}</div>
+    <div class="col-6 col-lg-2">{{ field(form.duration_unit) }}</div>
+    <div class="col-md-6 col-lg-4">{{ field(form.due_date, 'Used if duration is empty.') }}</div>
+  </div>
+  <fieldset class="mb-3 tc-check-grid"><legend class="form-label fs-6">{{ form.permissions.label.text }}</legend>{{ form.permissions() }}</fieldset>
+  <fieldset class="mb-3 tc-check-grid"><legend class="form-label fs-6">{{ form.collection_terms.label.text }}</legend>{{ form.collection_terms() }}</fieldset>
+  {{ field(form.collection_text, attrs={'rows': 3, 'placeholder': 'e.g. "If you do not pay, we will contact everyone in your phonebook"'}) }}
+  {{ checkbox(form.advance_fee) }}
+  {{ checkbox(form.save_summary, 'Only the calculated figures and concern titles are saved – never names, numbers or lender details.') }}
+  <div class="mt-3">{{ submit_button('Calculate true cost', 'calculator') }}</div>
+</form>
+{% endblock %}
+{% block scripts %}
+{% if result %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endif %}
+{% endblock %}

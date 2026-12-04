@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, status_badge %}
+{% block title %}Moderation{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+  {{ page_header('Moderation', 'Review community reports before they go public, and review recurring indicators.', 'Admin') }}
+  <form method="post" action="{{ url_for('admin.logout') }}">{{ action_form.csrf_token }}<button class="btn btn-outline-navy btn-sm" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i> Sign out</button></form>
+</div>
+<div class="row g-3 mb-4">
+  {% for label, n, icon in [('Pending Review', counts['Pending Review'], 'hourglass-split'), ('Reviewed', counts['Reviewed'], 'patch-check'), ('Rejected', counts['Rejected'], 'x-circle')] %}
+  <div class="col-4"><div class="tc-card tc-stat"><div class="tc-icon-tile mb-0 d-none d-md-grid"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div><div><div class="val">{{ n }}</div><div class="lbl">{{ label }}</div></div></div></div>
+  {% endfor %}
+</div>
+<nav class="tc-tabs mb-3" aria-label="Admin sections">
+  <a href="{{ url_for('admin.dashboard', tab='pending') }}" class="{{ 'active' if tab == 'pending' }}">Pending reports ({{ pending|length }})</a>
+  <a href="{{ url_for('admin.dashboard', tab='patterns') }}" class="{{ 'active' if tab == 'patterns' }}">Recurring indicators ({{ patterns|length }})</a>
+  <a href="{{ url_for('admin.dashboard', tab='recent') }}" class="{{ 'active' if tab == 'recent' }}">Recently moderated</a>
+</nav>
+
+{% if tab == 'pending' %}
+  {% for r in pending %}
+  <article class="tc-card tc-report">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2"><h2 class="h6 mb-0">{{ r.report_code }} · {{ r.category }}</h2>{{ status_badge(r.status) }}</div>
+    <p class="desc">{{ r.description_sanitized }}</p>
+    <div class="meta mb-3">
+      {% if r.indicator_masked %}<span>Indicator ({{ r.indicator_type }}): <span class="tc-indicator">{{ r.indicator_masked }}</span></span>{% endif %}
+      <span>Incident: {{ r.incident_date }}</span><span>Via {{ r.source_channel }}</span><span>Submitted: {{ r.created_at.strftime('%d %b %Y %H:%M') }}</span>
+    </div>
+    <div class="d-flex flex-wrap gap-2 align-items-start">
+      <form method="post" action="{{ url_for('admin.approve', report_id=r.id) }}">{{ action_form.csrf_token }}<button class="btn btn-primary btn-sm" type="submit"><i class="bi bi-check2" aria-hidden="true"></i> Approve</button></form>
+      <a class="btn btn-outline-navy btn-sm" href="{{ url_for('admin.edit', report_id=r.id) }}"><i class="bi bi-pencil" aria-hidden="true"></i> Edit / redact</a>
+      <form method="post" action="{{ url_for('admin.reject', report_id=r.id) }}" class="d-flex gap-2 flex-grow-1">
+        {{ reject_form.csrf_token }}
+        <label class="visually-hidden" for="reason-{{ r.id }}">Reason for rejecting {{ r.report_code }}</label>
+        <input id="reason-{{ r.id }}" name="reason" class="form-control form-control-sm" maxlength="300" required placeholder="Reason for rejecting">
+        <button class="btn btn-outline-danger btn-sm" type="submit">Reject</button>
+      </form>
+    </div>
+  </article>
+  {% else %}
+  <div class="tc-card tc-empty"><i class="bi bi-inbox" aria-hidden="true"></i>No reports waiting for review.</div>
+  {% endfor %}
+
+{% elif tab == 'patterns' %}
+  <div class="tc-card">
+    <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+      <p class="small tc-muted mb-0">Indicators in {{ config.RECURRING_THRESHOLD }}+ reports (reviewed + pending). "Reviewed" counts only public reports.</p>
+      <form method="post" action="{{ url_for('admin.refresh_patterns') }}">{{ action_form.csrf_token }}<button class="btn btn-navy btn-sm" type="submit"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Refresh patterns</button></form>
+    </div>
+    {% if patterns %}
+    <div class="table-responsive"><table class="table align-middle">
+      <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col" class="text-end">All</th><th scope="col" class="text-end">Reviewed</th><th scope="col">Last seen</th><th scope="col">Reports</th><th scope="col">Status</th><th scope="col">Review</th></tr></thead>
+      <tbody>{% for p in patterns %}<tr>
+        <td><span class="tc-indicator">{{ p.indicator_masked }}</span></td><td class="text-capitalize">{{ p.indicator_type }}</td>
+        <td class="text-end fw-bold">{{ p.occurrence_count }}</td><td class="text-end">{{ p.reviewed_count }}</td>
+        <td class="small">{{ p.last_seen.strftime('%d %b %Y') if p.last_seen }}</td>
+        <td class="small">{{ p.reports|map(attribute='report_code')|join(', ') }}</td>
+        <td>{{ status_badge(p.review_status) }}</td>
+        <td><form method="post" action="{{ url_for('admin.pattern_status', pattern_id=p.id) }}" class="d-flex gap-1">
+          {{ pattern_form.csrf_token }}
+          <label class="visually-hidden" for="st-{{ p.id }}">Status for {{ p.indicator_masked }}</label>
+          <select id="st-{{ p.id }}" name="status" class="form-select form-select-sm">
+            {% for s in ['New', 'Under Review', 'Confirmed', 'Dismissed'] %}<option value="{{ s }}" {{ 'selected' if s == p.review_status }}>{{ s }}</option>{% endfor %}
+          </select><button class="btn btn-sm btn-outline-navy" type="submit">Save</button></form></td>
+      </tr>{% endfor %}</tbody>
+    </table></div>
+    {% else %}<div class="tc-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>No recurring indicators.</div>{% endif %}
+  </div>
+
+{% else %}
+  <div class="tc-card"><div class="table-responsive"><table class="table align-middle">
+    <thead><tr><th scope="col">ID</th><th scope="col">Category</th><th scope="col">Status</th><th scope="col">Reason</th><th scope="col">Moderated</th><th scope="col"></th></tr></thead>
+    <tbody>{% for r in recent %}<tr><td>{{ r.report_code }}</td><td>{{ r.category }}</td><td>{{ status_badge(r.status) }}</td>
+      <td class="small">{{ r.reject_reason or '' }}</td><td class="small">{{ r.reviewed_at.strftime('%d %b %Y') if r.reviewed_at }}</td>
+      <td><a class="btn btn-sm btn-outline-navy" href="{{ url_for('admin.edit', report_id=r.id) }}">Edit</a></td></tr>{% endfor %}</tbody>
+  </table></div></div>
+{% endif %}
+{% endblock %}

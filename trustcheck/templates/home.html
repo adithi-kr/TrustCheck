@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import submit_button, emergency_strip %}
+{% block title %}Check before you trust{% endblock %}
+{% block content %}
+<section class="tc-hero mb-4" aria-labelledby="hero-title">
+  <div class="row g-4 align-items-center">
+    <div class="col-lg-6">
+      <div class="tc-eyebrow mb-2">TrustCheck – Digital Safety Platform</div>
+      <h1 id="hero-title">Check before you trust.</h1>
+      <p class="lead mb-0">Stay informed. Identify risks. Make safer financial decisions.</p>
+      <ul class="list-unstyled mt-3 mb-0 small d-grid gap-1 text-white-50">
+        <li><i class="bi bi-check2-circle text-info me-2" aria-hidden="true"></i>Explains <em>why</em> a message looks risky, in plain language</li>
+        <li><i class="bi bi-check2-circle text-info me-2" aria-hidden="true"></i>Links are analysed as text – never opened</li>
+        <li><i class="bi bi-check2-circle text-info me-2" aria-hidden="true"></i>Your message is not stored</li>
+      </ul>
+    </div>
+    <div class="col-lg-6">
+      <form method="post" action="{{ url_for('checker.analyse') }}" data-loading novalidate>
+        {{ form.csrf_token }}
+        <label for="message" class="form-label">What would you like to check?</label>
+        <div class="tc-hero-input">
+          <textarea id="message" name="message" class="form-control" maxlength="5000"
+            placeholder="Paste a suspicious SMS, WhatsApp message or email here…" aria-describedby="hero-help"></textarea>
+          <label for="url" class="visually-hidden">Suspicious link (optional)</label>
+          <input id="url" name="url" type="text" inputmode="url" class="form-control" maxlength="2048" placeholder="…or paste a link (optional)">
+          <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between pt-2 px-1">
+            <span id="hero-help" class="small tc-muted"><i class="bi bi-lock" aria-hidden="true"></i> Don't paste real OTPs or passwords.</span>
+            {{ submit_button('Analyse Now', 'search', 'btn-primary btn-lg') }}
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="tools-title" class="mb-4">
+  <h2 id="tools-title" class="visually-hidden">Tools</h2>
+  <div class="row g-3">
+    {% set cards = [
+      ('checker.index', 'shield-check', 'Scam Checker', 'Paste a message or link and see the warning signs explained.'),
+      ('payment.index', 'credit-card-2-front', 'Payment Safety', 'Check the payee name and UPI ID before you pay.'),
+      ('loan.index', 'calculator', 'Loan Checker', 'See what a loan really costs and spot concerning terms.'),
+      ('community.index', 'people', 'Community Alerts', 'Browse reviewed scam reports and report one yourself.'),
+    ] %}
+    {% for ep, icon, title, text in cards %}
+    <div class="col-sm-6 col-xl-3">
+      <a class="tc-card tc-shortcut" href="{{ url_for(ep) }}">
+        <div class="tc-icon-tile"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div>
+        <h3>{{ title }}</h3><p>{{ text }}</p>
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="tc-card mb-4" aria-labelledby="stats-title">
+  <h2 id="stats-title" class="visually-hidden">Platform statistics</h2>
+  <div class="row g-4">
+    <div class="col-md-4"><div class="tc-stat">
+      <div class="tc-icon-tile mb-0"><i class="bi bi-patch-check" aria-hidden="true"></i></div>
+      <div><div class="val">{{ stats.reviewed_reports }}</div><div class="lbl">Reviewed community reports</div></div></div></div>
+    <div class="col-md-4"><div class="tc-stat">
+      <div class="tc-icon-tile mb-0"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i></div>
+      <div><div class="val">{{ stats.top_category or '—' }}</div><div class="lbl">Top reported category this month</div></div></div></div>
+    <div class="col-md-4"><div class="tc-stat">
+      <div class="tc-icon-tile mb-0"><i class="bi bi-search" aria-hidden="true"></i></div>
+      <div><div class="val">{{ '{:,}'.format(stats.total_checks) }}</div><div class="lbl">Checks run on TrustCheck</div></div></div></div>
+  </div>
+</section>
+
+{{ emergency_strip() }}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import field %}
+{% block title %}Moderator sign in{% endblock %}
+{% block content %}
+<div class="tc-card mx-auto tc-narrow">
+  <div class="tc-icon-tile"><i class="bi bi-person-lock" aria-hidden="true"></i></div>
+  <h1 class="h4">Moderator sign in</h1>
+  {% if not enabled %}
+    <div class="alert alert-warning mb-0" role="alert">Admin login is disabled. Set the <code>ADMIN_PASSWORD</code> environment variable (see <code>.env.example</code>) and restart the app.</div>
+  {% else %}
+  <form method="post" novalidate>
+    {{ form.csrf_token }}
+    {{ field(form.password, attrs={'autocomplete': 'current-password'}) }}
+    <button class="btn btn-navy w-100" type="submit">Sign in</button>
+  </form>
+  {% endif %}
+</div>
+{% endblock %}

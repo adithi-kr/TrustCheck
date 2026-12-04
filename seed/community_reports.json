@@ -1,0 +1,245 @@
+[
+  {
+    "category": "Impersonation",
+    "description": "Caller claimed to be from the electricity board and said power would be cut tonight because last month's bill was not updated. Asked me to install an app to pay.",
+    "indicator": "+91 98000 00210",
+    "source_channel": "Call",
+    "days_ago": 3,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Impersonation",
+    "description": "SMS said electricity connection will be disconnected at 9:30 pm. The number given to call was the same as in other reports.",
+    "indicator": "9800000210",
+    "source_channel": "SMS",
+    "days_ago": 9,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Impersonation",
+    "description": "Got a WhatsApp message about pending electricity bill with a number to call. Caller asked me to download AnyDesk.",
+    "indicator": "98000-00210",
+    "source_channel": "WhatsApp",
+    "days_ago": 16,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Impersonation",
+    "description": "Electricity disconnection threat, caller asked for UPI payment to his personal number.",
+    "indicator": "9800000210",
+    "source_channel": "Call",
+    "days_ago": 2,
+    "status": "Pending Review"
+  },
+  {
+    "category": "Phishing",
+    "description": "Message said my SBI KYC has expired and account will be blocked in 24 hours. Link asked for net banking login and OTP.",
+    "indicator": "http://sbi-kyc-update.example/login",
+    "source_channel": "SMS",
+    "days_ago": 5,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Phishing",
+    "description": "Same KYC expired SMS, link opened a fake bank login page asking for card number and CVV.",
+    "indicator": "http://sbi-kyc-update.example/verify",
+    "source_channel": "SMS",
+    "days_ago": 12,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Phishing",
+    "description": "KYC update link received on WhatsApp. Page looked like the bank but URL was different.",
+    "indicator": "https://sbi-kyc-update.example/kyc",
+    "source_channel": "WhatsApp",
+    "days_ago": 20,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Phishing",
+    "description": "Fake KYC page again, this time it asked to upload Aadhaar 2345 6789 0123 and PAN ABCDE1234F.",
+    "indicator": "http://sbi-kyc-update.example/upload",
+    "source_channel": "SMS",
+    "days_ago": 1,
+    "status": "Pending Review"
+  },
+  {
+    "category": "Fake customer support",
+    "description": "Searched for a food delivery customer care number online. 'Executive' asked me to pay Rs 10 to refund.help@ybl to verify, then requested my UPI PIN.",
+    "indicator": "refund.help@ybl",
+    "source_channel": "Call",
+    "days_ago": 7,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Fake customer support",
+    "description": "Fake support agent asked me to install QuickSupport and send money to refund.help@ybl for a refund.",
+    "indicator": "refund.help@ybl",
+    "source_channel": "Call",
+    "days_ago": 25,
+    "status": "Reviewed"
+  },
+  {
+    "category": "UPI scam",
+    "description": "Person said he would refund my money and sent a collect request from refund.help@ybl. I almost approved it.",
+    "indicator": "refund.help@ybl",
+    "source_channel": "Call",
+    "days_ago": 33,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Fake job",
+    "description": "Offered part-time job liking YouTube videos. After small payouts, asked to pay Rs 5,000 for a 'prepaid task' on Telegram.",
+    "indicator": "9800000555",
+    "source_channel": "WhatsApp",
+    "days_ago": 11,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Fake job",
+    "description": "Work from home task job. They paid Rs 150 first, then asked for a registration fee of Rs 2,999. Contact was on Telegram.",
+    "indicator": "+91 9800000555",
+    "source_channel": "WhatsApp",
+    "days_ago": 27,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Fake job",
+    "description": "Hotel rating task scam. Asked to deposit money to unlock earnings. Recruiter said her name is Ms. Priya Verma.",
+    "indicator": "9800000555",
+    "source_channel": "Social media",
+    "days_ago": 40,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Fake job",
+    "description": "Same task scam group, they want security deposit before withdrawal.",
+    "indicator": "9800000555",
+    "source_channel": "WhatsApp",
+    "days_ago": 4,
+    "status": "Pending Review"
+  },
+  {
+    "category": "Loan scam",
+    "description": "Instant loan app gave Rs 3,000 after deducting Rs 1,200 fees, wants Rs 5,000 back in 7 days. App took access to contacts and gallery and threatens to message my contacts.",
+    "indicator": "https://quick-cash-loan.example/app.apk",
+    "source_channel": "Social media",
+    "days_ago": 14,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Loan scam",
+    "description": "Loan app recovery agents sending morphed photos to my contacts. Repayment demanded within 7 days.",
+    "indicator": "https://quick-cash-loan.example/download",
+    "source_channel": "SMS",
+    "days_ago": 30,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Loan scam",
+    "description": "Offered loan without documents if I pay processing fee of Rs 1,999 first. Email was loans.desk@example.com.",
+    "indicator": "https://quick-cash-loan.example/apply",
+    "source_channel": "SMS",
+    "days_ago": 45,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Lottery/prize",
+    "description": "KBC lottery message saying I won Rs 25 lakh. Asked to pay processing fee to claim prize.",
+    "indicator": "9800000777",
+    "source_channel": "WhatsApp",
+    "days_ago": 18,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Lottery/prize",
+    "description": "Lucky draw winner message from 'Flipkart' asking to pay GST to claim a car.",
+    "indicator": "http://flipkart-luckydraw.example/claim",
+    "source_channel": "SMS",
+    "days_ago": 60,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Investment scam",
+    "description": "Stock tips group promised guaranteed returns of 5% daily. Asked me to deposit in a trading app that is not on Play Store.",
+    "indicator": "https://pro-trade-signals.example",
+    "source_channel": "Social media",
+    "days_ago": 22,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Investment scam",
+    "description": "Crypto group promising to double money in 30 days, transfer to personal account.",
+    "indicator": "https://pro-trade-signals.example/join",
+    "source_channel": "Social media",
+    "days_ago": 75,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Impersonation",
+    "description": "Caller said a parcel in my name was seized by customs with drugs. Transferred to fake 'cyber crime' officer on video call who said I am under digital arrest.",
+    "indicator": "9800000999",
+    "source_channel": "Call",
+    "days_ago": 8,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Impersonation",
+    "description": "Fake FedEx call about parcel with illegal items, then fake police video call demanding money to clear my name.",
+    "indicator": "9800000999",
+    "source_channel": "Call",
+    "days_ago": 90,
+    "status": "Reviewed"
+  },
+  {
+    "category": "UPI scam",
+    "description": "Buyer on marketplace sent a QR code saying scan to receive payment. Scanning asked for my UPI PIN.",
+    "indicator": "buyer.pay@okaxis",
+    "source_channel": "Social media",
+    "days_ago": 35,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Phishing",
+    "description": "Reward points expiring SMS with short link. Card number 4111 1111 1111 1111 was asked on the page.",
+    "indicator": "https://bit.ly/rwd-points-x",
+    "source_channel": "SMS",
+    "days_ago": 50,
+    "status": "Reviewed"
+  },
+  {
+    "category": "Other",
+    "description": "Someone posted my friend's full name and address here as a scammer.",
+    "indicator": "",
+    "source_channel": "WhatsApp",
+    "days_ago": 6,
+    "status": "Rejected",
+    "reject_reason": "Contains personal information about an individual and no scam indicator."
+  },
+  {
+    "category": "Other",
+    "description": "test test test",
+    "indicator": "",
+    "source_channel": "SMS",
+    "days_ago": 10,
+    "status": "Rejected",
+    "reject_reason": "Not a scam report."
+  },
+  {
+    "category": "Phishing",
+    "description": "Generic message, I am not sure if it was a scam. My OTP is 556677 please check.",
+    "indicator": "",
+    "source_channel": "SMS",
+    "days_ago": 13,
+    "status": "Rejected",
+    "reject_reason": "No verifiable indicator; contained a secret code (redacted)."
+  },
+  {
+    "category": "UPI scam",
+    "description": "Received a collect request for Rs 4,999 labelled 'refund approved'. Did not approve.",
+    "indicator": "refund.help@ybl",
+    "source_channel": "SMS",
+    "days_ago": 1,
+    "status": "Pending Review"
+  }
+]

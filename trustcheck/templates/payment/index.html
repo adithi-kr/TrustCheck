@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, field, checkbox, submit_button, risk_badge, sev_label %}
+{% block title %}Payment Safety{% endblock %}
+{% block content %}
+{{ page_header('Payment Safety', 'Before you pay, compare who you intend to pay with what the payment screen actually shows. Nothing you enter here is stored.', 'Module 02') }}
+{% with active='payment' %}{% include "partials/money_tabs.html" %}{% endwith %}
+
+<div class="row g-4">
+  <div class="{{ 'col-xl-6' if result else 'col-xl-8' }}">
+    <form class="tc-card" method="post" data-loading novalidate>
+      {{ form.csrf_token }}
+      <fieldset class="mb-2">
+        <legend class="h6 text-uppercase tc-eyebrow">Who you intend to pay</legend>
+        <div class="row">
+          <div class="col-md-6">{{ field(form.expected_name, 'Best: the name your UPI app shows when you look up their number.', attrs={'placeholder': 'e.g. Rohit Sharma', 'autocomplete': 'off'}) }}</div>
+          <div class="col-md-6">{{ field(form.expected_id, "Use your own records – don't copy it from the message or QR.", attrs={'placeholder': 'e.g. 98XXXXXX10 or rohit.sharma@okaxis', 'autocomplete': 'off'}) }}</div>
+          <div class="col-md-6">{{ field(form.details_source) }}</div>
+          <div class="col-md-6">{{ field(form.expected_amount, attrs={'inputmode': 'decimal'}) }}</div>
+          <div class="col-md-6">{{ field(form.purpose) }}</div>
+        </div>
+        <details class="small mb-3">
+          <summary><i class="bi bi-question-circle" aria-hidden="true"></i> Only know their name and number? Here's how to find their real name</summary>
+          <ol class="mt-2 mb-1 ps-3 d-grid gap-1">
+            <li>Open your UPI app (GPay, PhonePe, Paytm, BHIM…) and choose <strong>Pay phone number</strong>.</li>
+            <li>Enter the number <strong>saved in your contacts</strong> – not one from the message or caller.</li>
+            <li>Your app shows the <strong>bank-registered name</strong> on that account. Note it down. <strong>Don't pay.</strong></li>
+            <li>Enter that name and number above, and pick "Looked up their number in my UPI app".</li>
+          </ol>
+          <p class="tc-muted mb-0">Bank names are often longer or more formal than contact names (e.g. "ROHIT KUMAR SHARMA"), and a shop's QR may show the owner's personal name. Small differences like these are normal.</p>
+        </details>
+      </fieldset>
+      <fieldset class="mb-2">
+        <legend class="h6 text-uppercase tc-eyebrow">What the payment screen shows</legend>
+        <div class="row">
+          <div class="col-md-6">{{ field(form.shown_name, 'The name your UPI app displays before you enter your PIN.', attrs={'placeholder': 'e.g. Rohlt Sharrna', 'autocomplete': 'off'}) }}</div>
+          <div class="col-md-6">{{ field(form.shown_id, attrs={'placeholder': 'e.g. rohit.sharma@okaxls', 'autocomplete': 'off'}) }}</div>
+          <div class="col-md-6">{{ field(form.shown_amount, attrs={'inputmode': 'decimal'}) }}</div>
+          <div class="col-md-6">{{ field(form.source) }}</div>
+          <div class="col-md-6">{{ field(form.intent) }}</div>
+          <div class="col-md-6 d-flex align-items-center">{{ checkbox(form.pressured) }}</div>
+        </div>
+      </fieldset>
+      <p class="small tc-muted"><i class="bi bi-lock" aria-hidden="true"></i> Processed in memory only. Names, UPI IDs and numbers are not saved.</p>
+      {{ submit_button('Check payment', 'shield-check') }}
+    </form>
+  </div>
+
+  <div class="{{ 'col-xl-6' if result else 'col-xl-4' }}">
+    {% if result %}
+    <section class="tc-result-hero level-{{ result.risk_level|risk_class }}" aria-labelledby="pay-verdict" aria-live="polite">
+      <div class="d-flex flex-wrap gap-2 align-items-center mb-2">
+        {{ risk_badge(result.risk_level, True) }}
+        <span class="status-badge {{ 'status-reviewed' if result.verdict == 'Match' else ('status-pending' if result.verdict == 'Partial match' else 'status-confirmed') }}">
+          <i class="bi bi-{{ 'check2-circle' if result.verdict == 'Match' else ('exclamation-circle' if result.verdict == 'Partial match' else 'x-circle') }}" aria-hidden="true"></i>{{ result.verdict }}</span>
+      </div>
+      <h2 id="pay-verdict" class="h4 mb-1">
+        {% if result.risk_level == 'High' %}Do not pay yet – this needs checking.{% elif result.risk_level == 'Medium' %}Pause and confirm before paying.{% else %}The details look consistent.{% endif %}
+      </h2>
+      <p class="tc-muted mb-3">Name similarity: <strong>{{ result.name_similarity }}%</strong></p>
+      <div class="progress mb-3" role="progressbar" aria-label="Name similarity" aria-valuenow="{{ result.name_similarity }}" aria-valuemin="0" aria-valuemax="100">
+        <div class="progress-bar bg-{{ 'success' if result.name_similarity >= 90 else ('warning' if result.name_similarity >= 75 else 'danger') }}" data-width="{{ result.name_similarity }}"></div>
+      </div>
+      <h3 class="h6">Reasons</h3>
+      <ul class="list-unstyled d-grid gap-2">
+        {% for f in result.findings %}
+        <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(f.severity) }}</span><div><strong>{{ f.title }}</strong><div class="small">{{ f.detail }}</div></div></li>
+        {% endfor %}
+      </ul>
+      <div class="d-flex justify-content-between align-items-center">
+        <h3 class="h6 mb-0">Next steps</h3>
+        <button type="button" class="btn btn-sm btn-outline-navy" data-copy-target="#pay-steps"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+      </div>
+      <ol id="pay-steps" class="tc-actions mt-2">{% for s in result.next_steps %}<li>{{ s }}</li>{% endfor %}</ol>
+    </section>
+    {% else %}
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-lightbulb" aria-hidden="true"></i>Good to know</h2>
+      <ul class="small ps-3 mb-0 d-grid gap-2">
+        <li>You <strong>never</strong> need to enter your UPI PIN or scan a QR code to <strong>receive</strong> money.</li>
+        <li>Look-alike names like <em>Rohlt Sharrna</em> (l for i, rn for m) are used to imitate real payees.</li>
+        <li>Government fines, bills and taxes are not collected through personal UPI IDs.</li>
+        <li>A "collect request" asks <em>you</em> to pay.</li>
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

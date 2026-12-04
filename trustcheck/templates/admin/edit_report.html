@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, field, status_badge %}
+{% block title %}Edit {{ report.report_code }}{% endblock %}
+{% block content %}
+<a class="small" href="{{ url_for('admin.dashboard') }}">← Back to moderation</a>
+{{ page_header('Edit / redact ' ~ report.report_code, 'Remove anything that identifies a person. Text is re-sanitised automatically when you save.', 'Admin') }}
+<form class="tc-card" method="post" novalidate>
+  {{ form.csrf_token }}
+  <p>{{ status_badge(report.status) }}</p>
+  {{ field(form.category) }}
+  {{ field(form.description, attrs={'rows': 7}) }}
+  {{ field(form.indicator_masked, 'Must stay masked/defanged. Raw values are never stored.') }}
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-navy" type="submit">Save changes</button>
+    {% if report.status != 'Reviewed' %}<button class="btn btn-primary" type="submit" name="approve_after" value="1">Save and approve</button>{% endif %}
+  </div>
+</form>
+{% endblock %}

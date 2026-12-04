@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<div class="tc-card text-center py-5 mx-auto tc-narrow">
+  <div class="tc-icon-tile mx-auto"><i class="bi bi-{{ 'compass' if code == 404 else ('hourglass-split' if code == 429 else 'emoji-frown') }}" aria-hidden="true"></i></div>
+  <p class="tc-eyebrow mb-1">Error {{ code }}</p>
+  <h1 class="h3">{{ title }}</h1>
+  <p class="tc-muted">{{ message }}</p>
+  <div class="d-flex gap-2 justify-content-center flex-wrap">
+    <a class="btn btn-primary" href="{{ url_for('home.index') }}">Go to home</a>
+    <a class="btn btn-outline-navy" href="{{ url_for('safety.index') }}">Safety Centre</a>
+  </div>
+</div>
+{% endblock %}
