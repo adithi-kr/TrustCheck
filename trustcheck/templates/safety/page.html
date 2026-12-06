@@ -2,20 +2,20 @@
 {% from "partials/macros.html" import page_header, emergency_strip %}
 {% block title %}{{ r.title }}{% endblock %}
 {% block content %}
-<nav aria-label="Breadcrumb" class="mb-2 small"><a href="{{ url_for('safety.index') }}">Safety Centre</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ r.title }}</span></nav>
+<nav aria-label="{{ _('Breadcrumb') }}" class="mb-2 small"><a href="{{ url_for('safety.index') }}">{{ _('Safety Centre') }}</a> <span aria-hidden="true">›</span> <span aria-current="page">{{ r.title }}</span></nav>
 {% set c = r.content %}
 <div class="row g-4">
   <article class="col-lg-8">
-    {{ page_header(r.title, c.intro or c.summary, 'Checklist' if r.type == 'checklist' else r.category) }}
+    {{ page_header(r.title, c.intro or c.summary, _('Checklist') if r.type == 'checklist' else r.category) }}
     {% if r.type == 'checklist' %}
-      {% if c.urgent %}<div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-telephone-fill" aria-hidden="true"></i><div><strong>Do this first:</strong> {{ c.urgent }}</div></div>{% endif %}
+      {% if c.urgent %}<div class="alert alert-danger d-flex gap-2" role="alert"><i class="bi bi-telephone-fill" aria-hidden="true"></i><div><strong>{{ _('Do this first:') }}</strong> {{ c.urgent }}</div></div>{% endif %}
       <div class="tc-card">
-        <div class="d-flex justify-content-between align-items-center"><h2 class="h5 mb-0">Steps</h2>
-          <button type="button" class="btn btn-sm btn-outline-navy" data-copy-target="#steps"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy checklist</button></div>
+        <div class="d-flex justify-content-between align-items-center"><h2 class="h5 mb-0">{{ _('Steps') }}</h2>
+          <button type="button" class="btn btn-sm btn-outline-navy" data-copy-target="#steps"><i class="bi bi-clipboard" aria-hidden="true"></i> {{ _('Copy checklist') }}</button></div>
         <ol id="steps" class="tc-steps mb-0">
           {% for s in c.steps %}
           <li><div class="flex-grow-1"><h3>{{ s.title }}</h3><p>{{ s.detail }}</p></div>
-            <input type="checkbox" aria-label="Mark '{{ s.title }}' as done"></li>
+            <input type="checkbox" aria-label="{{ _('Mark as done') }}: {{ s.title }}"></li>
           {% endfor %}
         </ol>
       </div>
@@ -23,32 +23,32 @@
       <div class="tc-card">
         {% for p in c.paragraphs %}<p>{{ p }}</p>{% endfor %}
         <div class="row g-4 mt-1">
-          <div class="col-md-6"><h2 class="h5"><i class="bi bi-exclamation-triangle text-danger" aria-hidden="true"></i> Warning signs</h2>
+          <div class="col-md-6"><h2 class="h5"><i class="bi bi-exclamation-triangle text-danger" aria-hidden="true"></i> {{ _('Warning signs') }}</h2>
             <ul class="tc-list-signs">{% for w in c.warning_signs %}<li>{{ w }}</li>{% endfor %}</ul></div>
-          <div class="col-md-6"><h2 class="h5"><i class="bi bi-check2-circle text-success" aria-hidden="true"></i> What to do</h2>
+          <div class="col-md-6"><h2 class="h5"><i class="bi bi-check2-circle text-success" aria-hidden="true"></i> {{ _('What to do') }}</h2>
             <ul class="tc-list-do">{% for w in c.what_to_do %}<li>{{ w }}</li>{% endfor %}</ul></div>
         </div>
       </div>
     {% endif %}
-    {% if r.last_verified %}<p class="small tc-muted mt-2">Content last reviewed: {{ r.last_verified.strftime('%d %b %Y') }}</p>{% endif %}
+    {% if r.last_verified %}<p class="small tc-muted mt-2">{{ _('Content last reviewed') }}: {{ r.last_verified.strftime('%d %b %Y') }}</p>{% endif %}
   </article>
   <aside class="col-lg-4">
     <div class="tc-card">
-      <h2 class="tc-card-title"><i class="bi bi-bank" aria-hidden="true"></i>Official help</h2>
+      <h2 class="tc-card-title"><i class="bi bi-bank" aria-hidden="true"></i>{{ _('Official help') }}</h2>
       <ul class="list-unstyled small mb-2 d-grid gap-2">
-        <li><strong>Cybercrime helpline:</strong> <a href="tel:1930" class="fw-bold">1930</a></li>
-        <li><strong>Report online:</strong> <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a></li>
-        <li><strong>Your bank:</strong> only the number on your card or the bank's official website.</li>
+        <li><strong>{{ _('Cybercrime helpline:') }}</strong> <a href="tel:1930" class="fw-bold">1930</a></li>
+        <li><strong>{{ _('Report online:') }}</strong> <a href="https://cybercrime.gov.in" rel="noopener noreferrer" target="_blank">cybercrime.gov.in</a></li>
+        <li><strong>{{ _('Your bank:') }}</strong> {{ _("only the number on your card or the bank's official website.") }}</li>
       </ul>
-      <p class="small tc-muted mb-0">Verify contact details on the official website before use.</p>
+      <p class="small tc-muted mb-0">{{ _('Verify contact details on the official website before use.') }}</p>
     </div>
     {% if related %}
     <div class="tc-card">
-      <h2 class="tc-card-title"><i class="bi bi-journal-text" aria-hidden="true"></i>Read next</h2>
+      <h2 class="tc-card-title"><i class="bi bi-journal-text" aria-hidden="true"></i>{{ _('Read next') }}</h2>
       <ul class="list-unstyled mb-0 d-grid gap-2">{% for a in related %}<li><a href="{{ url_for('safety.page', slug=a.slug) }}">{{ a.title }}</a></li>{% endfor %}</ul>
     </div>
     {% endif %}
-    <a class="btn btn-primary w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-shield-check" aria-hidden="true"></i> Check a message</a>
+    <a class="btn btn-primary w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-shield-check" aria-hidden="true"></i> {{ _('Check a message') }}</a>
   </aside>
 </div>
 <div class="mt-4">{{ emergency_strip() }}</div>

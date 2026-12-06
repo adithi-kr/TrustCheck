@@ -31,6 +31,8 @@ class Config:
     # Admin login password (plain in env, hashed in memory at startup).
     ADMIN_PASSWORD = os.environ.get("ADMIN_PASSWORD", "")
     ENABLE_ACCOUNTS = _env_bool("ENABLE_ACCOUNTS", False)
+    # Language switcher (English / Kannada / Hindi). False = English only.
+    ENABLE_LANGUAGES = _env_bool("ENABLE_LANGUAGES", True)
 
     # --- Database ---------------------------------------------------------
     SQLALCHEMY_DATABASE_URI = os.environ.get(

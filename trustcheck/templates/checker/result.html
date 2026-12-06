@@ -1,27 +1,31 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header, risk_badge, gauge %}
-{% block title %}{{ result.level }} risk – {% block module_name %}Scam Checker{% endblock %} result{% endblock %}
+{% block title %}{{ _(result.level ~ ' risk') }} – {% block module_name %}{{ _('Scam Checker') }}{% endblock %}{% endblock %}
 {% block content %}
-{{ page_header('Your check result', None, self.module_name()) }}
+{{ page_header(_('Your check result'), None, self.module_name()|string) }}
 
 {% set lvl = result.level|risk_class %}
+{% set n_signals = result.signals|length %}
+{% set n_cats = result.categories|length %}
 <section class="tc-result-hero level-{{ lvl }} mb-4" aria-labelledby="verdict">
   <div class="row g-4 align-items-center">
     <div class="col-md-4 text-center">{{ gauge(result.score, result.level) }}</div>
     <div class="col-md-8">
       {{ risk_badge(result.level, True) }}
       <h2 id="verdict" class="h3 mt-3 mb-2">
-        {% if result.level == 'High' %}{% block high_verdict %}This shows strong signs of a scam.{% endblock %}
-        {% elif result.level == 'Medium' %}This shows some warning signs. Be careful.
-        {% elif result.signals %}We found only minor warning signs.
-        {% else %}We didn't find known warning signs.{% endif %}
+        {% if result.level == 'High' %}{% block high_verdict %}{{ _('This shows strong signs of a scam.') }}{% endblock %}
+        {% elif result.level == 'Medium' %}{{ _('This shows some warning signs. Be careful.') }}
+        {% elif result.signals %}{{ _('We found only minor warning signs.') }}
+        {% else %}{{ _("We didn't find known warning signs.") }}{% endif %}
       </h2>
       <p class="mb-2">
-        {% if result.signals %}We found <strong>{{ result.signals|length }}</strong> warning sign{{ 's' if result.signals|length != 1 }} across
-        <strong>{{ result.categories|length }}</strong> categor{{ 'ies' if result.categories|length != 1 else 'y' }}.
-        {% else %}That doesn't guarantee it is safe – new scams appear every day.{% endif %}
+        {% if n_signals == 1 %}{{ _h('We found <strong>1</strong> warning sign.') }}
+        {% elif n_signals and n_cats == 1 %}{{ _h('We found <strong>%(n)s</strong> warning signs in <strong>1</strong> category.', n=n_signals) }}
+        {% elif n_signals %}{{ _h('We found <strong>%(n)s</strong> warning signs across <strong>%(m)s</strong> categories.', n=n_signals, m=n_cats) }}
+        {% else %}{{ _("That doesn't guarantee it is safe – new scams appear every day.") }}{% endif %}
       </p>
-      {% if result.adjusted_reason %}<p class="small tc-muted mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i> {{ result.adjusted_reason }}</p>{% endif %}
+      {% if result.reason_parts %}<p class="small tc-muted mb-0"><i class="bi bi-info-circle" aria-hidden="true"></i>
+        {% for t, p in result.reason_parts %}{{ _(t, bonus=p.bonus, n=p.n, cat=_(p.cat) if p.cat else '') }} {% endfor %}</p>{% endif %}
     </div>
   </div>
 </section>
@@ -29,35 +33,36 @@
 <div class="row g-4">
   <div class="col-lg-7">
     <section class="tc-card" aria-labelledby="why-title">
-      <h2 id="why-title" class="tc-card-title"><i class="bi bi-search" aria-hidden="true"></i>Why this was flagged</h2>
+      <h2 id="why-title" class="tc-card-title"><i class="bi bi-search" aria-hidden="true"></i>{{ _('Why this was flagged') }}</h2>
       {% if result.signals %}
         {% for s in result.signals %}
         <div class="tc-signal">
           <button type="button" data-bs-toggle="collapse" data-bs-target="#sig-{{ loop.index }}" aria-expanded="{{ 'true' if loop.index <= 2 else 'false' }}" aria-controls="sig-{{ loop.index }}">
             {% set sev = 'high' if s.weight >= 25 else ('medium' if s.weight >= 12 else 'low') %}
+            {% set snippet = _(s.snippet) if s.source == 'context' else s.snippet %}
             <span class="sev-dot sev-{{ sev }}" aria-hidden="true"></span>
-            <span class="d-flex flex-column flex-md-row gap-md-2 align-items-md-center">{{ s.category }}<span class="visually-hidden"> ({{ sev }} weight)</span>
-              <span class="sig-snip">“{{ s.snippet|truncate(48, True, '…') }}”</span></span>
+            <span class="d-flex flex-column flex-md-row gap-md-2 align-items-md-center">{{ _(s.category) }}<span class="visually-hidden"> ({{ _(sev ~ ' weight') }})</span>
+              <span class="sig-snip">“{{ snippet|truncate(48, True, '…') }}”</span></span>
             <span class="tc-weight ms-2">+{{ s.weight }}</span>
             <i class="bi bi-chevron-down chev" aria-hidden="true"></i>
           </button>
           <div id="sig-{{ loop.index }}" class="collapse {{ 'show' if loop.index <= 2 }}">
             <div class="body">
-              <p class="mb-2">{{ s.explanation }}</p>
-              <p class="small mb-0"><span class="tc-muted">{% if s.source == 'context' %}You told us{% else %}Matched {{ 'in link' if s.source == 'url' else 'text' }}{% endif %}:</span> <span class="tc-snippet">{{ s.snippet }}</span></p>
+              <p class="mb-2">{{ _(s.explanation) }}</p>
+              <p class="small mb-0"><span class="tc-muted">{% if s.source == 'context' %}{{ _('You told us') }}{% elif s.source == 'url' %}{{ _('Matched in link') }}{% else %}{{ _('Matched text') }}{% endif %}:</span> <span class="tc-snippet">{{ snippet }}</span></p>
             </div>
           </div>
         </div>
         {% endfor %}
       {% else %}
-        <div class="tc-empty"><i class="bi bi-shield-check" aria-hidden="true"></i>No known warning signs were found.</div>
+        <div class="tc-empty"><i class="bi bi-shield-check" aria-hidden="true"></i>{{ _('No known warning signs were found.') }}</div>
       {% endif %}
     </section>
 
     {% block message_section %}
     {% if message %}
     <section class="tc-card" aria-labelledby="msg-title">
-      <h2 id="msg-title" class="tc-card-title"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Your message <span class="small fw-normal tc-muted">(highlighted parts matched a rule)</span></h2>
+      <h2 id="msg-title" class="tc-card-title"><i class="bi bi-chat-left-text" aria-hidden="true"></i>{{ _('Your message') }} <span class="small fw-normal tc-muted">{{ _('(highlighted parts matched a rule)') }}</span></h2>
       <div class="tc-message">{{ result.highlighted_html }}</div>
     </section>
     {% endif %}
@@ -65,14 +70,14 @@
 
     {% if result.url_results %}
     <section class="tc-card" aria-labelledby="links-title">
-      <h2 id="links-title" class="tc-card-title"><i class="bi bi-link-45deg" aria-hidden="true"></i>Links found</h2>
-      <p class="small tc-muted">Links are shown "defanged" (hxxp, [.]) so they can't be clicked by accident. We never visit them.</p>
+      <h2 id="links-title" class="tc-card-title"><i class="bi bi-link-45deg" aria-hidden="true"></i>{{ _('Links found') }}</h2>
+      <p class="small tc-muted">{{ _('Links are shown "defanged" (hxxp, [.]) so they can\'t be clicked by accident. We never visit them.') }}</p>
       <ul class="list-unstyled mb-0">
         {% for u in result.url_results %}
         <li class="py-2 border-bottom">
           <span class="tc-indicator">{{ u.defanged }}</span>
-          {% if u.reported_count %}<span class="status-badge status-confirmed ms-2"><i class="bi bi-people" aria-hidden="true"></i>This URL has been reported {{ u.reported_count }} time{{ 's' if u.reported_count != 1 }}</span>{% endif %}
-          <div class="small tc-muted mt-1">{{ u.findings|length }} warning sign{{ 's' if u.findings|length != 1 }} in this link</div>
+          {% if u.reported_count %}<span class="status-badge status-confirmed ms-2"><i class="bi bi-people" aria-hidden="true"></i>{{ _('This URL has been reported %(n)s time(s)', n=u.reported_count) }}</span>{% endif %}
+          <div class="small tc-muted mt-1">{{ _('Warning signs in this link: %(n)s', n=u.findings|length) }}</div>
         </li>
         {% endfor %}
       </ul>
@@ -83,27 +88,27 @@
   <div class="col-lg-5">
     <section class="tc-card" aria-labelledby="next-title">
       <div class="d-flex justify-content-between align-items-start gap-2">
-        <h2 id="next-title" class="tc-card-title mb-3"><i class="bi bi-list-check" aria-hidden="true"></i>What to do next</h2>
-        <button type="button" class="btn btn-sm btn-outline-navy" data-copy-target="#action-list"><i class="bi bi-clipboard" aria-hidden="true"></i> Copy</button>
+        <h2 id="next-title" class="tc-card-title mb-3"><i class="bi bi-list-check" aria-hidden="true"></i>{{ _('What to do next') }}</h2>
+        <button type="button" class="btn btn-sm btn-outline-navy" data-copy-target="#action-list"><i class="bi bi-clipboard" aria-hidden="true"></i> {{ _('Copy') }}</button>
       </div>
       <ol id="action-list" class="tc-actions">
-        {% for a in result.actions %}<li>{{ a }}</li>{% endfor %}
+        {% for a in result.actions %}<li>{{ _(a) }}</li>{% endfor %}
       </ol>
     </section>
 
     <section class="tc-card tc-quicklinks" aria-labelledby="already-title">
-      <h2 id="already-title" class="tc-card-title"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>Already acted on it?</h2>
+      <h2 id="already-title" class="tc-card-title"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>{{ _('Already acted on it?') }}</h2>
       {% block quicklinks %}
-      <a href="{{ url_for('safety.page', slug='clicked-suspicious-link') }}"><i class="bi bi-cursor" aria-hidden="true"></i>I already clicked the link</a>
-      <a href="{{ url_for('safety.page', slug='shared-otp-or-pin') }}"><i class="bi bi-key" aria-hidden="true"></i>I shared an OTP or PIN</a>
-      <a href="{{ url_for('safety.page', slug='made-fraudulent-payment') }}"><i class="bi bi-currency-rupee" aria-hidden="true"></i>I already paid</a>
+      <a href="{{ url_for('safety.page', slug='clicked-suspicious-link') }}"><i class="bi bi-cursor" aria-hidden="true"></i>{{ _('I already clicked the link') }}</a>
+      <a href="{{ url_for('safety.page', slug='shared-otp-or-pin') }}"><i class="bi bi-key" aria-hidden="true"></i>{{ _('I shared an OTP or PIN') }}</a>
+      <a href="{{ url_for('safety.page', slug='made-fraudulent-payment') }}"><i class="bi bi-currency-rupee" aria-hidden="true"></i>{{ _('I already paid') }}</a>
       {% endblock %}
     </section>
 
     {% if result.signals %}
     <section class="tc-card" aria-labelledby="share-title">
-      <h2 id="share-title" class="tc-card-title"><i class="bi bi-megaphone" aria-hidden="true"></i>Help warn others</h2>
-      <p class="small">Report this to the community. We'll pre-fill the form with a <strong>redacted</strong> copy, and you'll see a preview before anything is submitted. Reports are published only after review.</p>
+      <h2 id="share-title" class="tc-card-title"><i class="bi bi-megaphone" aria-hidden="true"></i>{{ _('Help warn others') }}</h2>
+      <p class="small">{{ _h("Report this to the community. We'll pre-fill the form with a <strong>redacted</strong> copy, and you'll see a preview before anything is submitted. Reports are published only after review.") }}</p>
       <form method="post" action="{{ url_for('community.report') }}">
         {{ form.csrf_token }}
         <input type="hidden" name="action" value="prefill">
@@ -111,16 +116,16 @@
         <input type="hidden" name="suspicious_url" value="{{ prefill.suspicious_url }}">
         {% if prefill.source_channel %}<input type="hidden" name="source_channel" value="{{ prefill.source_channel }}">{% endif %}
         {% if prefill.category %}<input type="hidden" name="category" value="{{ prefill.category }}">{% endif %}
-        <button class="btn btn-navy w-100" type="submit"><i class="bi bi-flag" aria-hidden="true"></i> Report this to Community</button>
+        <button class="btn btn-navy w-100" type="submit"><i class="bi bi-flag" aria-hidden="true"></i> {{ _('Report this to Community') }}</button>
       </form>
     </section>
     {% endif %}
 
     <div class="tc-disclaimer mt-3" role="note">
       <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-      <div>{% block disclaimer %}<strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot see who really sent a message. Always verify independently through official channels – the number on your card or the organisation's official website.{% endblock %}</div>
+      <div>{% block disclaimer %}{{ _h("<strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot see who really sent a message. Always verify independently through official channels – the number on your card or the organisation's official website.") }}{% endblock %}</div>
     </div>
-    {% block check_again %}<a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Check another message</a>{% endblock %}
+    {% block check_again %}<a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ _('Check another message') }}</a>{% endblock %}
   </div>
 </div>
 {% endblock %}

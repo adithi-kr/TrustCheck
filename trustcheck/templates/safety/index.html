@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header %}
-{% block title %}Safety Centre{% endblock %}
+{% block title %}{{ _('Safety Centre') }}{% endblock %}
 {% block content %}
-{{ page_header('Safety & Awareness Centre', 'Step-by-step help if something has already happened, and short guides to recognise common scams.', 'Module 05') }}
+{{ page_header(_('Safety & Awareness Centre'), _('Step-by-step help if something has already happened, and short guides to recognise common scams.'), _('Module 05')) }}
 
 <section id="emergency" aria-labelledby="em-title" class="mb-4">
-  <h2 id="em-title" class="h5 mb-3"><i class="bi bi-life-preserver text-danger" aria-hidden="true"></i> Something already happened?</h2>
+  <h2 id="em-title" class="h5 mb-3"><i class="bi bi-life-preserver text-danger" aria-hidden="true"></i> {{ _('Something already happened?') }}</h2>
   <div class="row g-3">
     {% for c in checklists %}
     {% set icon = {'clicked-suspicious-link': 'cursor', 'shared-otp-or-pin': 'key', 'made-fraudulent-payment': 'currency-rupee'}.get(c.slug, 'exclamation-circle') %}
@@ -17,28 +17,28 @@
 </section>
 
 <section aria-labelledby="off-title" class="tc-card mb-4">
-  <h2 id="off-title" class="tc-card-title"><i class="bi bi-bank" aria-hidden="true"></i>Official resources</h2>
-  <p class="small tc-muted"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Verify contact details on the official website before use.</p>
+  <h2 id="off-title" class="tc-card-title"><i class="bi bi-bank" aria-hidden="true"></i>{{ _('Official resources') }}</h2>
+  <p class="small tc-muted"><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> {{ _('Verify contact details on the official website before use.') }}</p>
   <div class="row g-3">
     {% for o in official %}
     <div class="col-md-6"><div class="border rounded-4 p-3 h-100">
       <h3 class="h6 mb-1">{{ o.title }}</h3>
       <p class="small mb-1">{{ o.content.summary }}</p>
       {% if o.content.phone %}<p class="mb-1"><a class="fw-bold fs-5" href="tel:{{ o.content.phone }}">{{ o.content.phone }}</a></p>{% endif %}
-      {% if o.url %}<p class="mb-1"><a href="{{ o.url }}" rel="noopener noreferrer" target="_blank">{{ o.url.replace('https://', '') }} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> (opens in new tab)</span></a></p>{% endif %}
-      {% if o.content.todo %}<p class="small text-warning-emphasis mb-1"><i class="bi bi-hourglass" aria-hidden="true"></i> Link to be verified before publishing.</p>{% endif %}
-      {% if o.last_verified %}<p class="small tc-muted mb-0">Last verified: {{ o.last_verified.strftime('%d %b %Y') }}</p>{% endif %}
+      {% if o.url %}<p class="mb-1"><a href="{{ o.url }}" rel="noopener noreferrer" target="_blank">{{ o.url.replace('https://', '') }} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> {{ _('(opens in new tab)') }}</span></a></p>{% endif %}
+      {% if o.content.todo %}<p class="small text-warning-emphasis mb-1"><i class="bi bi-hourglass" aria-hidden="true"></i> {{ _('Link to be verified before publishing.') }}</p>{% endif %}
+      {% if o.last_verified %}<p class="small tc-muted mb-0">{{ _('Last verified') }}: {{ o.last_verified.strftime('%d %b %Y') }}</p>{% endif %}
     </div></div>
     {% endfor %}
   </div>
 </section>
 
 <section aria-labelledby="art-title">
-  <h2 id="art-title" class="h5 mb-3"><i class="bi bi-journal-text" aria-hidden="true"></i> Learn the common scams</h2>
+  <h2 id="art-title" class="h5 mb-3"><i class="bi bi-journal-text" aria-hidden="true"></i> {{ _('Learn the common scams') }}</h2>
   <div class="row g-3">
     {% for a in articles %}
     <div class="col-md-6 col-xl-4"><a class="tc-card tc-shortcut" href="{{ url_for('safety.page', slug=a.slug) }}">
-      <div class="tc-eyebrow mb-1">{{ a.category }}</div><h3>{{ a.title }}</h3><p>{{ a.content.summary|truncate(120) }}</p></a></div>
+      <div class="tc-eyebrow mb-1">{{ _(a.category) }}</div><h3>{{ a.title }}</h3><p>{{ a.content.summary|truncate(120) }}</p></a></div>
     {% endfor %}
   </div>
 </section>

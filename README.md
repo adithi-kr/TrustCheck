@@ -49,6 +49,7 @@ You can also run `flask --app app run`.
 | `SESSION_COOKIE_SECURE` | no | `true` when served over HTTPS (default `true` in production) |
 | `RATELIMIT_STORAGE_URI` | no | `memory://` by default; use Redis when running several workers |
 | `ENABLE_ACCOUNTS` | no | Optional user accounts (`false` by default; only the table exists) |
+| `ENABLE_LANGUAGES` | no | Kannada/Hindi language switcher (`true` by default; `false` = English only) |
 
 Generate secrets with `python -c "import secrets; print(secrets.token_hex(32))"`.
 Production mode (`TRUSTCHECK_ENV=production`) refuses to start without `SECRET_KEY`, `HASH_SALT` and `ADMIN_PASSWORD`, and runs with debug off. Serve it with a WSGI server, for example `gunicorn "trustcheck:create_app('production')"`.
@@ -125,6 +126,25 @@ The call checker runs the same engine with extra rules from `seed/call_indicator
 **Call recordings (optional).** Install `faster-whisper` (`pip install faster-whisper`) to switch on recording upload. Audio is written to a temp file, transcribed **on this server** with Whisper's *translate* mode (so Hindi and other languages come out as English the rules understand), and deleted immediately – only the usual hash and redacted preview of the transcript are kept. The model is chosen with `WHISPER_MODEL` (default `small`; it downloads on first use). Uploads are limited to `CALL_AUDIO_MAX_BYTES` (20 MB) and `CALL_AUDIO_MAX_SECONDS` (10 min); the larger body size is allowed only on `POST /call/`. Without the package, the upload box is disabled and users type what they heard.
 
 Other tunables (thresholds, suspicious TLDs, shorteners, known brands, UPI handles, loan thresholds, the recurring-pattern threshold and rate limits) are all in `config.py`.
+
+---
+
+## 3a. Languages (English, ಕನ್ನಡ, हिन्दी)
+
+Users switch the interface language with the switcher in the top bar or sidebar. The choice is kept in a `lang` cookie for one year (`GET /lang/<code>?next=/path`, which only redirects to local paths). Turn the feature off with `ENABLE_LANGUAGES=false`: the switcher disappears and every page is English.
+
+- **What is translated:** all navigation, pages, forms, validation and error messages, and the full result of the Scam and Call Checkers (risk level, categories, explanations, actions, score breakdown). The insights charts and community report options are translated too.
+- **What stays English for now (phase 2):** the computed findings on the Payment and Loan pages, and the body text of the Safety Centre articles. Anything without a translation falls back to English, so a page never breaks.
+- **Detection is unchanged.** The rules still match English/Hinglish text, and anything the user types is shown exactly as they typed it.
+
+The translations live in `trustcheck/translations/<code>/*.json`. They are plain `"English text": "translation"` maps (`ui.json` for the interface, `rules.json` for indicator text). Keep `%(name)s` placeholders and HTML tags exactly as they appear in the key. Edits take effect on the next request. In templates, wrap text with `_("…")`, or with `_h("…")` when the text contains HTML. Then check coverage:
+
+```bash
+python -m trustcheck.i18n_extract            # coverage per language; exits 1 if anything is missing
+python -m trustcheck.i18n_extract --missing kn   # print the untranslated strings as JSON to fill in
+```
+
+`tests/test_i18n.py` fails if a catalog is incomplete or a placeholder or tag is lost. **The Kannada and Hindi text was machine-drafted and needs review by native speakers before launch.** Until that review is done, non-English pages show a note offering to switch back to English.
 
 ---
 

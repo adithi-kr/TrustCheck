@@ -3,6 +3,7 @@ from flask import Blueprint, current_app, render_template
 
 from ..extensions import limiter
 from ..forms import CallCheckForm, CheckForm
+from ..i18n import gettext as _
 from ..models import ScamIndicator
 from ..services import sanitizer, transcriber
 from ..services.call_analyzer import analyze_call
@@ -35,8 +36,8 @@ def analyse():
             heard = transcriber.transcribe(form.recording.data, form.recording.data.filename, config_dict())
         except transcriber.TranscriptionError as exc:
             if not typed and not form.context.data:
-                return _render_form(form, 400, audio_error=str(exc))
-            audio_error = str(exc)  # still check what was typed / ticked
+                return _render_form(form, 400, audio_error=_(exc.template, **exc.params))
+            audio_error = _(exc.template, **exc.params)  # still check what was typed / ticked
         else:
             transcript = f"{heard}\n{typed}".strip()[: current_app.config["MAX_MESSAGE_LENGTH"]]
             from_audio = True

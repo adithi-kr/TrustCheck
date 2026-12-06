@@ -1,57 +1,57 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header, status_badge %}
-{% block title %}Scam Insights{% endblock %}
+{% block title %}{{ _('Scam Insights') }}{% endblock %}
 {% block content %}
-{{ page_header('Scam Insights', 'Patterns from reviewed community reports: what is being reported, how often, and which indicators keep coming back.', 'Module 04') }}
+{{ page_header(_('Scam Insights'), _('Patterns from reviewed community reports: what is being reported, how often, and which indicators keep coming back.'), _('Module 04')) }}
 {% if data.total == 0 %}
-  <div class="tc-card tc-empty"><i class="bi bi-bar-chart" aria-hidden="true"></i>No reviewed reports yet, so there is nothing to chart.</div>
+  <div class="tc-card tc-empty"><i class="bi bi-bar-chart" aria-hidden="true"></i>{{ _('No reviewed reports yet, so there is nothing to chart.') }}</div>
 {% else %}
-<p class="small tc-muted">Based on <strong>{{ data.total }}</strong> reviewed reports. Pending and rejected reports are not included.</p>
-<p class="alert alert-warning chart-fallback-note" hidden>Charts could not load. The data tables below show the same information.</p>
+<p class="small tc-muted">{{ _h('Based on <strong>%(n)s</strong> reviewed reports. Pending and rejected reports are not included.', n=data.total) }}</p>
+<p class="alert alert-warning chart-fallback-note" hidden>{{ _('Charts could not load. The data tables below show the same information.') }}</p>
 <div class="row g-4">
   <section class="col-lg-7" aria-labelledby="cat-title">
     <div class="tc-card h-100">
-      <h2 id="cat-title" class="tc-card-title"><i class="bi bi-bar-chart-line" aria-hidden="true"></i>Top reported categories</h2>
+      <h2 id="cat-title" class="tc-card-title"><i class="bi bi-bar-chart-line" aria-hidden="true"></i>{{ _('Top reported categories') }}</h2>
       <div class="chart-box"><canvas id="chart-categories" role="img" aria-labelledby="cat-title" aria-describedby="cat-table"></canvas></div>
-      <details class="mt-2"><summary class="small">Show data table</summary>
-        <table id="cat-table" class="table table-sm small mt-2"><caption class="visually-hidden">Reports by category</caption>
-          <thead><tr><th scope="col">Category</th><th scope="col" class="text-end">Reports</th></tr></thead>
-          <tbody>{% for l in data.categories.labels %}<tr><td>{{ l }}</td><td class="text-end">{{ data.categories.counts[loop.index0] }}</td></tr>{% endfor %}</tbody></table>
+      <details class="mt-2"><summary class="small">{{ _('Show data table') }}</summary>
+        <table id="cat-table" class="table table-sm small mt-2"><caption class="visually-hidden">{{ _('Reports by category') }}</caption>
+          <thead><tr><th scope="col">{{ _('Category') }}</th><th scope="col" class="text-end">{{ _('Reports') }}</th></tr></thead>
+          <tbody>{% for l in data.categories.labels %}<tr><td>{{ _(l) }}</td><td class="text-end">{{ data.categories.counts[loop.index0] }}</td></tr>{% endfor %}</tbody></table>
       </details>
     </div>
   </section>
   <section class="col-lg-5" aria-labelledby="share-title">
     <div class="tc-card h-100">
-      <h2 id="share-title" class="tc-card-title"><i class="bi bi-pie-chart" aria-hidden="true"></i>Category share</h2>
+      <h2 id="share-title" class="tc-card-title"><i class="bi bi-pie-chart" aria-hidden="true"></i>{{ _('Category share') }}</h2>
       <div class="chart-box"><canvas id="chart-share" role="img" aria-labelledby="share-title" aria-describedby="cat-table"></canvas></div>
-      <p class="small tc-muted mt-2 mb-0">Same data as the table under "Top reported categories".</p>
+      <p class="small tc-muted mt-2 mb-0">{{ _('Same data as the table under "Top reported categories".') }}</p>
     </div>
   </section>
   <section class="col-lg-7" aria-labelledby="trend-title">
     <div class="tc-card h-100">
       <div class="d-flex flex-wrap justify-content-between gap-2">
-        <h2 id="trend-title" class="tc-card-title"><i class="bi bi-calendar-week" aria-hidden="true"></i><span id="trend-caption">Reports per month</span></h2>
-        <div class="tc-tabs" role="group" aria-label="Time period">
-          <a href="#trend-title" role="button" class="active" data-trend="monthly" aria-pressed="true">Monthly</a>
-          <a href="#trend-title" role="button" data-trend="weekly" aria-pressed="false">Weekly</a>
+        <h2 id="trend-title" class="tc-card-title"><i class="bi bi-calendar-week" aria-hidden="true"></i><span id="trend-caption" data-monthly="{{ _('Reports per month') }}" data-weekly="{{ _('Reports per week') }}">{{ _('Reports per month') }}</span></h2>
+        <div class="tc-tabs" role="group" aria-label="{{ _('Time period') }}">
+          <a href="#trend-title" role="button" class="active" data-trend="monthly" aria-pressed="true">{{ _('Monthly') }}</a>
+          <a href="#trend-title" role="button" data-trend="weekly" aria-pressed="false">{{ _('Weekly') }}</a>
         </div>
       </div>
       <div class="chart-box"><canvas id="chart-trend" role="img" aria-labelledby="trend-title" aria-describedby="trend-table"></canvas></div>
-      <details class="mt-2"><summary class="small">Show data table</summary>
-        <table id="trend-table" class="table table-sm small mt-2"><caption class="visually-hidden">Reports per month</caption>
-          <thead><tr><th scope="col">Month</th><th scope="col" class="text-end">Reports</th></tr></thead>
+      <details class="mt-2"><summary class="small">{{ _('Show data table') }}</summary>
+        <table id="trend-table" class="table table-sm small mt-2"><caption class="visually-hidden">{{ _('Reports per month') }}</caption>
+          <thead><tr><th scope="col">{{ _('Month') }}</th><th scope="col" class="text-end">{{ _('Reports') }}</th></tr></thead>
           <tbody>{% for l in data.monthly.labels %}<tr><td>{{ l }}</td><td class="text-end">{{ data.monthly.counts[loop.index0] }}</td></tr>{% endfor %}</tbody></table>
       </details>
     </div>
   </section>
   <section class="col-lg-5" aria-labelledby="ch-title">
     <div class="tc-card h-100">
-      <h2 id="ch-title" class="tc-card-title"><i class="bi bi-broadcast" aria-hidden="true"></i>How scams reached people</h2>
+      <h2 id="ch-title" class="tc-card-title"><i class="bi bi-broadcast" aria-hidden="true"></i>{{ _('How scams reached people') }}</h2>
       <ul class="list-unstyled mb-0">
         {% set mx = data.channels.counts|max %}
         {% for l in data.channels.labels %}
-        <li class="mb-2"><div class="d-flex justify-content-between small"><span>{{ l }}</span><strong>{{ data.channels.counts[loop.index0] }}</strong></div>
-          <div class="progress" role="progressbar" aria-label="{{ l }}" aria-valuenow="{{ data.channels.counts[loop.index0] }}" aria-valuemin="0" aria-valuemax="{{ mx }}">
+        <li class="mb-2"><div class="d-flex justify-content-between small"><span>{{ _(l) }}</span><strong>{{ data.channels.counts[loop.index0] }}</strong></div>
+          <div class="progress" role="progressbar" aria-label="{{ _(l) }}" aria-valuenow="{{ data.channels.counts[loop.index0] }}" aria-valuemin="0" aria-valuemax="{{ mx }}">
             <div class="progress-bar bg-teal" data-width="{{ (100 * data.channels.counts[loop.index0] / mx)|round|int }}"></div></div></li>
         {% endfor %}
       </ul>
@@ -60,16 +60,16 @@
 </div>
 
 <section class="tc-card mt-4" aria-labelledby="rec-title">
-  <h2 id="rec-title" class="tc-card-title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>Recurring indicators</h2>
-  <p class="small tc-muted">Indicators that appear in {{ config.RECURRING_THRESHOLD }} or more reviewed reports. Contacts are masked and links defanged. A recurring indicator is a <em>reported</em> indicator, not proof of wrongdoing.</p>
+  <h2 id="rec-title" class="tc-card-title"><i class="bi bi-arrow-repeat" aria-hidden="true"></i>{{ _('Recurring indicators') }}</h2>
+  <p class="small tc-muted">{{ _h('Indicators that appear in %(n)s or more reviewed reports. Contacts are masked and links defanged. A recurring indicator is a <em>reported</em> indicator, not proof of wrongdoing.', n=config.RECURRING_THRESHOLD) }}</p>
   {% if data.recurring %}
   <div class="table-responsive"><table class="table align-middle">
-    <thead><tr><th scope="col">Indicator</th><th scope="col">Type</th><th scope="col" class="text-end">Reports</th><th scope="col">First seen</th><th scope="col">Last seen</th><th scope="col">Status</th></tr></thead>
+    <thead><tr><th scope="col">{{ _('Indicator') }}</th><th scope="col">{{ _('Type') }}</th><th scope="col" class="text-end">{{ _('Reports') }}</th><th scope="col">{{ _('First seen') }}</th><th scope="col">{{ _('Last seen') }}</th><th scope="col">{{ _('Status') }}</th></tr></thead>
     <tbody>{% for r in data.recurring %}<tr>
-      <td><span class="tc-indicator">{{ r.indicator }}</span></td><td class="text-capitalize">{{ r.type }}</td><td class="text-end fw-bold">{{ r.count }}</td>
+      <td><span class="tc-indicator">{{ r.indicator }}</span></td><td class="text-capitalize">{{ _(r.type) }}</td><td class="text-end fw-bold">{{ r.count }}</td>
       <td>{{ r.first_seen }}</td><td>{{ r.last_seen }}</td><td>{{ status_badge(r.status) }}</td></tr>{% endfor %}</tbody>
   </table></div>
-  {% else %}<div class="tc-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>No indicator has reached the recurring threshold yet.</div>{% endif %}
+  {% else %}<div class="tc-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>{{ _('No indicator has reached the recurring threshold yet.') }}</div>{% endif %}
 </section>
 <script type="application/json" id="insights-data">{{ data|tojson }}</script>
 {% endif %}

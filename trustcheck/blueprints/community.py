@@ -11,6 +11,7 @@ from flask import Blueprint, current_app, redirect, render_template, request, ur
 
 from ..db import db, utcnow
 from ..extensions import limiter
+from ..i18n import gettext as _
 from ..forms import ReportFilterForm, ReportForm
 from ..models import REPORT_CATEGORIES, SOURCE_CHANNELS, CommunityReport
 from ..services import sanitizer
@@ -82,7 +83,7 @@ def report():
     if not form.validate_on_submit():
         return render_template("community/report.html", form=form), 400
     if form.incident_date.data > date.today():
-        form.incident_date.errors.append("The incident date can't be in the future.")
+        form.incident_date.errors.append(_("The incident date can't be in the future."))
         return render_template("community/report.html", form=form), 400
 
     prepared, extra_url = _prepare(form)

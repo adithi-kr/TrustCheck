@@ -1,26 +1,26 @@
 {% extends "checker/result.html" %}
-{% block module_name %}Call Checker{% endblock %}
-{% block high_verdict %}This call shows strong signs of a scam. Hang up if you're still on it.{% endblock %}
+{% block module_name %}{{ _('Call Checker') }}{% endblock %}
+{% block high_verdict %}{{ _("This call shows strong signs of a scam. Hang up if you're still on it.") }}{% endblock %}
 
 {% block message_section %}
 {% if audio_error %}
-<div class="alert alert-warning small" role="status"><i class="bi bi-mic-mute" aria-hidden="true"></i> {{ audio_error }} We checked what you typed and ticked instead.</div>
+<div class="alert alert-warning small" role="status"><i class="bi bi-mic-mute" aria-hidden="true"></i> {{ audio_error }} {{ _('We checked what you typed and ticked instead.') }}</div>
 {% endif %}
 {% if message %}
 <section class="tc-card" aria-labelledby="msg-title">
-  <h2 id="msg-title" class="tc-card-title"><i class="bi bi-chat-quote" aria-hidden="true"></i>{{ 'What we heard in the recording' if from_audio else 'What the caller said' }} <span class="small fw-normal tc-muted">(highlighted parts matched a rule)</span></h2>
-  {% if from_audio %}<p class="small tc-muted">Automatic transcript (translated to English) – it may contain mistakes. The recording itself has already been deleted.</p>{% endif %}
+  <h2 id="msg-title" class="tc-card-title"><i class="bi bi-chat-quote" aria-hidden="true"></i>{{ _('What we heard in the recording') if from_audio else _('What the caller said') }} <span class="small fw-normal tc-muted">{{ _('(highlighted parts matched a rule)') }}</span></h2>
+  {% if from_audio %}<p class="small tc-muted">{{ _('Automatic transcript (translated to English) – it may contain mistakes. The recording itself has already been deleted.') }}</p>{% endif %}
   <div class="tc-message">{{ result.highlighted_html }}</div>
 </section>
 {% endif %}
 {% endblock %}
 
 {% block quicklinks %}
-<a href="{{ url_for('safety.page', slug='made-fraudulent-payment') }}"><i class="bi bi-currency-rupee" aria-hidden="true"></i>I already sent money</a>
-<a href="{{ url_for('safety.page', slug='shared-otp-or-pin') }}"><i class="bi bi-key" aria-hidden="true"></i>I shared an OTP, PIN or card details</a>
-<a href="{{ url_for('safety.page', slug='clicked-suspicious-link') }}"><i class="bi bi-phone" aria-hidden="true"></i>I installed an app they asked for</a>
+<a href="{{ url_for('safety.page', slug='made-fraudulent-payment') }}"><i class="bi bi-currency-rupee" aria-hidden="true"></i>{{ _('I already sent money') }}</a>
+<a href="{{ url_for('safety.page', slug='shared-otp-or-pin') }}"><i class="bi bi-key" aria-hidden="true"></i>{{ _('I shared an OTP, PIN or card details') }}</a>
+<a href="{{ url_for('safety.page', slug='clicked-suspicious-link') }}"><i class="bi bi-phone" aria-hidden="true"></i>{{ _('I installed an app they asked for') }}</a>
 {% endblock %}
 
-{% block disclaimer %}<strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot know who was really on the call – voices and caller ID can be faked. Always call the person or organisation back on a number you already trust.{% endblock %}
+{% block disclaimer %}{{ _h('<strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot know who was really on the call – voices and caller ID can be faked. Always call the person or organisation back on a number you already trust.') }}{% endblock %}
 
-{% block check_again %}<a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('call.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Check another call</a>{% endblock %}
+{% block check_again %}<a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('call.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> {{ _('Check another call') }}</a>{% endblock %}

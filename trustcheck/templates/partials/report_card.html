@@ -1,14 +1,14 @@
 {% from "partials/macros.html" import status_badge %}
 <article class="tc-card tc-report" aria-labelledby="rep-{{ r.id }}">
   <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
-    <h3 id="rep-{{ r.id }}" class="h6 mb-0"><span class="tc-muted">{{ r.report_code }}</span> · {{ r.category }}</h3>
+    <h3 id="rep-{{ r.id }}" class="h6 mb-0"><span class="tc-muted">{{ r.report_code }}</span> · {{ _(r.category) }}</h3>
     {{ status_badge(r.status) }}
   </div>
   <p class="desc mb-2">{{ r.description_sanitized }}</p>
   <div class="meta">
     {% if r.indicator_masked %}<span><i class="bi bi-{{ {'url': 'link-45deg', 'phone': 'telephone', 'upi': 'currency-rupee', 'email': 'envelope'}.get(r.indicator_type, 'tag') }}" aria-hidden="true"></i>
-      Reported indicator ({{ r.indicator_type }}): <span class="tc-indicator">{{ r.indicator_masked }}</span></span>{% endif %}
+      {{ _('Reported indicator') }} ({{ _(r.indicator_type) }}): <span class="tc-indicator">{{ r.indicator_masked }}</span></span>{% endif %}
     <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ r.incident_date.strftime('%d %b %Y') if r.incident_date else '—' }}</span>
-    <span><i class="bi bi-broadcast" aria-hidden="true"></i> Via {{ r.source_channel }}</span>
+    <span><i class="bi bi-broadcast" aria-hidden="true"></i> {{ _('Via %(channel)s', channel=_(r.source_channel)) }}</span>
   </div>
 </article>

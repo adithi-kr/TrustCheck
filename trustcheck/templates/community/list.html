@@ -1,43 +1,43 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header, status_badge %}
-{% block title %}Community Alerts{% endblock %}
+{% block title %}{{ _('Community Alerts') }}{% endblock %}
 {% block content %}
 <div class="d-flex flex-wrap justify-content-between align-items-start gap-3">
-  {{ page_header('Community Scam Alerts', 'Reported indicators from people like you, published after a moderator has checked them for personal information.', 'Module 03') }}
-  <a class="btn btn-primary" href="{{ url_for('community.report') }}"><i class="bi bi-flag" aria-hidden="true"></i> Report a scam</a>
+  {{ page_header(_('Community Scam Alerts'), _('Reported indicators from people like you, published after a moderator has checked them for personal information.'), _('Module 03')) }}
+  <a class="btn btn-primary" href="{{ url_for('community.report') }}"><i class="bi bi-flag" aria-hidden="true"></i> {{ _('Report a scam') }}</a>
 </div>
 <div class="tc-banner mb-4" role="note"><i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-  <div>Reports are submitted by the community and reviewed for personal information. A report does not prove wrongdoing. Links are shown defanged and phone numbers/UPI IDs are partly masked.</div></div>
+  <div>{{ _('Reports are submitted by the community and reviewed for personal information. A report does not prove wrongdoing. Links are shown defanged and phone numbers/UPI IDs are partly masked.') }}</div></div>
 
-<form class="tc-card mb-4" method="get" role="search" aria-label="Filter reports">
+<form class="tc-card mb-4" method="get" role="search" aria-label="{{ _('Filter reports') }}">
   <div class="row g-3 align-items-end">
-    <div class="col-md-4">{{ form.q.label(class_="form-label") }}{{ form.q(class_="form-control", placeholder="e.g. KYC, electricity, R012") }}</div>
+    <div class="col-md-4">{{ form.q.label(class_="form-label") }}{{ form.q(class_="form-control", placeholder=_("e.g. KYC, electricity, R012")) }}</div>
     <div class="col-md-4 col-lg-3">{{ form.category.label(class_="form-label") }}{{ form.category(class_="form-select") }}</div>
     <div class="col-md-4 col-lg-2">{{ form.indicator_type.label(class_="form-label") }}{{ form.indicator_type(class_="form-select") }}</div>
     <div class="col-6 col-lg-3 col-xl-auto">{{ form.date_from.label(class_="form-label") }}{{ form.date_from(class_="form-control") }}</div>
     <div class="col-6 col-lg-3 col-xl-auto">{{ form.date_to.label(class_="form-label") }}{{ form.date_to(class_="form-control") }}</div>
     <div class="col-12 col-lg d-flex gap-2">
-      <button class="btn btn-navy" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> Filter</button>
-      {% if filters_active %}<a class="btn btn-outline-navy" href="{{ url_for('community.index') }}">Clear</a>{% endif %}
+      <button class="btn btn-navy" type="submit"><i class="bi bi-funnel" aria-hidden="true"></i> {{ _('Filter') }}</button>
+      {% if filters_active %}<a class="btn btn-outline-navy" href="{{ url_for('community.index') }}">{{ _('Clear') }}</a>{% endif %}
     </div>
   </div>
 </form>
 
-<p class="tc-muted small" aria-live="polite">{{ pagination.total }} reviewed report{{ 's' if pagination.total != 1 }}{{ ' match your filters' if filters_active }}.</p>
+<p class="tc-muted small" aria-live="polite">{% if filters_active %}{{ _('Reviewed reports matching your filters: %(n)s', n=pagination.total) }}{% else %}{{ _('Reviewed reports: %(n)s', n=pagination.total) }}{% endif %}</p>
 {% if pagination.items %}
   {% for r in pagination.items %}{% include "partials/report_card.html" %}{% endfor %}
   {% if pagination.pages > 1 %}
-  <nav class="mt-4" aria-label="Report pages"><ul class="pagination justify-content-center flex-wrap">
-    <li class="page-item {{ 'disabled' if not pagination.has_prev }}"><a class="page-link" href="{{ url_for('community.index', page=pagination.prev_num, **args) if pagination.has_prev else '#' }}">Previous</a></li>
+  <nav class="mt-4" aria-label="{{ _('Report pages') }}"><ul class="pagination justify-content-center flex-wrap">
+    <li class="page-item {{ 'disabled' if not pagination.has_prev }}"><a class="page-link" href="{{ url_for('community.index', page=pagination.prev_num, **args) if pagination.has_prev else '#' }}">{{ _('Previous') }}</a></li>
     {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=1, right_current=2) %}
       {% if p %}<li class="page-item {{ 'active' if p == pagination.page }}"><a class="page-link" href="{{ url_for('community.index', page=p, **args) }}" {% if p == pagination.page %}aria-current="page"{% endif %}>{{ p }}</a></li>
       {% else %}<li class="page-item disabled"><span class="page-link">…</span></li>{% endif %}
     {% endfor %}
-    <li class="page-item {{ 'disabled' if not pagination.has_next }}"><a class="page-link" href="{{ url_for('community.index', page=pagination.next_num, **args) if pagination.has_next else '#' }}">Next</a></li>
+    <li class="page-item {{ 'disabled' if not pagination.has_next }}"><a class="page-link" href="{{ url_for('community.index', page=pagination.next_num, **args) if pagination.has_next else '#' }}">{{ _('Next') }}</a></li>
   </ul></nav>
   {% endif %}
 {% else %}
   <div class="tc-card tc-empty"><i class="bi bi-inbox" aria-hidden="true"></i>
-    {% if filters_active %}No reviewed reports match these filters. <a href="{{ url_for('community.index') }}">Clear filters</a>{% else %}No reviewed reports yet.{% endif %}</div>
+    {% if filters_active %}{{ _('No reviewed reports match these filters.') }} <a href="{{ url_for('community.index') }}">{{ _('Clear filters') }}</a>{% else %}{{ _('No reviewed reports yet.') }}{% endif %}</div>
 {% endif %}
 {% endblock %}

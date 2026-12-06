@@ -99,6 +99,8 @@ class AnalysisResult:
     highlighted_html: Markup
     categories: list[str] = field(default_factory=list)
     adjusted_reason: str | None = None
+    # Same reasons as (English template, params) pairs, for translation.
+    reason_parts: list[tuple[str, dict]] = field(default_factory=list)
 
     @property
     def is_empty(self) -> bool:
@@ -198,7 +200,7 @@ class ScamAnalyzer:
         return signals
 
     # ----------------------------------------------------------------- score
-    def _score(self, signals: list[Signal]) -> tuple[int, str, str | None]:
+    def _score(self, signals: list[Signal]) -> tuple[int, str, list[tuple[str, dict]]]:
         """Sum weights (each category capped), add a combination bonus, cap at 100.
 
         Critical signals (OTP/PIN requests, reviewed-report URL matches, ...)
@@ -209,10 +211,11 @@ class ScamAnalyzer:
         for s in signals:
             per_cat[s.category] = per_cat.get(s.category, 0) + s.weight
         score = sum(min(v, cfg["CATEGORY_WEIGHT_CAP"]) for v in per_cat.values())
-        reasons = []
+        reasons: list[tuple[str, dict]] = []
         if len(per_cat) >= cfg["COMBINATION_MIN_CATEGORIES"]:
             score += cfg["COMBINATION_BONUS"]
-            reasons.append(f"+{cfg['COMBINATION_BONUS']} because {len(per_cat)} different kinds of warning signs appear together.")
+            reasons.append(("+%(bonus)s because %(n)s different kinds of warning signs appear together.",
+                            {"bonus": cfg["COMBINATION_BONUS"], "n": len(per_cat)}))
         score = min(score, cfg["MAX_RISK_SCORE"])
 
         critical = [s for s in signals if s.category in cfg["FORCE_MEDIUM_CATEGORIES"]
@@ -221,11 +224,13 @@ class ScamAnalyzer:
             others = [s for s in signals if s is not critical[0]]
             if others and score < cfg["RISK_THRESHOLD_HIGH"]:
                 score = cfg["RISK_THRESHOLD_HIGH"]
-                reasons.append(f"Raised to High: a serious warning sign ({critical[0].category.lower()}) appears together with other signs.")
+                reasons.append(("Raised to High: a serious warning sign (%(cat)s) appears together with other signs.",
+                                {"cat": critical[0].category}))
             elif score < cfg["RISK_THRESHOLD_MEDIUM"]:
                 score = cfg["RISK_THRESHOLD_MEDIUM"]
-                reasons.append(f"Raised to at least Medium because of a serious warning sign ({critical[0].category.lower()}).")
-        return score, self.level_for(score), " ".join(reasons) or None
+                reasons.append(("Raised to at least Medium because of a serious warning sign (%(cat)s).",
+                                {"cat": critical[0].category}))
+        return score, self.level_for(score), reasons
 
     def level_for(self, score: int) -> str:
         if score >= self.cfg["RISK_THRESHOLD_HIGH"]:
@@ -260,7 +265,8 @@ class ScamAnalyzer:
                                       f"{analysis.defanged} ({f.snippet})" if f.snippet else analysis.defanged,
                                       source="url"))
 
-        score, level, reason = self._score(signals)
+        score, level, reasons = self._score(signals)
+        reason = " ".join(t % {k: (v.lower() if k == "cat" else v) for k, v in p.items()} for t, p in reasons) or None
         categories = sorted({s.category for s in signals},
                             key=lambda c: CATEGORY_PRIORITY.index(c) if c in CATEGORY_PRIORITY else 99)
         return AnalysisResult(
@@ -270,7 +276,7 @@ class ScamAnalyzer:
             actions=self._actions(categories, signals),
             help_links=[CATEGORY_HELP[c] for c in categories if c in CATEGORY_HELP],
             highlighted_html=highlight(message, [s.snippet for s in signals if s.source == "message"]),
-            categories=categories, adjusted_reason=reason,
+            categories=categories, adjusted_reason=reason, reason_parts=reasons,
         )
 
     @staticmethod

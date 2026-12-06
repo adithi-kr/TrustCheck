@@ -38,7 +38,7 @@
   var insights = readJSON("insights-data");
   if (insights) {
     bar("chart-categories", insights.categories.labels, [{
-      label: "Reviewed reports", data: insights.categories.counts, backgroundColor: NAVY, borderRadius: 8, maxBarThickness: 42
+      label: (insights.i18n && insights.i18n.reviewed) || "Reviewed reports", data: insights.categories.counts, backgroundColor: NAVY, borderRadius: 8, maxBarThickness: 42
     }], { indexAxis: "y", scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { grid: { display: false } } } });
 
     var dEl = document.getElementById("chart-share");
@@ -52,7 +52,7 @@
     }
 
     var trend = bar("chart-trend", insights.monthly.labels, [{
-      label: "Reports", data: insights.monthly.counts, backgroundColor: TEAL, borderRadius: 8, maxBarThickness: 48
+      label: (insights.i18n && insights.i18n.reports) || "Reports", data: insights.monthly.counts, backgroundColor: TEAL, borderRadius: 8, maxBarThickness: 48
     }]);
     document.querySelectorAll("[data-trend]").forEach(function (btn) {
       btn.addEventListener("click", function () {
@@ -66,7 +66,7 @@
         trend.data.datasets[0].data = insights[key].counts;
         trend.update();
         var cap = document.getElementById("trend-caption");
-        if (cap) cap.textContent = key === "weekly" ? "Reports per week" : "Reports per month";
+        if (cap) cap.textContent = cap.getAttribute(key === "weekly" ? "data-weekly" : "data-monthly") || (key === "weekly" ? "Reports per week" : "Reports per month");
       });
     });
   }
@@ -74,7 +74,7 @@
   // ---- Loan page
   var loan = readJSON("loan-data");
   if (loan) {
-    bar("chart-loan", ["Amount offered", "You actually receive", "You must repay"], [{
+    bar("chart-loan", loan.labels || ["Amount offered", "You actually receive", "You must repay"], [{
       label: "₹", data: [loan.amount, loan.net_received, loan.total_repayment],
       backgroundColor: ["#94A3B8", TEAL, "#EF4444"], borderRadius: 10, maxBarThickness: 70
     }], { plugins: { legend: { display: false },

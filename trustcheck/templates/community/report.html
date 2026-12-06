@@ -1,11 +1,11 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header, field %}
-{% block title %}Report a scam{% endblock %}
+{% block title %}{{ _('Report a scam') }}{% endblock %}
 {% block content %}
-{{ page_header('Report a scam', 'Help others by sharing what happened. Your report is checked by a moderator before it appears publicly.', 'Community Alerts') }}
+{{ page_header(_('Report a scam'), _('Help others by sharing what happened. Your report is checked by a moderator before it appears publicly.'), _('Community Alerts')) }}
 <div class="row g-4">
   <div class="col-lg-8">
-    {% if prefilled %}<div class="alert alert-info" role="status"><i class="bi bi-magic" aria-hidden="true"></i> We pre-filled this from your check, with sensitive details already removed. Please review and complete it.</div>{% endif %}
+    {% if prefilled %}<div class="alert alert-info" role="status"><i class="bi bi-magic" aria-hidden="true"></i> {{ _('We pre-filled this from your check, with sensitive details already removed. Please review and complete it.') }}</div>{% endif %}
     <form class="tc-card" method="post" action="{{ url_for('community.report') }}" novalidate>
       {{ form.csrf_token }}
       <input type="hidden" name="action" value="preview">
@@ -16,26 +16,26 @@
       <div class="mb-3">
         {{ form.description.label(class_="form-label") }}
         {{ form.description(class_="form-control" ~ (' is-invalid' if form.description.errors), rows=6, maxlength=1000, **{'data-maxlength': '1000', 'aria-describedby': 'description-count description-help'}) }}
-        <div class="d-flex justify-content-between"><span id="description-help" class="form-text">Describe the scam, not the person. Don't include your own OTPs, account numbers or anyone's full name.</span><span id="description-count" class="char-count"></span></div>
+        <div class="d-flex justify-content-between"><span id="description-help" class="form-text">{{ _("Describe the scam, not the person. Don't include your own OTPs, account numbers or anyone's full name.") }}</span><span id="description-count" class="char-count"></span></div>
         {% if form.description.errors %}<div class="invalid-feedback d-block" role="alert">{{ form.description.errors|join(' ') }}</div>{% endif %}
       </div>
       <div class="row">
-        <div class="col-md-6">{{ field(form.suspicious_url, 'It will be shown defanged and never as a clickable link.', attrs={'placeholder': 'e.g. http://example-kyc.xyz', 'inputmode': 'url'}) }}</div>
-        <div class="col-md-6">{{ field(form.suspicious_contact, 'Shown partly masked, e.g. 98XXXXX210.', attrs={'placeholder': 'e.g. 98XXXXXXXX or name@ybl'}) }}</div>
+        <div class="col-md-6">{{ field(form.suspicious_url, _('It will be shown defanged and never as a clickable link.'), attrs={'placeholder': _('e.g. http://example-kyc.xyz'), 'inputmode': 'url'}) }}</div>
+        <div class="col-md-6">{{ field(form.suspicious_contact, _('Shown partly masked, e.g. 98XXXXX210.'), attrs={'placeholder': _('e.g. 98XXXXXXXX or name@ybl')}) }}</div>
         <div class="col-md-6">{{ field(form.incident_date) }}</div>
       </div>
-      <button class="btn btn-primary" type="submit"><i class="bi bi-eye" aria-hidden="true"></i> Preview redacted report</button>
+      <button class="btn btn-primary" type="submit"><i class="bi bi-eye" aria-hidden="true"></i> {{ _('Preview redacted report') }}</button>
     </form>
   </div>
   <aside class="col-lg-4">
     <div class="tc-card">
-      <h2 class="tc-card-title"><i class="bi bi-shield-lock" aria-hidden="true"></i>How we protect privacy</h2>
+      <h2 class="tc-card-title"><i class="bi bi-shield-lock" aria-hidden="true"></i>{{ _('How we protect privacy') }}</h2>
       <ul class="small ps-3 mb-0 d-grid gap-2">
-        <li>OTPs, PINs, card, Aadhaar, account and PAN numbers and email addresses are removed automatically.</li>
-        <li>Names introduced like "Mr. X" or "my name is X" are removed.</li>
-        <li>Phone numbers and UPI IDs are masked; we store only a secure hash to spot repeats.</li>
-        <li>You'll see exactly what will be stored before you submit.</li>
-        <li>Reports describe <em>reported indicators</em>, never "confirmed scammers".</li>
+        <li>{{ _('OTPs, PINs, card, Aadhaar, account and PAN numbers and email addresses are removed automatically.') }}</li>
+        <li>{{ _('Names introduced like "Mr. X" or "my name is X" are removed.') }}</li>
+        <li>{{ _('Phone numbers and UPI IDs are masked; we store only a secure hash to spot repeats.') }}</li>
+        <li>{{ _("You'll see exactly what will be stored before you submit.") }}</li>
+        <li>{{ _h('Reports describe <em>reported indicators</em>, never "confirmed scammers".') }}</li>
       </ul>
     </div>
   </aside>

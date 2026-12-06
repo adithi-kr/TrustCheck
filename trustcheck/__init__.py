@@ -74,6 +74,8 @@ def create_app(config_name: str | None = None) -> Flask:
     csrf.init_app(app)
     limiter.init_app(app)
 
+    from . import i18n
+    i18n.init_app(app)
     _register_blueprints(app)
     _register_security(app)
     _register_errors(app)
@@ -117,8 +119,10 @@ def _register_security(app: Flask) -> None:
 
 
 def _register_errors(app: Flask) -> None:
-    def page(code: int, title: str, message: str):
-        return render_template("errors/error.html", code=code, title=title, message=message), code
+    from .i18n import gettext as _
+
+    def page(code: int, title: str, message: str, **params):
+        return render_template("errors/error.html", code=code, title=_(title), message=_(message, **params)), code
 
     @app.errorhandler(400)
     def bad_request(_e):
@@ -135,9 +139,9 @@ def _register_errors(app: Flask) -> None:
     @app.errorhandler(413)
     def too_large(_e):
         if request.path.rstrip("/") == "/call":
-            limit = app.config["CALL_AUDIO_MAX_BYTES"] // (1024 * 1024)
             return page(413, "That recording is too large",
-                        f"Please upload a recording under {limit} MB, trim it to the suspicious part, or type what you heard.")
+                        "Please upload a recording under %(mb)s MB, trim it to the suspicious part, or type what you heard.",
+                        mb=app.config["CALL_AUDIO_MAX_BYTES"] // (1024 * 1024))
         return page(413, "That was too long", "The text you submitted is too long. Please shorten it and try again.")
 
     @app.errorhandler(429)

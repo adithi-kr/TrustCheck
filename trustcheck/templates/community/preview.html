@@ -1,23 +1,23 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header %}
-{% block title %}Preview your report{% endblock %}
+{% block title %}{{ _('Preview your report') }}{% endblock %}
 {% block content %}
-{{ page_header('Check your report before submitting', 'This is exactly what will be stored and, after review, shown publicly.', 'Community Alerts') }}
+{{ page_header(_('Check your report before submitting'), _('This is exactly what will be stored and, after review, shown publicly.'), _('Community Alerts')) }}
 <div class="row g-4">
   <div class="col-lg-8">
     <section class="tc-card tc-report" aria-labelledby="pv-title">
-      <h2 id="pv-title" class="h6"><span class="tc-muted">New report</span> · {{ form.category.data }}</h2>
+      <h2 id="pv-title" class="h6"><span class="tc-muted">{{ _('New report') }}</span> · {{ _(form.category.data) }}</h2>
       <p class="desc">{{ prepared.description }}{% if extra_url %}
-Link: {{ extra_url }}{% endif %}</p>
+{{ _('Link') }}: {{ extra_url }}{% endif %}</p>
       <div class="meta">
-        {% if prepared.indicator_masked %}<span>Reported indicator ({{ prepared.indicator_type }}): <span class="tc-indicator">{{ prepared.indicator_masked }}</span></span>{% endif %}
+        {% if prepared.indicator_masked %}<span>{{ _('Reported indicator') }} ({{ _(prepared.indicator_type) }}): <span class="tc-indicator">{{ prepared.indicator_masked }}</span></span>{% endif %}
         <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ form.incident_date.data.strftime('%d %b %Y') }}</span>
-        <span><i class="bi bi-broadcast" aria-hidden="true"></i> Via {{ form.source_channel.data }}</span>
+        <span><i class="bi bi-broadcast" aria-hidden="true"></i> {{ _('Via %(channel)s', channel=_(form.source_channel.data)) }}</span>
       </div>
     </section>
     {% if prepared.redactions %}
     <div class="alert alert-success mt-3" role="status"><i class="bi bi-shield-check" aria-hidden="true"></i>
-      We removed {{ prepared.redactions|length }} sensitive item{{ 's' if prepared.redactions|length != 1 }}:
+      {{ _('Sensitive items we removed: %(n)s', n=prepared.redactions|length) }} –
       {{ prepared.redactions|unique|map('upper')|join(', ') }}.</div>
     {% endif %}
     <form method="post" action="{{ url_for('community.report') }}" class="d-flex flex-wrap gap-2 mt-3">
@@ -27,14 +27,14 @@ Link: {{ extra_url }}{% endif %}</p>
       {% for f in [form.category, form.suspicious_url, form.suspicious_contact, form.incident_date, form.source_channel] %}
         <input type="hidden" name="{{ f.name }}" value="{{ f._value() if f.name == 'incident_date' else (f.data or '') }}">
       {% endfor %}
-      <button class="btn btn-primary" type="submit" name="action" value="confirm"><i class="bi bi-send" aria-hidden="true"></i> Submit for review</button>
-      <button class="btn btn-outline-navy" type="submit" name="action" value="edit"><i class="bi bi-pencil" aria-hidden="true"></i> Go back and edit</button>
+      <button class="btn btn-primary" type="submit" name="action" value="confirm"><i class="bi bi-send" aria-hidden="true"></i> {{ _('Submit for review') }}</button>
+      <button class="btn btn-outline-navy" type="submit" name="action" value="edit"><i class="bi bi-pencil" aria-hidden="true"></i> {{ _('Go back and edit') }}</button>
     </form>
   </div>
   <aside class="col-lg-4">
     <div class="tc-card small">
-      <h2 class="tc-card-title"><i class="bi bi-info-circle" aria-hidden="true"></i>What happens next</h2>
-      <ol class="ps-3 mb-0 d-grid gap-1"><li>Your report is saved as <strong>Pending Review</strong>.</li><li>A moderator checks it and may redact more.</li><li>If approved, it appears in Community Alerts and helps detect repeated scams.</li></ol>
+      <h2 class="tc-card-title"><i class="bi bi-info-circle" aria-hidden="true"></i>{{ _('What happens next') }}</h2>
+      <ol class="ps-3 mb-0 d-grid gap-1"><li>{{ _h('Your report is saved as <strong>Pending Review</strong>.') }}</li><li>{{ _('A moderator checks it and may redact more.') }}</li><li>{{ _('If approved, it appears in Community Alerts and helps detect repeated scams.') }}</li></ol>
     </div>
   </aside>
 </div>

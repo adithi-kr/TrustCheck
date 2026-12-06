@@ -23,7 +23,7 @@
   --tc-shadow: 0 1px 2px rgba(11, 31, 58, .06), 0 6px 24px rgba(11, 31, 58, .06);
   --tc-shadow-lg: 0 12px 40px rgba(11, 31, 58, .12);
   --tc-sidebar-w: 264px;
-  --bs-body-font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-body-font-family: "Inter", "Noto Sans Kannada", "Noto Sans Devanagari", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --bs-body-color: var(--tc-text);
   --bs-body-bg: var(--tc-bg);
   --bs-link-color: var(--tc-teal-dark);
@@ -229,3 +229,13 @@ mark.tc-mark { background: #FDE68A; color: #3B2600; padding: 0 .15em; border-rad
 .tc-ls { letter-spacing: .06em; }
 .tc-narrow { max-width: 560px; }
 .progress-bar { width: 0; transition: width .6s ease; }
+
+/* Language switcher + Indic scripts */
+.tc-lang { display: flex; gap: .25rem; flex-wrap: wrap; margin: 0 0 1rem; padding: 0; list-style: none; }
+.tc-lang a { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .85rem; color: #C9D6E5; text-decoration: none; border: 1px solid rgba(255,255,255,.15); }
+.tc-lang a:hover { color: #fff; border-color: rgba(255,255,255,.4); }
+.tc-lang a.active { background: var(--tc-teal); border-color: var(--tc-teal); color: var(--tc-navy); font-weight: 700; }
+.tc-topbar .tc-lang { margin: 0; }
+.tc-topbar .tc-lang a { padding: .1rem .45rem; font-size: .8rem; }
+html:lang(kn) body, html:lang(hi) body { line-height: 1.75; }
+html:lang(kn) .tc-gauge .label, html:lang(hi) .tc-gauge .label { letter-spacing: 0; }

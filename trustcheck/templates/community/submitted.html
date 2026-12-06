@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Report received{% endblock %}
+{% block title %}{{ _('Report received') }}{% endblock %}
 {% block content %}
 <div class="tc-card text-center py-5 mx-auto tc-narrow">
   <div class="tc-icon-tile mx-auto"><i class="bi bi-check2-circle" aria-hidden="true"></i></div>
-  <h1 class="h3">Thank you – report received</h1>
-  <p>Your reference ID is</p>
+  <h1 class="h3">{{ _('Thank you – report received') }}</h1>
+  <p>{{ _('Your reference ID is') }}</p>
   <p class="tc-big mb-3">{{ code }}</p>
-  <p class="tc-muted">Status: <strong>Pending Review</strong>. It will appear publicly only after a moderator approves it.</p>
-  <p class="small">If you lost money, don't wait for review: call <strong>1930</strong> and report at <strong>cybercrime.gov.in</strong>.</p>
+  <p class="tc-muted">{{ _h('Status: <strong>Pending Review</strong>. It will appear publicly only after a moderator approves it.') }}</p>
+  <p class="small">{{ _h("If you lost money, don't wait for review: call <strong>1930</strong> and report at <strong>cybercrime.gov.in</strong>.") }}</p>
   <div class="d-flex gap-2 justify-content-center flex-wrap">
-    <a class="btn btn-primary" href="{{ url_for('community.index') }}">View community alerts</a>
-    <a class="btn btn-outline-navy" href="{{ url_for('safety.index') }}">Safety Centre</a>
+    <a class="btn btn-primary" href="{{ url_for('community.index') }}">{{ _('View community alerts') }}</a>
+    <a class="btn btn-outline-navy" href="{{ url_for('safety.index') }}">{{ _('Safety Centre') }}</a>
   </div>
 </div>
 {% endblock %}

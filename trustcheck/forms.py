@@ -9,9 +9,32 @@ from wtforms import (BooleanField, DateField, DecimalField, HiddenField, Integer
 from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, ValidationError
 from wtforms.widgets import CheckboxInput, ListWidget
 
+from .i18n import gettext as _
 from .models import PATTERN_STATUSES, REPORT_CATEGORIES, SOURCE_CHANNELS
 from .services.call_analyzer import CALL_CONTEXT
 from .services.loan_calculator import COLLECTION_TERMS, PERMISSIONS
+
+
+class TCForm(FlaskForm):
+    """FlaskForm that shows labels, choices and errors in the user's language."""
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for f in self:
+            if f.label is not None and f.label.text:
+                f.label.text = _(f.label.text)
+            if getattr(f, "choices", None) and isinstance(f.choices, list):
+                f.choices = [(c[0], _(c[1])) + tuple(c[2:]) for c in f.choices]
+
+    def validate(self, extra_validators=None):
+        ok = super().validate(extra_validators)
+        self.localize_errors()
+        return ok
+
+    def localize_errors(self) -> None:
+        for f in self:
+            if isinstance(f.errors, list):
+                f.errors[:] = [_(e) if isinstance(e, str) else e for e in f.errors]
 
 
 class MultiCheckboxField(SelectMultipleField):
@@ -23,12 +46,12 @@ def _max_len(key: str):
     def check(_form, field):
         limit = current_app.config[key]
         if field.data and len(field.data) > limit:
-            raise ValidationError(f"Please keep this under {limit} characters.")
+            raise ValidationError(_("Please keep this under %(n)s characters.", n=limit))
     return check
 
 
 # --------------------------------------------------------------- checker
-class CheckForm(FlaskForm):
+class CheckForm(TCForm):
     message = TextAreaField("Message", validators=[Optional(), _max_len("MAX_MESSAGE_LENGTH")])
     url = StringField("Link (optional)", validators=[Optional(), _max_len("MAX_URL_LENGTH")])
     submit = SubmitField("Analyse Now")
@@ -36,13 +59,13 @@ class CheckForm(FlaskForm):
     def validate(self, extra_validators=None):
         ok = super().validate(extra_validators)
         if ok and not (self.message.data or "").strip() and not (self.url.data or "").strip():
-            self.message.errors.append("Paste a message or a link to check.")
+            self.message.errors.append(_("Paste a message or a link to check."))
             return False
         return ok
 
 
 # ------------------------------------------------------------ call check
-class CallCheckForm(FlaskForm):
+class CallCheckForm(TCForm):
     transcript = TextAreaField("What did the caller say?", validators=[Optional(), _max_len("MAX_MESSAGE_LENGTH")])
     recording = FileField("Call recording (optional)")
     context = MultiCheckboxField("What happened on the call?", choices=[(k, v[0]) for k, v in CALL_CONTEXT.items()],
@@ -56,13 +79,13 @@ class CallCheckForm(FlaskForm):
     def validate(self, extra_validators=None):
         ok = super().validate(extra_validators)
         if ok and not (self.transcript.data or "").strip() and not self.has_recording() and not self.context.data:
-            self.transcript.errors.append("Type what the caller said, upload a recording, or tick what happened on the call.")
+            self.transcript.errors.append(_("Type what the caller said, upload a recording, or tick what happened on the call."))
             return False
         return ok
 
 
 # --------------------------------------------------------------- payment
-class PaymentForm(FlaskForm):
+class PaymentForm(TCForm):
     expected_name = StringField("Who do you intend to pay?", validators=[DataRequired(), Length(max=120)])
     expected_id = StringField("Their phone number or UPI ID (optional)", validators=[Optional(), Length(max=120)])
     details_source = SelectField("Where did you get these details?", default="contacts", choices=[
@@ -94,7 +117,7 @@ class PaymentForm(FlaskForm):
 
 
 # ------------------------------------------------------------------ loan
-class LoanForm(FlaskForm):
+class LoanForm(TCForm):
     amount = DecimalField("Loan amount offered / sanctioned (₹)", places=2,
                           validators=[InputRequired(), NumberRange(min=1, max=100_000_000)])
     processing_fee = DecimalField("Processing fee (₹)", places=2, default=0,
@@ -123,15 +146,15 @@ class LoanForm(FlaskForm):
     def validate(self, extra_validators=None):
         ok = super().validate(extra_validators)
         if ok and not self.duration_value.data and not self.due_date.data:
-            self.duration_value.errors.append("Enter the loan duration or a due date.")
+            self.duration_value.errors.append(_("Enter the loan duration or a due date."))
             return False
         return ok
 
 
 # ------------------------------------------------------------ community
-class ReportForm(FlaskForm):
+class ReportForm(TCForm):
     category = SelectField("Category", choices=[(c, c) for c in REPORT_CATEGORIES], validators=[DataRequired()])
-    description = TextAreaField("What happened?", validators=[DataRequired(), Length(min=15, max=1000)])
+    description = TextAreaField("What happened?", validators=[DataRequired(), Length(min=15, max=1000, message="Please write between 15 and 1000 characters.")])
     suspicious_url = StringField("Suspicious link (optional)", validators=[Optional(), Length(max=300)])
     suspicious_contact = StringField("Suspicious phone / UPI ID / email (optional)", validators=[Optional(), Length(max=120)])
     incident_date = DateField("Date of incident", validators=[DataRequired()])
@@ -140,7 +163,7 @@ class ReportForm(FlaskForm):
     submit = SubmitField("Preview report")
 
 
-class ReportFilterForm(FlaskForm):
+class ReportFilterForm(TCForm):
     class Meta:
         csrf = False  # GET search form
 
@@ -155,28 +178,28 @@ class ReportFilterForm(FlaskForm):
 
 
 # ---------------------------------------------------------------- admin
-class AdminLoginForm(FlaskForm):
+class AdminLoginForm(TCForm):
     password = PasswordField("Admin password", validators=[DataRequired(), Length(max=200)])
     submit = SubmitField("Sign in")
 
 
-class RejectForm(FlaskForm):
+class RejectForm(TCForm):
     reason = StringField("Reason for rejection", validators=[DataRequired(), Length(max=300)])
     submit = SubmitField("Reject")
 
 
-class EditReportForm(FlaskForm):
+class EditReportForm(TCForm):
     category = SelectField("Category", choices=[(c, c) for c in REPORT_CATEGORIES])
     description = TextAreaField("Description (sanitised)", validators=[DataRequired(), Length(max=1000)])
     indicator_masked = StringField("Displayed indicator (masked)", validators=[Optional(), Length(max=300)])
     submit = SubmitField("Save changes")
 
 
-class PatternStatusForm(FlaskForm):
+class PatternStatusForm(TCForm):
     status = SelectField("Status", choices=[(s, s) for s in PATTERN_STATUSES])
     submit = SubmitField("Update")
 
 
-class SimpleActionForm(FlaskForm):
+class SimpleActionForm(TCForm):
     """CSRF-protected button-only form (approve, refresh, logout)."""
     submit = SubmitField("Go")

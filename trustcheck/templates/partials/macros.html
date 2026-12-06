@@ -21,37 +21,37 @@
 {% macro risk_badge(level, large=False) -%}
   {% set icon = {'Low': 'shield-check', 'Medium': 'exclamation-triangle', 'High': 'x-octagon'}[level] %}
   <span class="risk-badge risk-{{ level|risk_class }} {{ 'risk-badge-lg' if large }}">
-    <i class="bi bi-{{ icon }}" aria-hidden="true"></i>{{ level }} risk
+    <i class="bi bi-{{ icon }}" aria-hidden="true"></i>{{ _(level ~ ' risk') }}
   </span>
 {%- endmacro %}
 
 {% macro sev_label(sev) -%}
   {% set text = {'high': 'High concern', 'medium': 'Medium concern', 'low': 'Low concern', 'info': 'Information'}[sev] %}
-  <span class="sev-dot sev-{{ sev }}" aria-hidden="true"></span><span class="visually-hidden">{{ text }}:</span>
+  <span class="sev-dot sev-{{ sev }}" aria-hidden="true"></span><span class="visually-hidden">{{ _(text) }}:</span>
 {%- endmacro %}
 
 {% macro gauge(score, level) -%}
   {% set color = {'Low': '#22C55E', 'Medium': '#F59E0B', 'High': '#EF4444'}[level] %}
-  <svg class="tc-gauge" viewBox="0 0 220 130" data-score="{{ score }}" role="img" aria-label="Risk score {{ score }} out of 100, {{ level }} risk">
+  <svg class="tc-gauge" viewBox="0 0 220 130" data-score="{{ score }}" role="img" aria-label="{{ _('Risk score %(score)s out of 100', score=score) }}, {{ _(level ~ ' risk') }}">
     <path class="track" d="M 20 115 A 90 90 0 0 1 200 115" fill="none" stroke-width="18" stroke-linecap="round"/>
     <path class="value" d="M 20 115 A 90 90 0 0 1 200 115" fill="none" stroke="{{ color }}" stroke-width="18" stroke-linecap="round"/>
     <text class="score" x="110" y="100" text-anchor="middle">{{ score }}</text>
-    <text class="label" x="110" y="122" text-anchor="middle">RISK SCORE / 100</text>
+    <text class="label" x="110" y="122" text-anchor="middle">{{ _('RISK SCORE / 100') }}</text>
   </svg>
 {%- endmacro %}
 
 {% macro page_header(title, subtitle=None, eyebrow=None) -%}
   <header class="tc-page-header">
-    {% if eyebrow %}<div class="tc-eyebrow mb-1">{{ eyebrow }}</div>{% endif %}
-    <h1>{{ title }}</h1>
-    {% if subtitle %}<p>{{ subtitle }}</p>{% endif %}
+    {% if eyebrow %}<div class="tc-eyebrow mb-1">{{ _(eyebrow) }}</div>{% endif %}
+    <h1>{{ _(title) }}</h1>
+    {% if subtitle %}<p>{{ _(subtitle) }}</p>{% endif %}
   </header>
 {%- endmacro %}
 
 {% macro submit_button(label, icon='search', cls='btn-primary') -%}
   <button type="submit" class="btn {{ cls }}">
-    <span class="btn-label"><i class="bi bi-{{ icon }} me-1" aria-hidden="true"></i>{{ label }}</span>
-    <span class="btn-spinner"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Analysing…</span>
+    <span class="btn-label"><i class="bi bi-{{ icon }} me-1" aria-hidden="true"></i>{{ _(label) }}</span>
+    <span class="btn-spinner"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>{{ _('Analysing…') }}</span>
   </button>
 {%- endmacro %}
 
@@ -59,7 +59,7 @@
   {% set map = {'Reviewed': ('reviewed', 'patch-check'), 'Pending Review': ('pending', 'hourglass-split'), 'Rejected': ('rejected', 'x-circle'),
                 'New': ('pending', 'stars'), 'Under Review': ('pending', 'eye'), 'Confirmed': ('confirmed', 'exclamation-octagon'), 'Dismissed': ('rejected', 'slash-circle')} %}
   {% set s = map.get(status, ('rejected', 'circle')) %}
-  <span class="status-badge status-{{ s[0] }}"><i class="bi bi-{{ s[1] }}" aria-hidden="true"></i>{{ status }}</span>
+  <span class="status-badge status-{{ s[0] }}"><i class="bi bi-{{ s[1] }}" aria-hidden="true"></i>{{ _(status) }}</span>
 {%- endmacro %}
 
 {% macro emergency_strip() -%}
@@ -67,10 +67,10 @@
     <div class="d-flex align-items-center gap-3 flex-grow-1">
       <i class="bi bi-telephone-inbound-fill fs-2 text-danger" aria-hidden="true"></i>
       <div>
-        <h2 id="emergency-title" class="h5 mb-1">Emergency? What to do now</h2>
-        <p class="mb-0">If you shared an OTP or lost money, call the cybercrime helpline <span class="num align-middle ms-1">1930</span> immediately and report at <strong>cybercrime.gov.in</strong>.</p>
+        <h2 id="emergency-title" class="h5 mb-1">{{ _('Emergency? What to do now') }}</h2>
+        <p class="mb-0">{{ _h('If you shared an OTP or lost money, call the cybercrime helpline <span class="num align-middle ms-1">1930</span> immediately and report at <strong>cybercrime.gov.in</strong>.') }}</p>
       </div>
     </div>
-    <a class="btn btn-navy" href="{{ url_for('safety.index') }}#emergency">Open Safety Centre</a>
+    <a class="btn btn-navy" href="{{ url_for('safety.index') }}#emergency">{{ _('Open Safety Centre') }}</a>
   </section>
 {%- endmacro %}

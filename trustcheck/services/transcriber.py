@@ -22,7 +22,15 @@ _lock = threading.Lock()
 
 
 class TranscriptionError(Exception):
-    """User-facing problem with an uploaded recording."""
+    """User-facing problem with an uploaded recording.
+
+    ``template`` is an English message with ``%(name)s`` placeholders so the
+    caller can translate it; ``str(exc)`` gives the filled-in English text.
+    """
+
+    def __init__(self, template: str, **params):
+        self.template, self.params = template, params
+        super().__init__(template % params if params else template)
 
 
 def is_available() -> bool:
@@ -47,7 +55,7 @@ def transcribe(stream, filename: str, config: dict) -> str:
     if not is_available():
         raise TranscriptionError("Audio transcription isn't set up on this server. Please type what you heard instead.")
     if not allowed_extension(filename, config["CALL_AUDIO_EXTENSIONS"]):
-        raise TranscriptionError("Please upload an audio file (" + ", ".join(config["CALL_AUDIO_EXTENSIONS"]) + ").")
+        raise TranscriptionError("Please upload an audio file (%(types)s).", types=", ".join(config["CALL_AUDIO_EXTENSIONS"]))
 
     suffix = os.path.splitext(filename)[1].lower()
     fd, path = tempfile.mkstemp(prefix="tc-call-", suffix=suffix)
@@ -62,8 +70,8 @@ def transcribe(stream, filename: str, config: dict) -> str:
                 max_seconds = config["CALL_AUDIO_MAX_SECONDS"]
                 if info.duration and info.duration > max_seconds:
                     raise TranscriptionError(
-                        f"That recording is longer than {max_seconds // 60} minutes. "
-                        "Please trim it to the suspicious part, or type what you heard.")
+                        "That recording is longer than %(minutes)s minutes. "
+                        "Please trim it to the suspicious part, or type what you heard.", minutes=max_seconds // 60)
                 text = " ".join(seg.text.strip() for seg in segments).strip()
         except TranscriptionError:
             raise
