@@ -15,10 +15,17 @@ def config_dict() -> dict:
     return dict(current_app.config)
 
 
-def get_analyzer() -> ScamAnalyzer:
-    """Build an analyzer from the active indicators in the database."""
+def get_message_indicators() -> list[dict]:
+    """Active indicators from the database plus the Hindi/Kannada message rules."""
+    from .regional_rules import load_regional_indicators
+
     rows = [i.to_dict() for i in ScamIndicator.query.filter_by(active=True).all()]
-    return ScamAnalyzer(rows, config_dict())
+    return rows + load_regional_indicators(current_app.config["SEED_DIR"], "message")
+
+
+def get_analyzer() -> ScamAnalyzer:
+    """Build an analyzer from the active indicators."""
+    return ScamAnalyzer(get_message_indicators(), config_dict())
 
 
 def reported_url_count(normalized_url: str, host: str) -> int:
@@ -35,7 +42,10 @@ def reported_url_count(normalized_url: str, host: str) -> int:
 def get_call_indicators() -> list[dict]:
     from .call_analyzer import load_call_indicators
 
-    return load_call_indicators(current_app.config["SEED_DIR"])
+    from .regional_rules import load_regional_indicators
+
+    seed_dir = current_app.config["SEED_DIR"]
+    return load_call_indicators(seed_dir) + load_regional_indicators(seed_dir, "call")
 
 
 def record_scan(message: str, url: str, result: AnalysisResult, input_type: str | None = None) -> None:

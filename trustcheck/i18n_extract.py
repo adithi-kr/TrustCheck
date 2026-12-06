@@ -117,7 +117,7 @@ def article_strings() -> set[str]:
 
 def _seed_rules() -> list[dict]:
     rows = []
-    for name in ("scam_indicators.json", "call_indicators.json"):
+    for name in ("scam_indicators.json", "call_indicators.json", "regional_indicators.json"):
         with open(os.path.join(ROOT, "seed", name), encoding="utf-8") as fh:
             rows += json.load(fh)
     return rows
@@ -135,6 +135,9 @@ def dynamic_strings() -> set[str]:
     out |= {label for _ep, label, _icon in NAV_ITEMS}
     out |= set(scam_analyzer.CATEGORY_PRIORITY) | set(scam_analyzer.CATEGORY_ACTIONS.values())
     out |= {"Suspicious link", "Reported link"}
+    out |= {scam_analyzer.ACTION_IF_PAID, scam_analyzer.ACTION_STILL_UNSURE, call_analyzer.CALL_ACTION_IF_PAID}
+    out |= {scam_analyzer.REASON_COMBINATION, scam_analyzer.REASON_RAISED_HIGH, scam_analyzer.REASON_RAISED_MEDIUM}
+    out |= set(call_analyzer.CALL_ACTIONS_NOTHING_FOUND)
     for label, category, _w, explanation in call_analyzer.CALL_CONTEXT.values():
         out |= {label, category, explanation}
     for row in _seed_rules():

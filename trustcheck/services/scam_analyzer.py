@@ -62,10 +62,31 @@ CATEGORY_HELP = {
     "Reported link": "clicked-suspicious-link",
 }
 
+# Score explanations, kept as (template, params) so they can be translated.
+REASON_COMBINATION = "+%(bonus)s because %(n)s different kinds of warning signs appear together."
+REASON_RAISED_HIGH = "Raised to High: a serious warning sign (%(cat)s) appears together with other signs."
+REASON_RAISED_MEDIUM = "Raised to at least Medium because of a serious warning sign (%(cat)s)."
+
+ACTION_IF_PAID = ("If you already shared details or paid, call the cybercrime helpline 1930 immediately "
+                  "and report at cybercrime.gov.in.")
+ACTION_STILL_UNSURE = ("Still unsure? Contact the organisation through its official website or the number "
+                       "printed on your card.")
+
 _NEGATION = re.compile(
-    r"(do\s+not|don'?t|dont|never|nobody|no\s+one|not\s+to|kabhi\s+bhi|kabhi|mat\s+karo|mat\s+karein)\W+(?:\w+\W+){0,6}$"
+    r"(do\s+not|don'?t|dont|never|nobody|no\s+one|not\s+to|kabhi\s+bhi|kabhi|mat\s+karo|mat\s+karein|"
+    r"कभी\s+भी|कभी\s+नहीं|ಎಂದಿಗೂ)\W+(?:\w+\W+){0,6}$"
 )
 _ZERO_WIDTH = re.compile(r"[​-‏⁠﻿]")
+# Hindi/Kannada spelling variants folded together: nukta dropped (ज़ -> ज),
+# chandrabindu -> anusvara (हाँ -> हां), native digits -> ASCII.
+_INDIC_FOLD = {0x093C: None, 0x0CBC: None, 0x0901: 0x0902,
+               **{0x0966 + i: ord(str(i)) for i in range(10)},
+               **{0x0CE6 + i: ord(str(i)) for i in range(10)}}
+# Negation that follows or sits inside the phrase in Hindi/Kannada
+# ("OTP किसी को न बताएं", "OTP ಹಂಚಿಕೊಳ್ಳಬೇಡಿ") – advice, not a request.
+_INDIC_NEGATION = re.compile(r"(?<!\S)(?:मत|न|ना|नहीं)(?!\S)|ಬೇಡ|ಬಾರದು|ಕೂಡದು")
+_OTHERWISE = re.compile(r"नहीं\s+तो")  # "otherwise" – part of a threat, not a negation
+_NEXT_WORD = re.compile(r"[^\s.,!?।|]*\s*[^\s.,!?।|]*")
 _SPACED_LETTERS = re.compile(r"\b(?:[a-z][.\-*_]){2,}[a-z]\b")
 _LEET = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s", "7": "t", "@": "a", "$": "s"})
 
@@ -117,14 +138,19 @@ _DEFAULT_UPI_HANDLES = frozenset({"ybl", "ibl", "axl", "paytm", "upi", "apl", "o
                                   "okicici", "okhdfcbank"})
 
 
+def indic_fold(text: str) -> str:
+    """NFKC, drop invisible characters and fold Hindi/Kannada spelling variants."""
+    return _ZERO_WIDTH.sub("", unicodedata.normalize("NFKC", text or "")).translate(_INDIC_FOLD)
+
+
 def normalize_text(text: str, upi_handles: Iterable[str] = _DEFAULT_UPI_HANDLES) -> str:
     """Lower-case, strip invisible characters and undo common obfuscation.
 
     Handles "K.Y.C" -> "kyc", "0TP" -> "otp", full-width/stylised characters
     (NFKC) and repeated whitespace.
     """
-    text = unicodedata.normalize("NFKC", text or "")
-    text = _ZERO_WIDTH.sub("", text).lower()
+    text = indic_fold(text)
+    text = text.lower()
     handles = set(upi_handles)
     text = _SPACED_LETTERS.sub(lambda m: re.sub(r"[.\-*_]", "", m.group(0)), text)
 
@@ -181,6 +207,8 @@ class ScamAnalyzer:
         taken: dict[str, list[tuple[int, int]]] = {}
         signals: list[Signal] = []
         window = self.cfg["NEGATION_WINDOW"]
+        # Same length as ``normalized`` so match offsets still line up.
+        neg_text = _OTHERWISE.sub(lambda o: "_" * len(o.group(0)), normalized)
         for regex, ind in self.rules:
             for m in regex.finditer(normalized):
                 start, end = m.span()
@@ -190,6 +218,9 @@ class ScamAnalyzer:
                 before = normalized[max(0, start - window):start]
                 if _NEGATION.search(before):
                     continue  # e.g. "never share your OTP" is advice, not a request
+                if not ind.get("negation_ok") and _INDIC_NEGATION.search(
+                        neg_text[start:_NEXT_WORD.match(neg_text, end).end()]):
+                    continue  # Hindi/Kannada negation inside or right after the phrase
                 cat_spans.append((start, end))
                 signals.append(Signal(
                     category=ind["category"], weight=int(ind["risk_weight"]),
@@ -214,7 +245,7 @@ class ScamAnalyzer:
         reasons: list[tuple[str, dict]] = []
         if len(per_cat) >= cfg["COMBINATION_MIN_CATEGORIES"]:
             score += cfg["COMBINATION_BONUS"]
-            reasons.append(("+%(bonus)s because %(n)s different kinds of warning signs appear together.",
+            reasons.append((REASON_COMBINATION,
                             {"bonus": cfg["COMBINATION_BONUS"], "n": len(per_cat)}))
         score = min(score, cfg["MAX_RISK_SCORE"])
 
@@ -224,11 +255,11 @@ class ScamAnalyzer:
             others = [s for s in signals if s is not critical[0]]
             if others and score < cfg["RISK_THRESHOLD_HIGH"]:
                 score = cfg["RISK_THRESHOLD_HIGH"]
-                reasons.append(("Raised to High: a serious warning sign (%(cat)s) appears together with other signs.",
+                reasons.append((REASON_RAISED_HIGH,
                                 {"cat": critical[0].category}))
             elif score < cfg["RISK_THRESHOLD_MEDIUM"]:
                 score = cfg["RISK_THRESHOLD_MEDIUM"]
-                reasons.append(("Raised to at least Medium because of a serious warning sign (%(cat)s).",
+                reasons.append((REASON_RAISED_MEDIUM,
                                 {"cat": critical[0].category}))
         return score, self.level_for(score), reasons
 
@@ -247,6 +278,8 @@ class ScamAnalyzer:
         normalized = normalize_text(message, self.upi_handles)
 
         signals = self._message_signals(normalized) if normalized else []
+        for sig in signals:  # show the words as the user typed them ("KYC", not "kyc")
+            sig.snippet = original_text(message, sig.snippet)
         for provider in self.providers:
             signals.extend(provider.signals(normalized))
 
@@ -291,10 +324,22 @@ class ScamAnalyzer:
             if not similar:
                 actions.append(s.action)
         if signals:
-            actions.append("If you already shared details or paid, call the cybercrime helpline 1930 immediately and report at cybercrime.gov.in.")
+            actions.append(ACTION_IF_PAID)
         else:
-            actions.append("Still unsure? Contact the organisation through its official website or the number printed on your card.")
+            actions.append(ACTION_STILL_UNSURE)
         return actions[:7]
+
+
+def _snippet_pattern(snippet: str) -> re.Pattern | None:
+    words = [re.escape(w) for w in snippet.split()]
+    return re.compile(r"\s+".join(words), re.I) if words else None
+
+
+def original_text(message: str, snippet: str) -> str:
+    """The part of ``message`` a normalised snippet came from, or the snippet if it can't be found."""
+    pattern = _snippet_pattern(snippet)
+    m = pattern.search(message) if pattern else None
+    return m.group(0) if m else snippet
 
 
 def highlight(message: str, snippets: list[str]) -> Markup:
@@ -308,10 +353,9 @@ def highlight(message: str, snippets: list[str]) -> Markup:
         return Markup("")
     spans: list[tuple[int, int]] = []
     for snip in snippets:
-        words = [re.escape(w) for w in snip.split()]
-        if not words:
+        pattern = _snippet_pattern(snip)
+        if pattern is None:
             continue
-        pattern = re.compile(r"\s+".join(words), re.I)
         for m in pattern.finditer(message):
             spans.append(m.span())
     spans.sort()
@@ -334,5 +378,5 @@ def result_to_history(result: AnalysisResult) -> list[dict]:
     return [s.to_public_dict() for s in result.signals]
 
 
-__all__ = ["ScamAnalyzer", "AnalysisResult", "Signal", "normalize_text", "highlight",
+__all__ = ["ScamAnalyzer", "AnalysisResult", "Signal", "normalize_text", "indic_fold", "highlight",
            "result_to_history", "LOW", "MEDIUM", "HIGH", "asdict"]

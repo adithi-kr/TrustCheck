@@ -103,6 +103,16 @@ def call_config(config: dict) -> dict:
     return cfg
 
 
+CALL_ACTION_IF_PAID = ("If you already paid or shared details, call 1930 immediately and report at "
+                       "cybercrime.gov.in. You can also report fraud calls on the Sanchar Saathi "
+                       "'Chakshu' portal (sancharsaathi.gov.in).")
+CALL_ACTIONS_NOTHING_FOUND = (
+    "Even if nothing was flagged, never send money or share codes because of a call alone.",
+    "If someone claimed to be family, call them back on the number you already have saved.",
+    "If someone claimed to be an official, hang up and call the organisation's official number yourself.",
+)
+
+
 def analyze_call(transcript: str, context_keys: Iterable[str], indicators: Iterable[dict],
                  call_indicators: Iterable[dict], config: dict, reported_lookup=None) -> AnalysisResult:
     """Analyse what a caller said plus what the user observed during the call."""
@@ -111,15 +121,9 @@ def analyze_call(transcript: str, context_keys: Iterable[str], indicators: Itera
     result = analyzer.analyze(transcript or "", "", reported_lookup=reported_lookup)
     if result.signals:
         result.actions = [a for a in result.actions if "1930" not in a][:6]
-        result.actions.append("If you already paid or shared details, call 1930 immediately and report at "
-                              "cybercrime.gov.in. You can also report fraud calls on the Sanchar Saathi "
-                              "'Chakshu' portal (sancharsaathi.gov.in).")
+        result.actions.append(CALL_ACTION_IF_PAID)
     else:
-        result.actions = [
-            "Even if nothing was flagged, never send money or share codes because of a call alone.",
-            "If someone claimed to be family, call them back on the number you already have saved.",
-            "If someone claimed to be an official, hang up and call the organisation's official number yourself.",
-        ]
+        result.actions = list(CALL_ACTIONS_NOTHING_FOUND)
     return result
 
 

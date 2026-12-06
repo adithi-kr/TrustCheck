@@ -14,7 +14,7 @@
     <form class="tc-card" method="post" action="{{ url_for('call.analyse') }}" enctype="multipart/form-data" data-loading novalidate>
       {{ form.csrf_token }}
       <div class="mb-3">
-        <label class="form-label" for="transcript">{{ _('What did the caller say?') }} <span class="fw-normal tc-muted">{{ _('(as close to their words as you remember, any language mix)') }}</span></label>
+        <label class="form-label" for="transcript">{{ _('What did the caller say?') }} <span class="fw-normal tc-muted">{{ _('(as close to their words as you remember – English, Hindi, Kannada or a mix)') }}</span></label>
         <textarea id="transcript" name="transcript" rows="7" maxlength="5000" data-maxlength="5000"
           class="form-control {{ 'is-invalid' if form.transcript.errors }}" aria-describedby="transcript-count transcript-help{{ ' transcript-err' if form.transcript.errors }}"
           placeholder="{{ _("e.g. Papa it's me, I'm in trouble, the police have caught me. I'm calling from the officer's phone. Please send ₹50,000 right now and don't tell mummy…") }}">{{ form.transcript.data or '' }}</textarea>
@@ -27,7 +27,7 @@
         {% if audio_enabled %}
         <input id="recording" name="recording" type="file" class="form-control {{ 'is-invalid' if audio_error }}"
           accept="audio/*,.{{ config.CALL_AUDIO_EXTENSIONS|join(',.') }}" aria-describedby="recording-help{{ ' recording-err' if audio_error }}">
-        <div id="recording-help" class="form-text">{{ _('Up to %(mb)s MB / %(minutes)s minutes. The recording is turned into text on our server and deleted right away. Hindi and other languages are translated to English.', mb=config.CALL_AUDIO_MAX_BYTES // (1024 * 1024), minutes=config.CALL_AUDIO_MAX_SECONDS // 60) }}</div>
+        <div id="recording-help" class="form-text">{{ _('Up to %(mb)s MB / %(minutes)s minutes. The recording is turned into text on our server and deleted right away. Hindi, Kannada and other languages are translated to English.', mb=config.CALL_AUDIO_MAX_BYTES // (1024 * 1024), minutes=config.CALL_AUDIO_MAX_SECONDS // 60) }}</div>
         {% else %}
         <input id="recording" type="file" class="form-control" disabled aria-describedby="recording-help">
         <div id="recording-help" class="form-text">{{ _("Recording upload isn't switched on for this site. Please type what you heard above – even a few key phrases help.") }}</div>

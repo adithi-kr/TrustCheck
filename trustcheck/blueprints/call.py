@@ -4,10 +4,10 @@ from flask import Blueprint, current_app, render_template
 from ..extensions import limiter
 from ..forms import CallCheckForm, CheckForm
 from ..i18n import gettext as _
-from ..models import ScamIndicator
 from ..services import sanitizer, transcriber
 from ..services.call_analyzer import analyze_call
-from ..services.runtime import config_dict, get_call_indicators, record_scan, reported_url_count
+from ..services.runtime import (config_dict, get_call_indicators, get_message_indicators, record_scan,
+                                reported_url_count)
 
 bp = Blueprint("call", __name__, url_prefix="/call")
 
@@ -42,7 +42,7 @@ def analyse():
             transcript = f"{heard}\n{typed}".strip()[: current_app.config["MAX_MESSAGE_LENGTH"]]
             from_audio = True
 
-    indicators = [i.to_dict() for i in ScamIndicator.query.filter_by(active=True).all()]
+    indicators = get_message_indicators()
     result = analyze_call(transcript, form.context.data or [], indicators, get_call_indicators(),
                           config_dict(), reported_lookup=reported_url_count)
     record_scan(transcript, "", result, input_type="call")
