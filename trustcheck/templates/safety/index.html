@@ -11,7 +11,7 @@
     {% set icon = {'clicked-suspicious-link': 'cursor', 'shared-otp-or-pin': 'key', 'made-fraudulent-payment': 'currency-rupee'}.get(c.slug, 'exclamation-circle') %}
     <div class="col-md-4"><a class="tc-card tc-shortcut" href="{{ url_for('safety.page', slug=c.slug) }}">
       <div class="tc-icon-tile bg-danger-subtle text-danger-emphasis"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div>
-      <h3>{{ c.title }}</h3><p>{{ c.content.intro|truncate(110) }}</p></a></div>
+      <h3>{{ _(c.title) }}</h3><p>{{ _(c.content.intro)|truncate(110) }}</p></a></div>
     {% endfor %}
   </div>
 </section>
@@ -22,12 +22,12 @@
   <div class="row g-3">
     {% for o in official %}
     <div class="col-md-6"><div class="border rounded-4 p-3 h-100">
-      <h3 class="h6 mb-1">{{ o.title }}</h3>
-      <p class="small mb-1">{{ o.content.summary }}</p>
+      <h3 class="h6 mb-1">{{ _(o.title) }}</h3>
+      <p class="small mb-1">{{ _(o.content.summary) }}</p>
       {% if o.content.phone %}<p class="mb-1"><a class="fw-bold fs-5" href="tel:{{ o.content.phone }}">{{ o.content.phone }}</a></p>{% endif %}
       {% if o.url %}<p class="mb-1"><a href="{{ o.url }}" rel="noopener noreferrer" target="_blank">{{ o.url.replace('https://', '') }} <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i><span class="visually-hidden"> {{ _('(opens in new tab)') }}</span></a></p>{% endif %}
       {% if o.content.todo %}<p class="small text-warning-emphasis mb-1"><i class="bi bi-hourglass" aria-hidden="true"></i> {{ _('Link to be verified before publishing.') }}</p>{% endif %}
-      {% if o.last_verified %}<p class="small tc-muted mb-0">{{ _('Last verified') }}: {{ o.last_verified.strftime('%d %b %Y') }}</p>{% endif %}
+      {% if o.last_verified %}<p class="small tc-muted mb-0">{{ _('Last verified') }}: {{ o.last_verified|date_local }}</p>{% endif %}
     </div></div>
     {% endfor %}
   </div>
@@ -38,7 +38,7 @@
   <div class="row g-3">
     {% for a in articles %}
     <div class="col-md-6 col-xl-4"><a class="tc-card tc-shortcut" href="{{ url_for('safety.page', slug=a.slug) }}">
-      <div class="tc-eyebrow mb-1">{{ _(a.category) }}</div><h3>{{ a.title }}</h3><p>{{ a.content.summary|truncate(120) }}</p></a></div>
+      <div class="tc-eyebrow mb-1">{{ _(a.category) }}</div><h3>{{ _(a.title) }}</h3><p>{{ _(a.content.summary)|truncate(120) }}</p></a></div>
     {% endfor %}
   </div>
 </section>

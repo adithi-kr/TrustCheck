@@ -52,7 +52,7 @@
         {% if result.concerns %}
         <ul class="list-unstyled d-grid gap-3 mb-0">
           {% for c in result.concerns %}
-          <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(c.severity) }}</span><div><strong>{{ _(c.title) }}</strong><div class="small">{{ _(c.detail) }}</div></div></li>
+          <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(c.severity) }}</span><div><strong>{{ _(c.title) }}</strong><div class="small">{{ _(c.detail, **c.params) }}</div></div></li>
           {% endfor %}
         </ul>
         {% else %}<div class="tc-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i>{{ _('No concerning terms found in what you entered.') }}</div>{% endif %}

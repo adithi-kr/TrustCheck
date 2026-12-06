@@ -8,10 +8,10 @@ Sources:
 * ``_()``, ``ValidationError()``, ``TranscriptionError()`` and error-page
   literals in Python code;
 * dynamic text: form labels and choices, rule explanations and actions,
-  category names, call-checker checkboxes, statuses and channel names.
-
-Phase 2 content (payment/loan result messages and Safety Centre articles)
-is listed separately by ``phase2_strings()`` and is not required yet.
+  category names, call-checker checkboxes, statuses and channel names;
+* payment/loan results: ``Finding``/``Concern`` titles and detail templates,
+  next steps, reminders, permission and collection-term texts;
+* Safety Centre content from ``seed/awareness_resources.json``.
 """
 from __future__ import annotations
 
@@ -58,6 +58,60 @@ def python_strings() -> set[str]:
             for idx in _PY_CALLS.get(name, ()):
                 if idx < len(node.args) and isinstance(node.args[idx], ast.Constant) and isinstance(node.args[idx].value, str):
                     out.add(node.args[idx].value)
+    return out
+
+
+# Result builders in these service files: (call name -> positional args holding English text).
+_SERVICE_FILES = ("payment_checker.py", "loan_calculator.py")
+_SERVICE_CALLS = {"Finding": (1, 2), "Concern": (1, 2), "append": (0,), "ValueError": (0,)}
+
+
+def service_strings() -> set[str]:
+    out: set[str] = set()
+    for name in _SERVICE_FILES:
+        with open(os.path.join(PKG, "services", name), encoding="utf-8") as fh:
+            tree = ast.parse(fh.read())
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            call = getattr(node.func, "id", None) or getattr(node.func, "attr", None)
+            for idx in _SERVICE_CALLS.get(call, ()):
+                if idx < len(node.args) and isinstance(node.args[idx], ast.Constant) and isinstance(node.args[idx].value, str):
+                    out.add(node.args[idx].value)
+    sys.path.insert(0, ROOT)
+    from trustcheck.i18n import MONTHS
+    from trustcheck.services import loan_calculator as loan
+    from trustcheck.services import payment_checker as pay
+
+    out |= {pay.SELF_CONFIRMING, pay.NO_TRUSTED_ID, pay.PHONE_LOOKUP_STEP}
+    out |= set(loan.SUMMARY_LEVELS) | set(loan.REMINDERS) | set(MONTHS)
+    for label, sev, detail in loan.PERMISSIONS.values():
+        out |= {loan.permission_title(label, sev), detail}
+    for label, _sev, detail in loan.COLLECTION_TERMS.values():
+        out |= {label, detail}
+    return out
+
+
+def article_strings() -> set[str]:
+    """Every visible text in the Safety Centre seed (titles, summaries, steps, lists)."""
+    with open(os.path.join(ROOT, "seed", "awareness_resources.json"), encoding="utf-8") as fh:
+        rows = json.load(fh)
+    out: set[str] = set()
+
+    def walk(value, key=""):
+        if isinstance(value, dict):
+            for k, v in value.items():
+                if k not in ("phone", "todo"):
+                    walk(v, k)
+        elif isinstance(value, list):
+            for v in value:
+                walk(v, key)
+        elif isinstance(value, str):
+            out.add(value)
+
+    for row in rows:
+        out |= {row["title"], row["category"]}
+        walk(row.get("body") or {})
     return out
 
 
@@ -129,7 +183,8 @@ def url_formatted_strings() -> set[str]:
 
 
 def required_strings() -> set[str]:
-    strings = template_strings() | python_strings() | dynamic_strings() | url_formatted_strings()
+    strings = (template_strings() | python_strings() | dynamic_strings() | url_formatted_strings()
+               | service_strings() | article_strings())
     return {s for s in strings if s and s.strip() and re.search(r"[A-Za-z]", s)}
 
 

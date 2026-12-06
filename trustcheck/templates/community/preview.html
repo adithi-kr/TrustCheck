@@ -11,7 +11,7 @@
 {{ _('Link') }}: {{ extra_url }}{% endif %}</p>
       <div class="meta">
         {% if prepared.indicator_masked %}<span>{{ _('Reported indicator') }} ({{ _(prepared.indicator_type) }}): <span class="tc-indicator">{{ prepared.indicator_masked }}</span></span>{% endif %}
-        <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ form.incident_date.data.strftime('%d %b %Y') }}</span>
+        <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ form.incident_date.data|date_local }}</span>
         <span><i class="bi bi-broadcast" aria-hidden="true"></i> {{ _('Via %(channel)s', channel=_(form.source_channel.data)) }}</span>
       </div>
     </section>

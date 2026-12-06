@@ -3,6 +3,7 @@ import json
 import glob
 import os
 import re
+from html import unescape
 
 import pytest
 
@@ -114,3 +115,84 @@ def test_untranslated_text_falls_back_to_english(app):
     with app.test_request_context(headers={"Cookie": "lang=kn"}):
         assert i18n.gettext("A sentence nobody has translated.") == "A sentence nobody has translated."
         assert i18n.gettext("Low risk") == "ಕಡಿಮೆ ಅಪಾಯ"
+
+
+# ---------------------------------------------------------------- phase 2
+
+def test_payment_result_in_hindi_keeps_values(client):
+    use(client, "hi")
+    r = client.post("/payment/", data={"expected_name": "Rohit Sharma", "shown_name": "Rohlt Sharrna",
+                                       "expected_id": "rohit.sharma@okaxis", "shown_id": "rohit.sharma@okaxls",
+                                       "expected_amount": "500", "shown_amount": "5000",
+                                       "source": "qr", "intent": "pay", "purpose": "personal"})
+    html = unescape(r.get_data(as_text=True))
+    assert "मिलता-जुलता नकली नाम" in html  # "Look-alike name"
+    assert "'Rohlt Sharrna' मिलते-जुलते अक्षरों से 'Rohit Sharma' की नकल करता है" in html
+    assert "आप ₹500.00 की उम्मीद कर रहे थे, लेकिन रिक्वेस्ट ₹5,000.00 की है।" in html
+    assert "भुगतान न करें।" in html  # first next step
+    assert "Look-alike name" not in html
+
+
+def test_payment_names_are_escaped_inside_translations(client):
+    use(client, "kn")
+    r = client.post("/payment/", data={"expected_name": "Rohit", "shown_name": "<b>Rohit</b>",
+                                       "source": "qr", "intent": "pay", "purpose": "personal"})
+    html = r.get_data(as_text=True)
+    assert "<b>Rohit</b>" not in html and "&lt;b&gt;Rohit&lt;/b&gt;" in html
+
+
+def test_loan_result_in_kannada(client):
+    use(client, "kn")
+    r = client.post("/loan/", data={"amount": "5000", "processing_fee": "1000", "other_charges": "0",
+                                    "total_repayment": "6500", "duration_value": "7", "duration_unit": "days",
+                                    "frequency": "one_time", "permissions": ["contacts"]})
+    html = r.get_data(as_text=True)
+    assert "ಹಲವು ಆತಂಕಕಾರಿ ಷರತ್ತುಗಳು" in html  # summary level
+    assert "ಕೇವಲ 7 ದಿನಗಳಲ್ಲಿ ನೀವು ₹2,500 ಹೆಚ್ಚು ಪಾವತಿಸುತ್ತೀರಿ (ನಿಮಗೆ ಸಿಗುವ ಮೊತ್ತದ 62.5%)." in html
+    assert "ಆ್ಯಪ್ ಕಾಂಟ್ಯಾಕ್ಟ್‌ಗಳ ಪ್ರವೇಶ ಕೇಳುತ್ತದೆ" in html  # permission title
+    assert "Key Fact Statement (KFS)" in html and "Ask for the Key Fact" not in html
+
+
+def test_loan_error_message_translated(client):
+    use(client, "hi")
+    r = client.post("/loan/", data={"amount": "1000", "processing_fee": "1000", "total_repayment": "1500",
+                                    "duration_value": "7", "duration_unit": "days", "frequency": "one_time"})
+    assert "फ़ीस और शुल्क लोन राशि के बराबर या उससे ज़्यादा हैं।" in r.get_data(as_text=True)
+
+
+@pytest.mark.parametrize("code, title, body", [
+    ("hi", "UPI कलेक्ट-रिक्वेस्ट स्कैम", "पैसे पाने के लिए कभी UPI PIN न डालें"),
+    ("kn", "UPI ಕಲೆಕ್ಟ್-ರಿಕ್ವೆಸ್ಟ್ ವಂಚನೆ", "ಹಣ ಪಡೆಯಲು ಎಂದಿಗೂ UPI PIN ಹಾಕಬೇಡಿ"),
+])
+def test_safety_article_translated(client, code, title, body):
+    use(client, code)
+    html = client.get("/safety/upi-collect-request-scam").get_data(as_text=True)
+    assert title in html and body in html
+    assert "A UPI collect request is a request for you to PAY" not in html
+
+
+def test_safety_checklist_and_index_translated(client):
+    use(client, "kn")
+    html = client.get("/safety/shared-otp-or-pin").get_data(as_text=True)
+    assert "ತಕ್ಷಣ ನಿಮ್ಮ ಬ್ಯಾಂಕ್‌ಗೆ ಕರೆ ಮಾಡಿ" in html and "Call your bank immediately" not in html
+    html = client.get("/safety/").get_data(as_text=True)
+    assert "ನಕಲಿ KYC ಅಪ್‌ಡೇಟ್ ಮೆಸೇಜ್‌ಗಳು" in html and "Fake KYC update messages" not in html
+
+
+def test_dates_use_local_month_names(app):
+    from datetime import date
+    with app.test_request_context(headers={"Cookie": "lang=hi"}):
+        assert i18n.date_local(date(2026, 11, 23)) == "23 नव॰ 2026"
+    with app.test_request_context():
+        assert i18n.date_local(date(2026, 11, 23)) == "23 Nov 2026"
+
+
+def test_edited_article_falls_back_to_english(app, client):
+    """Admin edits to an article show in English until the catalog is updated – never a stale translation."""
+    from trustcheck.models import AwarenessResource, db
+    with app.app_context():
+        r = AwarenessResource.query.filter_by(slug="qr-code-scams").first()
+        r.title = "QR code scams (updated)"
+        db.session.commit()
+    use(client, "hi")
+    assert "QR code scams (updated)" in client.get("/safety/qr-code-scams").get_data(as_text=True)

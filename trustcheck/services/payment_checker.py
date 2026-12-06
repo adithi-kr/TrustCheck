@@ -49,7 +49,12 @@ class PaymentInput:
 class Finding:
     severity: str  # high|medium|low|info
     title: str
-    detail: str
+    detail: str  # English template; %(name)s values come from ``params``
+    params: dict = field(default_factory=dict)
+
+    @property
+    def text(self) -> str:
+        return self.detail % self.params if self.params else self.detail
 
 
 @dataclass
@@ -150,16 +155,19 @@ def check_payment(data: PaymentInput, config: dict) -> PaymentResult:
     # --- Name
     if lookalike:
         findings.append(Finding("high", "Look-alike name",
-            f"'{data.shown_name}' imitates '{data.expected_name}' using similar-looking letters "
-            "(e.g. 'rn' for 'm', 'l' for 'i'). This is a common way to fake a trusted payee."))
+            "'%(shown)s' imitates '%(expected)s' using similar-looking letters "
+            "(e.g. 'rn' for 'm', 'l' for 'i'). This is a common way to fake a trusted payee.",
+            {"shown": data.shown_name, "expected": data.expected_name}))
     elif sim >= config["NAME_MATCH_THRESHOLD"]:
-        findings.append(Finding("info", "Name matches", f"The names are {sim_pct}% similar."))
+        findings.append(Finding("info", "Name matches", "The names are %(pct)s%% similar.", {"pct": sim_pct}))
     elif sim >= config["NAME_PARTIAL_THRESHOLD"]:
         findings.append(Finding("medium", "Name only partly matches",
-            f"The names are {sim_pct}% similar. Small differences can be nicknames or initials – or an impostor."))
+            "The names are %(pct)s%% similar. Small differences can be nicknames or initials – or an impostor.",
+            {"pct": sim_pct}))
     else:
         findings.append(Finding("high", "Name does not match",
-            f"The name shown ('{data.shown_name}') is only {sim_pct}% similar to who you meant to pay."))
+            "The name shown ('%(shown)s') is only %(pct)s%% similar to who you meant to pay.",
+            {"shown": data.shown_name, "pct": sim_pct}))
 
     # --- ID / handle
     exp_id, shown_id = parse_payee_id(data.expected_id), parse_payee_id(data.shown_id)
@@ -170,13 +178,16 @@ def check_payment(data: PaymentInput, config: dict) -> PaymentResult:
                 id_mismatch = True
                 if deglyph(exp_id["raw"]) == deglyph(shown_id["raw"]):
                     findings.append(Finding("high", "Look-alike UPI ID",
-                        f"'{shown_id['raw']}' looks like '{exp_id['raw']}' but uses swapped look-alike characters."))
+                        "'%(shown)s' looks like '%(expected)s' but uses swapped look-alike characters.",
+                        {"shown": shown_id["raw"], "expected": exp_id["raw"]}))
                 elif exp_id["user"] == shown_id["user"]:
                     findings.append(Finding("high", "Different UPI handle",
-                        f"Same name part but a different bank handle (@{shown_id['handle']} instead of @{exp_id['handle']})."))
+                        "Same name part but a different bank handle (@%(shown)s instead of @%(expected)s).",
+                        {"shown": shown_id["handle"], "expected": exp_id["handle"]}))
                 else:
                     findings.append(Finding("high", "UPI ID does not match",
-                        f"You expected '{exp_id['raw']}' but the payment shows '{shown_id['raw']}'."))
+                        "You expected '%(expected)s' but the payment shows '%(shown)s'.",
+                        {"shown": shown_id["raw"], "expected": exp_id["raw"]}))
         else:
             a = exp_id.get("digits") or exp_id["raw"]
             b = shown_id.get("digits") or shown_id["raw"]
@@ -196,11 +207,13 @@ def check_payment(data: PaymentInput, config: dict) -> PaymentResult:
                     "The number/ID on the payment screen is different from the one you expected."))
     if shown_id["kind"] == "upi" and shown_id["handle"] not in config["KNOWN_UPI_HANDLES"]:
         findings.append(Finding("low", "Unfamiliar UPI handle",
-            f"'@{shown_id['handle']}' is not in our list of common handles. It may be genuine, but double-check."))
+            "'@%(handle)s' is not in our list of common handles. It may be genuine, but double-check.",
+            {"handle": shown_id["handle"]}))
     if shown_id["kind"] == "upi" and re.search(r"(rn|vv|0|1)", shown_id["handle"]) and \
             any(deglyph(shown_id["handle"]) == deglyph(h) for h in config["KNOWN_UPI_HANDLES"] if h != shown_id["handle"]):
         findings.append(Finding("high", "Look-alike bank handle",
-            f"'@{shown_id['handle']}' imitates a common bank handle using look-alike characters."))
+            "'@%(handle)s' imitates a common bank handle using look-alike characters.",
+            {"handle": shown_id["handle"]}))
 
     # --- Where the "intended" details came from
     trusted_id = exp_id["kind"] != "none" and data.details_source != "same_channel"
@@ -235,7 +248,8 @@ def check_payment(data: PaymentInput, config: dict) -> PaymentResult:
         if abs(data.expected_amount - data.shown_amount) > config["AMOUNT_TOLERANCE"]:
             sev = "high" if data.shown_amount > data.expected_amount else "medium"
             findings.append(Finding(sev, "Amount is different",
-                f"You expected ₹{data.expected_amount:,.2f} but the request is for ₹{data.shown_amount:,.2f}."))
+                "You expected ₹%(expected)s but the request is for ₹%(shown)s.",
+                {"expected": f"{data.expected_amount:,.2f}", "shown": f"{data.shown_amount:,.2f}"}))
 
     # --- Source / pressure
     if data.source in ("call", "message"):

@@ -63,7 +63,7 @@
       <h3 class="h6">{{ _('Reasons') }}</h3>
       <ul class="list-unstyled d-grid gap-2">
         {% for f in result.findings %}
-        <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(f.severity) }}</span><div><strong>{{ _(f.title) }}</strong><div class="small">{{ _(f.detail) }}</div></div></li>
+        <li class="d-flex gap-2"><span class="pt-1">{{ sev_label(f.severity) }}</span><div><strong>{{ _(f.title) }}</strong><div class="small">{{ _(f.detail, **f.params) }}</div></div></li>
         {% endfor %}
       </ul>
       <div class="d-flex justify-content-between align-items-center">

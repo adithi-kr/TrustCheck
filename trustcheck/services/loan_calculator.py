@@ -29,6 +29,19 @@ COLLECTION_TERMS = {
     "auto_debit": ("Auto-debit from your account", "low", "Auto-debit is common, but make sure you know the amount, date and how to cancel the mandate."),
     "none_disclosed": ("Collection terms not disclosed", "medium", "You should know how the lender will collect before you accept a loan."),
 }
+SUMMARY_LEVELS = ("Several concerning terms", "Some concerning terms", "A few points to check", "No major concerns found")
+REMINDERS = (
+    "Check whether the lender is a bank/NBFC registered with the RBI, or partners with one, using official RBI sources – not the app's own claims.",
+    "Ask for the Key Fact Statement (KFS) showing the APR and all charges before accepting.",
+    "Give an app only the permissions it truly needs. You can revoke permissions in your phone settings.",
+    "If you face harassment or threats, keep screenshots and report at cybercrime.gov.in or call 1930.",
+)
+
+
+def permission_title(label: str, severity: str) -> str:
+    return f"App asks for {label} access" if severity != "low" else f"{label} access"
+
+
 THREAT_WORDS = re.compile(
     r"\b(contact(s|ed|ing)?\s+(your\s+)?(family|friends|relatives|contacts)|inform\s+(your\s+)?(family|friends|contacts|employer)|"
     r"shame|shaming|defame|viral|morph(ed)?|police\s+case|jail|threat|legal\s+action|social\s+media|whatsapp\s+group|"
@@ -59,7 +72,12 @@ class LoanInput:
 class Concern:
     severity: str  # high|medium|low
     title: str
-    detail: str
+    detail: str  # English template; %(name)s values come from ``params``
+    params: dict = field(default_factory=dict)
+
+    @property
+    def text(self) -> str:
+        return self.detail % self.params if self.params else self.detail
 
 
 @dataclass
@@ -115,15 +133,18 @@ def assess_loan(data: LoanInput, config: dict) -> LoanResult:
     concerns: list[Concern] = []
     if days and days <= config["LOAN_SHORT_DURATION_DAYS"] and cost_pct >= config["LOAN_SHORT_DURATION_COST_PCT"]:
         concerns.append(Concern("high", "Very short loan with a high cost",
-            f"You would pay ₹{cost:,.0f} extra ({cost_pct:.1f}% of what you receive) within just {days} days."))
+            "You would pay ₹%(cost)s extra (%(pct)s%% of what you receive) within just %(days)s days.",
+            {"cost": f"{cost:,.0f}", "pct": f"{cost_pct:.1f}", "days": days}))
     if fees_pct > config["LOAN_UPFRONT_FEE_PCT"]:
         concerns.append(Concern("high", "Large fees deducted upfront",
-            f"Fees of ₹{fees:,.0f} are {fees_pct:.1f}% of the loan amount, so you receive only ₹{net:,.0f}."))
+            "Fees of ₹%(fees)s are %(pct)s%% of the loan amount, so you receive only ₹%(net)s.",
+            {"fees": f"{fees:,.0f}", "pct": f"{fees_pct:.1f}", "net": f"{net:,.0f}"}))
     if annual is not None and annual > config["LOAN_APR_THRESHOLD"]:
         concerns.append(Concern("high" if annual > config["LOAN_APR_THRESHOLD"] * 3 else "medium",
             "Very high annual cost",
-            f"The approximate annualised cost is about {annual:,.0f}% per year – high compared with typical "
-            f"regulated lending (we flag anything above {config['LOAN_APR_THRESHOLD']:.0f}%)."))
+            "The approximate annualised cost is about %(annual)s%% per year – high compared with typical "
+            "regulated lending (we flag anything above %(limit)s%%).",
+            {"annual": f"{annual:,.0f}", "limit": f"{config['LOAN_APR_THRESHOLD']:.0f}"}))
     if cost < 0:
         concerns.append(Concern("medium", "Figures don't add up",
             "The repayment is less than the amount you receive. Re-check the figures with the lender in writing."))
@@ -137,8 +158,10 @@ def assess_loan(data: LoanInput, config: dict) -> LoanResult:
         actual_extra = data.total_repayment - data.amount
         if actual_extra > max(stated_interest * config["LOAN_RATE_INCONSISTENCY_FACTOR"], stated_interest + 1):
             concerns.append(Concern("medium", "Stated rate doesn't match the figures",
-                f"A {data.interest_rate:g}% yearly rate would mean about ₹{stated_interest:,.0f} interest for {days} days, "
-                f"but you are asked to repay ₹{actual_extra:,.0f} more than the loan amount (plus ₹{fees:,.0f} fees deducted)."))
+                "A %(rate)s%% yearly rate would mean about ₹%(interest)s interest for %(days)s days, "
+                "but you are asked to repay ₹%(extra)s more than the loan amount (plus ₹%(fees)s fees deducted).",
+                {"rate": f"{data.interest_rate:g}", "interest": f"{stated_interest:,.0f}", "days": days,
+                 "extra": f"{actual_extra:,.0f}", "fees": f"{fees:,.0f}"}))
 
     if data.advance_fee:
         concerns.append(Concern("high", "Fee requested before the loan is paid out",
@@ -147,10 +170,7 @@ def assess_loan(data: LoanInput, config: dict) -> LoanResult:
     for key in data.permissions:
         if key in PERMISSIONS:
             label, sev, detail = PERMISSIONS[key]
-            if sev != "low":
-                concerns.append(Concern(sev, f"App asks for {label} access", detail))
-            else:
-                concerns.append(Concern("low", f"{label} access", detail))
+            concerns.append(Concern(sev, permission_title(label, sev), detail))
 
     for key in data.collection_terms:
         if key in COLLECTION_TERMS:
@@ -163,20 +183,15 @@ def assess_loan(data: LoanInput, config: dict) -> LoanResult:
     highs = sum(c.severity == "high" for c in concerns)
     meds = sum(c.severity == "medium" for c in concerns)
     if highs >= 2:
-        level = "Several concerning terms"
+        level = SUMMARY_LEVELS[0]
     elif highs or meds >= 2:
-        level = "Some concerning terms"
+        level = SUMMARY_LEVELS[1]
     elif meds:
-        level = "A few points to check"
+        level = SUMMARY_LEVELS[2]
     else:
-        level = "No major concerns found"
+        level = SUMMARY_LEVELS[3]
 
-    reminders = [
-        "Check whether the lender is a bank/NBFC registered with the RBI, or partners with one, using official RBI sources – not the app's own claims.",
-        "Ask for the Key Fact Statement (KFS) showing the APR and all charges before accepting.",
-        "Give an app only the permissions it truly needs. You can revoke permissions in your phone settings.",
-        "If you face harassment or threats, keep screenshots and report at cybercrime.gov.in or call 1930.",
-    ]
+    reminders = list(REMINDERS)
     return LoanResult(
         amount=round(data.amount, 2), net_received=round(net, 2), total_repayment=round(data.total_repayment, 2),
         total_cost=round(cost, 2), cost_pct=round(cost_pct, 2),

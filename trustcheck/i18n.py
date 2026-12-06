@@ -159,10 +159,21 @@ def set_language(code: str):
     return response
 
 
+MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+
+
+def date_local(value) -> str:
+    """'05 Dec 2026' with the month name in the current language."""
+    if not value:
+        return ""
+    return f"{value.day:02d} {gettext(MONTHS[value.month - 1])} {value.year}"
+
+
 def init_app(app) -> None:
     app.register_blueprint(bp)
     # Globals (not context-processor values) so imported macros can use them too.
     app.jinja_env.globals.update(_=gettext, _h=gettext_html)
+    app.jinja_env.filters["date_local"] = date_local
 
     @app.context_processor
     def inject_i18n():
