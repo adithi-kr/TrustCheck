@@ -4,7 +4,7 @@ from __future__ import annotations
 import logging
 import os
 
-from flask import Flask, jsonify, render_template, request
+from flask import Flask, Request, jsonify, render_template, request
 from flask_wtf.csrf import CSRFError
 from sqlalchemy import text
 from werkzeug.security import generate_password_hash
@@ -25,12 +25,29 @@ CSP = (
 NAV_ITEMS = [
     ("home.index", "Home", "house-door"),
     ("checker.index", "Scam Checker", "shield-check"),
+    ("call.index", "Call Checker", "telephone-x"),
     ("payment.index", "Payment Safety", "credit-card-2-front"),
     ("loan.index", "Loan Checker", "calculator"),
     ("community.index", "Community Alerts", "people"),
     ("insights.index", "Scam Insights", "bar-chart-line"),
     ("safety.index", "Safety Centre", "life-preserver"),
 ]
+
+
+class TrustCheckRequest(Request):
+    """Allows a larger request body only for call-recording uploads."""
+
+    @property
+    def max_content_length(self) -> int | None:
+        from flask import current_app
+
+        if self.method == "POST" and self.path.rstrip("/") == "/call":
+            return current_app.config["CALL_AUDIO_MAX_BYTES"]
+        return super().max_content_length
+
+    @max_content_length.setter
+    def max_content_length(self, value: int | None) -> None:
+        Request.max_content_length.fset(self, value)
 
 
 def create_app(config_name: str | None = None) -> Flask:
@@ -40,6 +57,7 @@ def create_app(config_name: str | None = None) -> Flask:
         config_cls.validate()
 
     app = Flask(__name__, instance_relative_config=False)
+    app.request_class = TrustCheckRequest
     app.config.from_object(config_cls)
     logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -75,9 +93,9 @@ def create_app(config_name: str | None = None) -> Flask:
 
 
 def _register_blueprints(app: Flask) -> None:
-    from .blueprints import admin, checker, community, home, insights, loan, payment, safety
+    from .blueprints import admin, call, checker, community, home, insights, loan, payment, safety
 
-    for module in (home, checker, payment, loan, community, insights, safety, admin):
+    for module in (home, checker, call, payment, loan, community, insights, safety, admin):
         app.register_blueprint(module.bp)
 
 
@@ -116,6 +134,10 @@ def _register_errors(app: Flask) -> None:
 
     @app.errorhandler(413)
     def too_large(_e):
+        if request.path.rstrip("/") == "/call":
+            limit = app.config["CALL_AUDIO_MAX_BYTES"] // (1024 * 1024)
+            return page(413, "That recording is too large",
+                        f"Please upload a recording under {limit} MB, trim it to the suspicious part, or type what you heard.")
         return page(413, "That was too long", "The text you submitted is too long. Please shorten it and try again.")
 
     @app.errorhandler(429)

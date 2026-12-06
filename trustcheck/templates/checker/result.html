@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% from "partials/macros.html" import page_header, risk_badge, gauge %}
-{% block title %}{{ result.level }} risk – Scam Checker result{% endblock %}
+{% block title %}{{ result.level }} risk – {% block module_name %}Scam Checker{% endblock %} result{% endblock %}
 {% block content %}
-{{ page_header('Your check result', None, 'Scam Checker') }}
+{{ page_header('Your check result', None, self.module_name()) }}
 
 {% set lvl = result.level|risk_class %}
 <section class="tc-result-hero level-{{ lvl }} mb-4" aria-labelledby="verdict">
@@ -11,7 +11,7 @@
     <div class="col-md-8">
       {{ risk_badge(result.level, True) }}
       <h2 id="verdict" class="h3 mt-3 mb-2">
-        {% if result.level == 'High' %}This shows strong signs of a scam.
+        {% if result.level == 'High' %}{% block high_verdict %}This shows strong signs of a scam.{% endblock %}
         {% elif result.level == 'Medium' %}This shows some warning signs. Be careful.
         {% elif result.signals %}We found only minor warning signs.
         {% else %}We didn't find known warning signs.{% endif %}
@@ -44,7 +44,7 @@
           <div id="sig-{{ loop.index }}" class="collapse {{ 'show' if loop.index <= 2 }}">
             <div class="body">
               <p class="mb-2">{{ s.explanation }}</p>
-              <p class="small mb-0"><span class="tc-muted">Matched {{ 'in link' if s.source == 'url' else 'text' }}:</span> <span class="tc-snippet">{{ s.snippet }}</span></p>
+              <p class="small mb-0"><span class="tc-muted">{% if s.source == 'context' %}You told us{% else %}Matched {{ 'in link' if s.source == 'url' else 'text' }}{% endif %}:</span> <span class="tc-snippet">{{ s.snippet }}</span></p>
             </div>
           </div>
         </div>
@@ -54,12 +54,14 @@
       {% endif %}
     </section>
 
+    {% block message_section %}
     {% if message %}
     <section class="tc-card" aria-labelledby="msg-title">
       <h2 id="msg-title" class="tc-card-title"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Your message <span class="small fw-normal tc-muted">(highlighted parts matched a rule)</span></h2>
       <div class="tc-message">{{ result.highlighted_html }}</div>
     </section>
     {% endif %}
+    {% endblock %}
 
     {% if result.url_results %}
     <section class="tc-card" aria-labelledby="links-title">
@@ -91,9 +93,11 @@
 
     <section class="tc-card tc-quicklinks" aria-labelledby="already-title">
       <h2 id="already-title" class="tc-card-title"><i class="bi bi-exclamation-circle" aria-hidden="true"></i>Already acted on it?</h2>
+      {% block quicklinks %}
       <a href="{{ url_for('safety.page', slug='clicked-suspicious-link') }}"><i class="bi bi-cursor" aria-hidden="true"></i>I already clicked the link</a>
       <a href="{{ url_for('safety.page', slug='shared-otp-or-pin') }}"><i class="bi bi-key" aria-hidden="true"></i>I shared an OTP or PIN</a>
       <a href="{{ url_for('safety.page', slug='made-fraudulent-payment') }}"><i class="bi bi-currency-rupee" aria-hidden="true"></i>I already paid</a>
+      {% endblock %}
     </section>
 
     {% if result.signals %}
@@ -105,6 +109,8 @@
         <input type="hidden" name="action" value="prefill">
         <input type="hidden" name="description" value="{{ prefill.description }}">
         <input type="hidden" name="suspicious_url" value="{{ prefill.suspicious_url }}">
+        {% if prefill.source_channel %}<input type="hidden" name="source_channel" value="{{ prefill.source_channel }}">{% endif %}
+        {% if prefill.category %}<input type="hidden" name="category" value="{{ prefill.category }}">{% endif %}
         <button class="btn btn-navy w-100" type="submit"><i class="bi bi-flag" aria-hidden="true"></i> Report this to Community</button>
       </form>
     </section>
@@ -112,9 +118,9 @@
 
     <div class="tc-disclaimer mt-3" role="note">
       <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-      <div><strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot see who really sent a message. Always verify independently through official channels – the number on your card or the organisation's official website.</div>
+      <div>{% block disclaimer %}<strong>Please note:</strong> A Low risk result does not guarantee safety. TrustCheck uses rules and cannot see who really sent a message. Always verify independently through official channels – the number on your card or the organisation's official website.{% endblock %}</div>
     </div>
-    <a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Check another message</a>
+    {% block check_again %}<a class="btn btn-outline-navy w-100 mt-3" href="{{ url_for('checker.index') }}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Check another message</a>{% endblock %}
   </div>
 </div>
 {% endblock %}

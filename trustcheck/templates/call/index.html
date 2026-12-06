@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% from "partials/macros.html" import page_header, submit_button %}
+{% block title %}Call Checker{% endblock %}
+{% block content %}
+{{ page_header('Scam Call Checker', 'Got a worrying call? Type what the caller said, or upload a recording, and tick what happened. We check it against known phone-scam patterns like fake family emergencies and "digital arrest".', 'Module 01b') }}
+
+<div class="tc-disclaimer mb-4" role="note">
+  <i class="bi bi-telephone-x-fill" aria-hidden="true"></i>
+  <div><strong>Still on the call?</strong> It's okay to hang up. A real relative or officer will understand. Call your family member back on the number you already have saved, or call <strong>1930</strong>.</div>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-8">
+    <form class="tc-card" method="post" action="{{ url_for('call.analyse') }}" enctype="multipart/form-data" data-loading novalidate>
+      {{ form.csrf_token }}
+      <div class="mb-3">
+        <label class="form-label" for="transcript">What did the caller say? <span class="fw-normal tc-muted">(as close to their words as you remember, any language mix)</span></label>
+        <textarea id="transcript" name="transcript" rows="7" maxlength="5000" data-maxlength="5000"
+          class="form-control {{ 'is-invalid' if form.transcript.errors }}" aria-describedby="transcript-count transcript-help{{ ' transcript-err' if form.transcript.errors }}"
+          placeholder="e.g. Papa it's me, I'm in trouble, the police have caught me. I'm calling from the officer's phone. Please send ₹50,000 right now and don't tell mummy…">{{ form.transcript.data or '' }}</textarea>
+        <div class="d-flex justify-content-between"><span id="transcript-help" class="form-text">Leave out real OTPs, PINs and account numbers.</span><span id="transcript-count" class="char-count"></span></div>
+        {% if form.transcript.errors %}<div id="transcript-err" class="invalid-feedback d-block" role="alert">{{ form.transcript.errors|join(' ') }}</div>{% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label" for="recording">Call recording <span class="fw-normal tc-muted">(optional)</span></label>
+        {% if audio_enabled %}
+        <input id="recording" name="recording" type="file" class="form-control {{ 'is-invalid' if audio_error }}"
+          accept="audio/*,.{{ config.CALL_AUDIO_EXTENSIONS|join(',.') }}" aria-describedby="recording-help{{ ' recording-err' if audio_error }}">
+        <div id="recording-help" class="form-text">Up to {{ config.CALL_AUDIO_MAX_BYTES // (1024 * 1024) }} MB / {{ config.CALL_AUDIO_MAX_SECONDS // 60 }} minutes. The recording is turned into text on our server and deleted right away. Hindi and other languages are translated to English.</div>
+        {% else %}
+        <input id="recording" type="file" class="form-control" disabled aria-describedby="recording-help">
+        <div id="recording-help" class="form-text">Recording upload isn't switched on for this site. Please type what you heard above – even a few key phrases help.</div>
+        {% endif %}
+        {% if audio_error %}<div id="recording-err" class="invalid-feedback d-block" role="alert">{{ audio_error }}</div>{% endif %}
+      </div>
+
+      <fieldset class="mb-3 tc-check-grid tc-check-wide">
+        <legend class="form-label fs-6">What happened on the call? <span class="fw-normal tc-muted">(tick all that apply)</span></legend>
+        {{ form.context() }}
+      </fieldset>
+      {{ submit_button('Check this call', 'telephone') }}
+    </form>
+  </div>
+
+  <aside class="col-lg-4">
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-people" aria-hidden="true"></i>"It's me, your son…"</h2>
+      <p class="small mb-2">A caller pretends to be your child, grandchild or friend in trouble – arrested, in an accident, in hospital – and needs money <em>now</em>, often from "an officer's phone". The voice may even sound real: AI can copy a voice from a short video.</p>
+      <p class="small mb-0"><strong>Tip:</strong> agree a family code word that a caller must say in an emergency.</p>
+    </div>
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-camera-video-off" aria-hidden="true"></i>"Digital arrest"</h2>
+      <p class="small mb-2">Fake police, CBI, ED, customs or TRAI officers say your Aadhaar, SIM or a parcel is linked to a crime. They keep you on a video call for hours, tell you not to tell anyone, and make you move money to a "verification account".</p>
+      <p class="small mb-0"><strong>There is no such thing as a digital arrest in Indian law.</strong></p>
+    </div>
+    <div class="tc-card">
+      <h2 class="tc-card-title"><i class="bi bi-lightbulb" aria-hidden="true"></i>What we look for</h2>
+      <ul class="small mb-0 ps-3 d-grid gap-1">
+        <li>A "relative" calling from a new or someone else's number</li>
+        <li>Arrest, accident, hospital or "settle the case" stories</li>
+        <li>"Don't tell anyone" / "kisi ko mat batana"</li>
+        <li>Video-call interrogations and "stay on the call"</li>
+        <li>Aadhaar, SIM or parcel "linked to a crime"</li>
+        <li>"Safe", "RBI" or "verification" accounts</li>
+        <li>Requests for OTPs, apps, gift cards or crypto</li>
+      </ul>
+    </div>
+  </aside>
+</div>
+{% endblock %}

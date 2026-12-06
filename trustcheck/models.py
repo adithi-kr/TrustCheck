@@ -60,7 +60,7 @@ class ScanHistory(db.Model):
     __tablename__ = "scan_history"
     id = db.Column(db.Integer, primary_key=True)
     created_at = db.Column(db.DateTime, default=utcnow, nullable=False, index=True)
-    input_type = db.Column(db.String(20), nullable=False)  # message|url|both
+    input_type = db.Column(db.String(20), nullable=False)  # message|url|both|call
     input_hash = db.Column(db.String(64), nullable=False, index=True)
     redacted_preview = db.Column(db.String(120))
     risk_level = db.Column(db.String(10), nullable=False)

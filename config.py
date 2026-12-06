@@ -84,6 +84,15 @@ class Config:
     COMBINATION_BONUS = 10
     PREVIEW_LENGTH = 60
 
+    # --- Call checker ----------------------------------------------------------
+    # Audio uploads are transcribed on this server (optional `faster-whisper`)
+    # and deleted immediately. Only the call-check route accepts large bodies.
+    CALL_AUDIO_MAX_BYTES = 20 * 1024 * 1024
+    CALL_AUDIO_MAX_SECONDS = 10 * 60
+    CALL_AUDIO_EXTENSIONS = ["mp3", "m4a", "wav", "ogg", "oga", "opus", "aac", "amr", "3gp", "mp4", "webm", "flac"]
+    # tiny | base | small | medium – bigger is more accurate on Indian accents but slower.
+    CALL_WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small")
+
     # --- URL analysis (static only, never fetched) ----------------------------
     URL_MAX_LENGTH_OK = 75
     URL_MAX_SUBDOMAINS = 3

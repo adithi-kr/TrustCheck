@@ -21,12 +21,18 @@ LOW, MEDIUM, HIGH = "Low", "Medium", "High"
 
 # Order = priority when building "What to do next".
 CATEGORY_PRIORITY = [
-    "Credential request", "UPI trick", "Remote access", "Reported link",
+    "Digital arrest", "Family emergency", "Secrecy demand", "Credential request", "UPI trick", "Remote access", "Reported link",
     "Suspicious link", "KYC threat", "Personal payment", "Impersonation",
-    "Advance fee", "Loan scam", "Fake job", "Investment bait", "Reward bait", "Link prompt", "Urgency",
+    "Advance fee", "Money demand", "Loan scam", "Fake job", "Investment bait", "Reward bait", "Link prompt",
+    "Caller ID", "Urgency",
 ]
 
 CATEGORY_ACTIONS = {
+    "Digital arrest": "Hang up. There is no 'digital arrest' in Indian law – police, CBI, ED, customs and RBI never question you on a video call or ask you to move money to a 'safe account'.",
+    "Family emergency": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Agree a family code word for emergencies.",
+    "Secrecy demand": "Anyone telling you to keep a call secret is trying to stop you from getting help. Tell a family member or friend you trust right now.",
+    "Money demand": "Do not send money because of a phone call, however urgent or frightening it sounds. Verify the story yourself first.",
+    "Caller ID": "Caller ID names, WhatsApp photos and even voices can be faked. Don't trust a call because of who it appears to be from.",
     "Credential request": "Never share an OTP, UPI PIN, CVV or password with anyone – not even someone claiming to be from your bank.",
     "UPI trick": "Remember: you never need to enter your UPI PIN or scan a QR code to RECEIVE money. Decline the request.",
     "Remote access": "Do not install AnyDesk, TeamViewer, QuickSupport or any .apk file at a stranger's request. Uninstall it if you already did.",
@@ -46,6 +52,7 @@ CATEGORY_ACTIONS = {
 
 # Safety-centre slug suggested for each category ("I already ..." quick links).
 CATEGORY_HELP = {
+    "Money demand": "made-fraudulent-payment",
     "Credential request": "shared-otp-or-pin",
     "UPI trick": "made-fraudulent-payment",
     "Personal payment": "made-fraudulent-payment",
@@ -72,7 +79,7 @@ class Signal:
     explanation: str
     action: str
     snippet: str
-    source: str = "message"  # message|url
+    source: str = "message"  # message|url|context (a checkbox the user ticked)
     indicator_id: int | None = None
 
     def to_public_dict(self) -> dict:

@@ -2,11 +2,12 @@
 
 > **Check before you trust.** Someone receives a suspicious financial message or payment request, checks it on TrustCheck, understands the risk, and knows what to do next.
 
-TrustCheck is a rule-based Flask web app. It uses **no AI/ML and no external APIs**: every decision comes from transparent rules, database comparisons and plain-English explanations.
+TrustCheck is a rule-based Flask web app. It uses **no external APIs**, and every risk decision comes from transparent rules, database comparisons and plain-English explanations. The only ML is an *optional* on-device speech-to-text model for call recordings (see below); it turns audio into text and never makes the risk decision.
 
 | Module | What it does |
 |---|---|
 | **01 Scam Checker** | Analyses a pasted SMS/WhatsApp message and/or a link. Lists every warning sign with the matched text, explanation and weight, then gives a prioritised action list. |
+| **01b Call Checker** | For scam phone calls: fake relatives in an "emergency" ("it's your son, I've been arrested, send money, don't tell mummy"), "digital arrest" by fake police/CBI/customs, TRAI disconnection robocalls. The user types what they heard (English/Hinglish) or uploads a recording, and ticks what happened on the call (unknown number, video call in uniform, "don't hang up", "don't tell anyone", money requested…). |
 | **02 Payment & Loan Safety** | **Payment Check** compares the intended payee with what the payment screen shows (fuzzy and look-alike names, UPI handles, collect-request tricks). **Loan Check** computes the true cost of a loan and flags concerning terms. |
 | **03 Community Alerts** | Report a scam. Reports are redacted automatically, previewed by the user, moderated, and published only after review. |
 | **04 Scam Insights** | Pandas-based pattern monitoring: recurring URLs, domains, phones, UPI IDs, keywords and payment instructions, with Chart.js charts. |
@@ -117,6 +118,12 @@ The fields work like this:
 - **Invalid regexes are skipped**, so they never break checks.
 - **After any change, run `pytest`.** The sample-set test protects against false positives.
 
+### Call Checker
+
+The call checker runs the same engine with extra rules from `seed/call_indicators.json` (categories *Family emergency*, *Digital arrest*, *Secrecy demand*, *Money demand*) plus the message rules. Each ticked "what happened on the call" box adds a signal (`CALL_CONTEXT` in `services/call_analyzer.py`), so even a vague description gets a useful result. Strong *Digital arrest*, *Family emergency* and *Secrecy demand* signals force at least Medium, like OTP requests do. Call rules are read from the JSON file at runtime (not the database), so editing the file takes effect without re-seeding.
+
+**Call recordings (optional).** Install `faster-whisper` (`pip install faster-whisper`) to switch on recording upload. Audio is written to a temp file, transcribed **on this server** with Whisper's *translate* mode (so Hindi and other languages come out as English the rules understand), and deleted immediately – only the usual hash and redacted preview of the transcript are kept. The model is chosen with `WHISPER_MODEL` (default `small`; it downloads on first use). Uploads are limited to `CALL_AUDIO_MAX_BYTES` (20 MB) and `CALL_AUDIO_MAX_SECONDS` (10 min); the larger body size is allowed only on `POST /call/`. Without the package, the upload box is disabled and users type what they heard.
+
 Other tunables (thresholds, suspicious TLDs, shorteners, known brands, UPI handles, loan thresholds, the recurring-pattern threshold and rate limits) are all in `config.py`.
 
 ---
@@ -184,6 +191,7 @@ All seed data is **synthetic** and was written for this project.
 | File | Contents |
 |---|---|
 | `seed/scam_indicators.json` | 132 indicators: 119 text rules across 13 signal categories (including Hinglish phrases such as *"block ho jayega"*, *"OTP batao"*, *"ghar baithe"*) and 13 URL-rule overrides |
+| `seed/call_indicators.json` | 26 phone-call rules (English and Hinglish) for fake family emergencies, digital arrest, secrecy and money demands, and TRAI/IVR robocalls |
 | `seed/sample_messages.csv` | 60 labelled messages (35 scam, 25 legitimate) used by the tests |
 | `seed/community_reports.json` | **30 synthetic reports** (23 Reviewed, 4 Pending, 3 Rejected). They use fake `98000xxxxx` numbers and `.example` domains, with repeated indicators so pattern monitoring has something to show. Dates are relative (`days_ago`), so the demo always looks current. |
 | `seed/awareness_resources.json` | 3 emergency checklists, 10 articles (~200–240 words each) and 5 official-resource entries |
@@ -201,8 +209,8 @@ trustcheck/
   __init__.py             app factory, security headers, error pages, /health
   db.py, models.py        SQLAlchemy setup, seeding, scan-history cleanup
   extensions.py, forms.py CSRF, rate limiter, WTForms validation
-  blueprints/             home, checker, payment, loan, community, insights, safety, admin
-  services/               scam_analyzer, url_analyzer, payment_checker, loan_calculator,
+  blueprints/             home, checker, call, payment, loan, community, insights, safety, admin
+  services/               scam_analyzer, call_analyzer, transcriber, url_analyzer, payment_checker, loan_calculator,
                           pattern_monitor (Pandas), sanitizer, runtime (DB glue)
   templates/, static/     Jinja templates, CSS design system, JS (gauge, copy, charts)
 tests/                    pytest suite
@@ -214,7 +222,7 @@ The analyser is a pure class that takes a list of indicator dicts. Extra signal 
 
 ## 8. Limitations
 
-- **Rule-based.** It recognises known patterns and wording. New or cleverly worded scams, images, voice calls and unfamiliar languages may be missed. Legitimate messages that use scam-like wording can be over-flagged.
+- **Rule-based.** It recognises known patterns and wording. New or cleverly worded scams, images and unfamiliar languages may be missed. Call checks depend on how accurately the user remembers the call, or on an automatic transcript that can contain mistakes; cloned voices can't be detected from audio. Legitimate messages that use scam-like wording can be over-flagged.
 - **No knowledge of the sender.** It cannot verify who really sent a message, whether a link is live, or whether a payee or lender is genuine. Links are analysed as text only.
 - **Community data** is self-reported, moderated by hand, and may be incomplete or biased toward certain scam types.
 - **Loan figures** are approximate and rely entirely on what the user enters. They are not legal or financial advice.

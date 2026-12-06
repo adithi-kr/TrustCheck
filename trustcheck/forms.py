@@ -3,12 +3,14 @@ from __future__ import annotations
 
 from flask import current_app
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileField
 from wtforms import (BooleanField, DateField, DecimalField, HiddenField, IntegerField, PasswordField,
                      SelectField, SelectMultipleField, StringField, SubmitField, TextAreaField)
 from wtforms.validators import DataRequired, InputRequired, Length, NumberRange, Optional, ValidationError
 from wtforms.widgets import CheckboxInput, ListWidget
 
 from .models import PATTERN_STATUSES, REPORT_CATEGORIES, SOURCE_CHANNELS
+from .services.call_analyzer import CALL_CONTEXT
 from .services.loan_calculator import COLLECTION_TERMS, PERMISSIONS
 
 
@@ -35,6 +37,26 @@ class CheckForm(FlaskForm):
         ok = super().validate(extra_validators)
         if ok and not (self.message.data or "").strip() and not (self.url.data or "").strip():
             self.message.errors.append("Paste a message or a link to check.")
+            return False
+        return ok
+
+
+# ------------------------------------------------------------ call check
+class CallCheckForm(FlaskForm):
+    transcript = TextAreaField("What did the caller say?", validators=[Optional(), _max_len("MAX_MESSAGE_LENGTH")])
+    recording = FileField("Call recording (optional)")
+    context = MultiCheckboxField("What happened on the call?", choices=[(k, v[0]) for k, v in CALL_CONTEXT.items()],
+                                 validators=[Optional()])
+    submit = SubmitField("Check this call")
+
+    def has_recording(self) -> bool:
+        f = self.recording.data
+        return bool(f and getattr(f, "filename", ""))
+
+    def validate(self, extra_validators=None):
+        ok = super().validate(extra_validators)
+        if ok and not (self.transcript.data or "").strip() and not self.has_recording() and not self.context.data:
+            self.transcript.errors.append("Type what the caller said, upload a recording, or tick what happened on the call.")
             return False
         return ok
 

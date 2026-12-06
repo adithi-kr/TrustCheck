@@ -38,12 +38,13 @@
   <div class="row g-3">
     {% set cards = [
       ('checker.index', 'shield-check', 'Scam Checker', 'Paste a message or link and see the warning signs explained.'),
+      ('call.index', 'telephone-x', 'Call Checker', 'Worried about a call from "your son" or "the police"? Check it here.'),
       ('payment.index', 'credit-card-2-front', 'Payment Safety', 'Check the payee name and UPI ID before you pay.'),
       ('loan.index', 'calculator', 'Loan Checker', 'See what a loan really costs and spot concerning terms.'),
       ('community.index', 'people', 'Community Alerts', 'Browse reviewed scam reports and report one yourself.'),
     ] %}
     {% for ep, icon, title, text in cards %}
-    <div class="col-sm-6 col-xl-3">
+    <div class="col-sm-6 col-xl">
       <a class="tc-card tc-shortcut" href="{{ url_for(ep) }}">
         <div class="tc-icon-tile"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div>
         <h3>{{ title }}</h3><p>{{ text }}</p>

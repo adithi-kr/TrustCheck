@@ -99,6 +99,9 @@ a { text-underline-offset: 3px; }
 .invalid-feedback { font-weight: 500; }
 .tc-check-grid ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: .5rem; }
 .tc-check-grid li { display: flex; gap: .5rem; align-items: center; background: var(--tc-bg); border: 1px solid var(--tc-border); border-radius: 10px; padding: .5rem .75rem; }
+.tc-check-grid.tc-check-wide ul { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+.tc-check-grid.tc-check-wide li { align-items: flex-start; }
+.tc-check-grid.tc-check-wide input { margin-top: .2rem; flex-shrink: 0; }
 .tc-check-grid input { width: 1.1rem; height: 1.1rem; accent-color: var(--tc-teal-dark); }
 
 /* ---------- Risk ---------- */

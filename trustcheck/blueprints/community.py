@@ -12,7 +12,7 @@ from flask import Blueprint, current_app, redirect, render_template, request, ur
 from ..db import db, utcnow
 from ..extensions import limiter
 from ..forms import ReportFilterForm, ReportForm
-from ..models import CommunityReport
+from ..models import REPORT_CATEGORIES, SOURCE_CHANNELS, CommunityReport
 from ..services import sanitizer
 
 bp = Blueprint("community", __name__, url_prefix="/community")
@@ -73,6 +73,10 @@ def report():
         form.suspicious_url.data = (request.form.get("suspicious_url") or "")[:300]
         form.incident_date.data = date.today()
         form.category.data = "Phishing" if form.suspicious_url.data else "Other"
+        if request.form.get("category") in REPORT_CATEGORIES:
+            form.category.data = request.form["category"]
+        if request.form.get("source_channel") in SOURCE_CHANNELS:
+            form.source_channel.data = request.form["source_channel"]
         return render_template("community/report.html", form=form, prefilled=True)
 
     if not form.validate_on_submit():

@@ -32,9 +32,15 @@ def reported_url_count(normalized_url: str, host: str) -> int:
     ).count()
 
 
-def record_scan(message: str, url: str, result: AnalysisResult) -> None:
+def get_call_indicators() -> list[dict]:
+    from .call_analyzer import load_call_indicators
+
+    return load_call_indicators(current_app.config["SEED_DIR"])
+
+
+def record_scan(message: str, url: str, result: AnalysisResult, input_type: str | None = None) -> None:
     """Store only a salted hash and a short redacted preview of the input."""
-    input_type = "both" if message and url else ("url" if url else "message")
+    input_type = input_type or ("both" if message and url else ("url" if url else "message"))
     salt = current_app.config["HASH_SALT"]
     db.session.add(ScanHistory(
         input_type=input_type,

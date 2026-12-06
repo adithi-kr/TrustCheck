@@ -1,0 +1,236 @@
+[
+  {
+    "pattern": "\\b(it'?s|this\\s+is|i\\s+am|i'?m|main|mai)\\s+(me\\s*,?\\s*)?(your|tumhara|tumhari|aapka|aapki)?\\s*(son|daughter|beta|beti|grandson|granddaughter|nephew|niece|brother|sister|bhai|bhaiya|behen|didi|cousin)\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "The caller says they are your relative. Scammers often start this way, sometimes with an AI-cloned voice, hoping you will fill in the name for them.",
+    "risk_weight": 10,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(i'?m|i\\s+am|we\\s+are|he\\s+is|she\\s+is|he'?s|she'?s|your\\s+(son|daughter|child|husband|wife|grandson|granddaughter)\\s+is)\\s+(in\\s+(big\\s+)?trouble|in\\s+(police\\s+)?custody|at\\s+the\\s+police\\s+station|in\\s+(the\\s+)?(lock-?up|jail|hospital))",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Claims your relative is in police custody, jail, hospital or trouble – the core of the 'family emergency' scam.",
+    "risk_weight": 22,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(has\\s+been\\s+|have\\s+been\\s+|got\\s+|was\\s+)(arrested|caught|detained|picked\\s+up)\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Says someone has been arrested or detained. Real police inform families through official channels, not urgent calls asking for money.",
+    "risk_weight": 15,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(pakad\\s+(liya|li|lia|le\\s+gayi|le\\s+gaye)|thane\\s+(mein|me)|police\\s+station\\s+(mein|me)|lock-?up\\s+(mein|me)|hospital\\s+(mein|me))\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Says (in Hindi) that your relative has been caught by police or is in hospital – a common opening of the family-emergency scam.",
+    "risk_weight": 20,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(had\\s+an\\s+accident|met\\s+with\\s+an\\s+accident|hit\\s+(someone|a\\s+(man|woman|child|person))|rape\\s+case|drugs?\\s+case|caught\\s+with\\s+drugs)\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Describes a shocking incident (accident, drugs, a serious case) to make you panic.",
+    "risk_weight": 12,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(calling\\s+(you\\s+)?from\\s+(a\\s+|my\\s+)?(new|different|friend'?s|someone\\s+else'?s|another|officer'?s)\\s+(number|phone|mobile)|this\\s+is\\s+my\\s+new\\s+number|(my\\s+)?(phone|mobile)\\s+(is\\s+|got\\s+|has\\s+been\\s+)?(lost|broken|stolen|switched\\s+off|dead|taken))\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Explains why the 'relative' is calling from an unknown number. This stops you from noticing it isn't really them.",
+    "risk_weight": 15,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(settle|close|finish|hush\\s+up|compromise|resolve)\\s+(the\\s+|this\\s+)?(matter|case|issue)\\b|\\bmamla\\s+(rafa\\s+dafa|khatam|settle)\\b",
+    "pattern_type": "regex",
+    "category": "Family emergency",
+    "explanation": "Offers to 'settle the matter' for money. Real police cases are not closed by paying a caller.",
+    "risk_weight": 18,
+    "recommended_action": "Hang up and call your family member back on the number you already have saved, or call someone who is with them. Ask something only the real person would know.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(don'?t|do\\s+not|dont)\\s+(tell|inform|call|talk\\s+to)\\s+(mom|mum|mummy|mumma|dad|papa|anyone|anybody|family|your\\s+(husband|wife|family|parents|children|kids|bank))\\b",
+    "pattern_type": "regex",
+    "category": "Secrecy demand",
+    "explanation": "Tells you not to tell your family or anyone else – so nobody can stop you or point out the scam.",
+    "risk_weight": 25,
+    "recommended_action": "A caller who tells you to keep a call secret is trying to stop you from getting help. Tell a family member or friend you trust right away.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(kisi\\s+ko|ghar\\s+(pe|par|mein|me)|mummy\\s+ko|papa\\s+ko|family\\s+ko)\\s+(kuch\\s+)?(mat|na|nahi)\\s+(batana|bolna|batao|bataiye|bataye)\\b",
+    "pattern_type": "regex",
+    "category": "Secrecy demand",
+    "explanation": "Tells you (in Hindi) not to tell anyone at home – a classic isolation tactic.",
+    "risk_weight": 25,
+    "recommended_action": "A caller who tells you to keep a call secret is trying to stop you from getting help. Tell a family member or friend you trust right away.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(keep\\s+(this|it)\\s+(a\\s+)?(secret|confidential|between\\s+us)|confidential\\s+(investigation|matter|case|inquiry)|national\\s+secret|official\\s+secrets?\\s+act|matter\\s+of\\s+national\\s+security)\\b",
+    "pattern_type": "regex",
+    "category": "Secrecy demand",
+    "explanation": "Says the call is 'secret' or 'confidential'. Scammers use this to isolate you from family and your bank.",
+    "risk_weight": 22,
+    "recommended_action": "A caller who tells you to keep a call secret is trying to stop you from getting help. Tell a family member or friend you trust right away.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(under|put\\s+(you\\s+)?under|placed\\s+under|being\\s+placed\\s+under)\\s+(digital|online|virtual|house)\\s+arrest\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "There is no such thing as a 'digital arrest' in Indian law. This is a well-known scam.",
+    "risk_weight": 30,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(stay|remain|be|keep)\\s+(connected\\s+)?(on|in)\\s+(the\\s+)?(video\\s+)?(call|camera|skype|zoom)\\b|\\bkeep\\s+(your\\s+)?(camera|video)\\s+on\\b|\\bcamera\\s+(on|band\\s+mat)\\s+(rakho|rakhiye|karo)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Asks you to stay on a video call or keep your camera on. Scammers do this to watch and control you for hours or days.",
+    "risk_weight": 25,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(skype|zoom|whatsapp\\s+video|video\\s+call)\\b.{0,50}\\b(statement|interrogation|investigation|verification|hearing|court|inquiry|enquiry)\\b|\\b(statement|interrogation|investigation|verification|hearing|inquiry|enquiry)\\b.{0,50}\\b(skype|zoom|whatsapp\\s+video|video\\s+call)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Says an investigation or court hearing will happen over a video call. Real agencies do not do this.",
+    "risk_weight": 25,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(aadhaar|aadhar|pan|sim|mobile\\s+number|phone\\s+number|bank\\s+account|passport|credit\\s+card)\\s+(card\\s+)?(number\\s+)?(is\\s+|has\\s+been\\s+|was\\s+)?(linked|used|involved|misused|found|registered)\\b.{0,60}\\b(case|crime|laundering|drugs|narcotics|trafficking|fraud|illegal|terror\\w*|scam)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Claims your Aadhaar, SIM or bank account was used in a crime. This is the opening line of most digital-arrest scams.",
+    "risk_weight": 25,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(arrest\\s+warrant|non-?bailable|warrant\\s+(has\\s+been\\s+|is\\s+|was\\s+)?(issued|out)|warrant\\s+against\\s+you)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Threatens an arrest warrant over the phone. Warrants are not delivered by phone or video call.",
+    "risk_weight": 22,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(supreme\\s+court|high\\s+court|cbi\\s+court|judge|magistrate)\\b.{0,50}\\b(order|hearing|virtual|online|video|notice)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Mentions a court or judge giving orders over the phone. Courts don't hold hearings or collect money like this.",
+    "risk_weight": 20,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(transfer|move|deposit|send|keep|park)\\b.{0,60}\\b(rbi|verification|safe|government|supervision|supervisory|escrow|secret|investigation|secure|court|custody)\\s+(account|custody|wallet)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Asks you to move your money to a 'safe', 'RBI' or 'verification' account. No agency ever does this – the money goes straight to scammers.",
+    "risk_weight": 30,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(will\\s+be\\s+|we\\s+will\\s+|it\\s+will\\s+be\\s+)?(refunded|returned|given\\s+back|released)\\s+(to\\s+you\\s+)?(after|once)\\s+(the\\s+)?(verification|investigation|inquiry|enquiry|clearance|checking|the\\s+case)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Promises your money will be 'returned after verification'. It never is.",
+    "risk_weight": 25,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(drugs|narcotics|mdma|ganja|fake\\s+passports?|illegal\\s+items)\\b.{0,40}\\b(parcel|package|courier|shipment)\\b|\\b(parcel|package|courier|shipment)\\b.{0,40}\\b(drugs|narcotics|mdma|ganja|fake\\s+passports?|illegal\\s+items)\\b",
+    "pattern_type": "regex",
+    "category": "Digital arrest",
+    "explanation": "Claims a parcel in your name contained drugs or fake passports – the 'FedEx/courier' version of the digital-arrest scam.",
+    "risk_weight": 22,
+    "recommended_action": "There is no such thing as a 'digital arrest'. Police, CBI, ED, customs, TRAI or RBI never question you over a video call or ask you to transfer money. Hang up and call 1930.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(trai|department\\s+of\\s+telecom\\w*|telecom\\s+department)\\b.{0,60}\\b(disconnect\\w*|block\\w*|deactivat\\w*|suspend\\w*|band)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "Claims TRAI or the telecom department will disconnect your number. TRAI does not disconnect individual numbers by phone call.",
+    "risk_weight": 18,
+    "recommended_action": "Hang up and call the organisation back on the number from its official website or your card – never a number the caller gives you.",
+    "active": true
+  },
+  {
+    "pattern": "\\bpress\\s+(1|9|0|one|nine|zero)\\b",
+    "pattern_type": "regex",
+    "category": "Impersonation",
+    "explanation": "An automated call asking you to 'press 9' connects you to a scammer posing as an official.",
+    "risk_weight": 15,
+    "recommended_action": "Hang up and call the organisation back on the number from its official website or your card – never a number the caller gives you.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(send|transfer|pay|deposit|arrange|need|give)\\b.{0,30}(\\b(money|amount|cash|rupees|lakh|lakhs|thousand|rs\\.?)\\b|₹|\\b\\d{4,}\\b)",
+    "pattern_type": "regex",
+    "category": "Money demand",
+    "explanation": "Asks you to send or arrange money.",
+    "risk_weight": 12,
+    "recommended_action": "Do not send money because of a phone call, however urgent it sounds. Verify the story yourself first.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(paise|paisa|paisay|rupaye|rupay)\\s+(bhejo|bhej\\s+do|bhejiye|transfer\\s+karo|transfer\\s+kar\\s+do|chahiye|jama\\s+karo|dalo|daal\\s+do)\\b",
+    "pattern_type": "regex",
+    "category": "Money demand",
+    "explanation": "Asks you (in Hindi) to send money.",
+    "risk_weight": 15,
+    "recommended_action": "Do not send money because of a phone call, however urgent it sounds. Verify the story yourself first.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(gift\\s+cards?|google\\s+play\\s+(card|code)|amazon\\s+(pay\\s+)?(gift\\s+)?(card|voucher)|bitcoin|crypto\\w*|usdt)\\b",
+    "pattern_type": "regex",
+    "category": "Money demand",
+    "explanation": "Asks for payment in gift cards or crypto. These can't be traced or reversed, so scammers prefer them.",
+    "risk_weight": 20,
+    "recommended_action": "Do not send money because of a phone call, however urgent it sounds. Verify the story yourself first.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(bail|fine|penalty|security\\s+deposit|hospital\\s+(bill|fees?|deposit)|lawyer'?s?\\s+fees?|settlement\\s+(amount|money)|clearance\\s+fee)\\b",
+    "pattern_type": "regex",
+    "category": "Money demand",
+    "explanation": "Names a fee (bail, fine, hospital deposit) that must be paid right away. Real fines and bail are never paid to a caller.",
+    "risk_weight": 12,
+    "recommended_action": "Do not send money because of a phone call, however urgent it sounds. Verify the story yourself first.",
+    "active": true
+  },
+  {
+    "pattern": "\\b(right\\s+now|abhi\\s+ke\\s+abhi|turant|jaldi\\s+karo|jaldi\\s+bhejo|no\\s+time)\\b",
+    "pattern_type": "regex",
+    "category": "Urgency",
+    "explanation": "Pushes you to act immediately, before you can check.",
+    "risk_weight": 6,
+    "recommended_action": "Pause. Scammers create panic so you act without thinking. Take time to verify independently.",
+    "active": true
+  }
+]

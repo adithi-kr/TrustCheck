@@ -7,3 +7,5 @@ Flask-Limiter>=3.5,<5
 pandas>=2.1
 python-dotenv>=1.0
 pytest>=8.0
+# Optional: enables call-recording upload in the Call Checker (on-device speech-to-text)
+# faster-whisper>=1.0
