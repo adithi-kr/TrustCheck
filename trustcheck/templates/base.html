@@ -86,7 +86,6 @@
     <p class="mb-1"><strong>{{ _('TrustCheck gives guidance, not legal or financial advice. It cannot guarantee that a message is safe or unsafe.') }}</strong></p>
     <p class="mb-0">{{ _('No tracking cookies · No third-party analytics · Messages are never stored in full') }} ·
       <a href="{{ url_for('safety.index') }}">{{ _('Safety Centre') }}</a> · <a href="{{ url_for('admin.login') }}">{{ _('Moderator') }}</a></p>
-    {% if current_lang != 'en' %}<p class="small mt-1 mb-0 tc-muted">{{ _('Translations are being reviewed. If anything is unclear, switch to English.') }}</p>{% endif %}
   </footer>
 </div>
 

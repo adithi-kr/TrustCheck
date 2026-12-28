@@ -21,6 +21,7 @@ Digital payment fraud in India often works by pressure: a fake KYC deadline, a "
 - **Call checker:** for fake relatives, "digital arrest" and robocalls. You can type what you heard, tick what happened, or (optional) upload a recording that is turned into text on the server and then deleted.
 - **Payment check:** compares who you meant to pay with what the screen shows. It catches look-alike names, changed UPI handles and "pay to receive" tricks.
 - **Loan check:** works out the money really received, the true cost and an approximate yearly rate, and points out worrying terms.
+- **Three languages:** English, Hindi and Kannada, with the translations checked by a fluent speaker.
 - **Community alerts:** reports are cleaned of personal details, previewed, and published only after a moderator approves them.
 - **Scam insights:** charts of repeated links, numbers and UPI IDs, found with Pandas.
 - **Safety centre:** checklists such as "I shared my OTP", and 10 short articles.
@@ -172,12 +173,10 @@ The tests cover each analyser, both languages, privacy cleaning, and full flows 
 **Known limits**
 
 - New or cleverly worded scams can be missed, and genuine messages can be flagged. Low risk doesn't mean safe.
-- The Hindi and Kannada text and rules were drafted by machine and still need review by fluent speakers.
 - To report fraud in India, call **1930** or visit [cybercrime.gov.in](https://cybercrime.gov.in).
 
 ## Future enhancements
 
-- Review of the Hindi and Kannada text by native speakers
 - User accounts with saved checks (only the table exists now)
 - Testing on real, anonymised scam messages
 - A browser extension or share button to check messages in place

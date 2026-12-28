@@ -56,7 +56,7 @@ Script-specific handling in `services/scam_analyzer.py` and `services/regional_r
 - **Spelling variants.** Text and patterns are folded the same way. The nukta is dropped (ज़ → ज), chandrabindu becomes anusvara (ँ → ं), invisible joiners are removed, and Devanagari and Kannada digits become ASCII.
 - **Negation.** In Hindi and Kannada, "don't" comes inside or after the phrase: *"OTP किसी को न बताएं"*, *"OTP ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"*. A match is ignored if मत/न/ना/नहीं appears inside it or in the next word, or if ಬೇಡ/ಬಾರದು appears there. This keeps bank warnings from being flagged. *"नहीं तो"* ("otherwise", as in *"OTP बताइए नहीं तो खाता बंद"*) does not count as a negation. Rules whose phrase is itself a negation, such as secrecy demands (*"मम्मी को मत बताना"*, *"ಯಾರಿಗೂ ಹೇಳಬೇಡಿ"*), set `"negation_ok": true`.
 
-`tests/test_regional_rules.py` contains example scams and benign messages in both languages. When you add a rule, add a scam example and a harmless lookalike. The rules were written without native-speaker review, so have fluent speakers try real messages before relying on them. Call recordings are translated to English by Whisper, which handles Hindi better than Kannada.
+`tests/test_regional_rules.py` contains example scams and benign messages in both languages. When you add a rule, add a scam example and a harmless lookalike. Call recordings are translated to English by Whisper, which handles Hindi better than Kannada.
 
 Other tunables (thresholds, suspicious TLDs, shorteners, known brands, UPI handles, loan thresholds, the recurring-pattern threshold and rate limits) are all in `config.py`.
 
@@ -77,7 +77,7 @@ python -m trustcheck.i18n_extract            # coverage per language; exits 1 if
 python -m trustcheck.i18n_extract --missing kn   # print the untranslated strings as JSON to fill in
 ```
 
-`tests/test_i18n.py` fails if a catalog is incomplete or a placeholder or tag is lost. **The Kannada and Hindi text was machine-drafted and needs review by native speakers before launch.** Until that review is done, non-English pages show a note offering to switch back to English.
+`tests/test_i18n.py` fails if a catalog is incomplete or a placeholder or tag is lost. The Kannada and Hindi text has been reviewed by a fluent speaker.
 
 ---
 
