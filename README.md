@@ -168,7 +168,7 @@ All messages and reports shown are made up.
 pytest -q
 ```
 
-The tests cover each analyser, both languages, privacy cleaning, and full flows such as report, approval and publication. On 60 labelled sample messages, 59 get the expected level, and no genuine one is rated High. Those messages were written for this project, so this is a check for changes, not a real-world accuracy figure.
+The tests cover each analyser, both languages, privacy cleaning, and full flows such as report, approval and publication. On 60 labelled sample messages, 59 get the expected level, and no genuine one is rated High. Those messages were written for this project, so this is a check for changes, not a real-world accuracy figure. The tests also run on GitHub after every push.
 
 **Known limits**
 
@@ -186,7 +186,7 @@ The tests cover each analyser, both languages, privacy cleaning, and full flows 
 
 Built by **Adithi K R**, Computer Science student at New Horizon College of Engineering, Bangalore. GitHub: [@adithi-kr](https://github.com/adithi-kr)
 
-Bug reports and suggestions are welcome as [issues](https://github.com/adithi-kr/TrustCheck/issues). For a code change, open an issue first, keep the pull request to one topic, and make sure `pytest` passes.
+Bug reports and suggestions are welcome as [issues](https://github.com/adithi-kr/TrustCheck/issues). For a code change, open an issue first, keep the pull request to one topic, and make sure `pytest` passes. To report a security problem, see [SECURITY.md](SECURITY.md).
 
 ## License
 
